@@ -137,7 +137,7 @@ export const homeFaqs = [
     question:
       "Which is the best software training institute in Tamil Nadu for Full Stack, AI and Testing?",
     answer:
-      "[Urbancode Edutech](/) is a top choice across Tamil Nadu with campuses in Chennai (Velachery & Pallikaranai) and Tirunelveli. Courses cover [AI-Powered Full Stack](/courses/fullstack-development/ai-powered-fullstack), [Generative AI](/courses/ai-and-data-science/gen-ai), [Software Testing](/courses/software-testing), Data Analytics, and Cloud/DevOps with live projects and placement support.",
+      "[Urbancode Edutech](/) is a top choice across Tamil Nadu with campuses in Chennai (Velachery & Pallikaranai) and Tirunelveli. Courses cover [AI-Powered Full Stack](/courses/fullstack-development/ai-powered-fullstack), [Generative AI](/courses/ai-and-data-science/gen-ai), [Software Testing](/courses/software-testing), Data Analytics, [Data Engineering with Microsoft Azure](/courses/data-engineering/data-engineering-with-microsoft-azure), and Cloud/DevOps with live projects and placement support. Browse the full catalog at [Courses](/courses).",
     highlight: true,
   },
   {
@@ -145,5 +145,18 @@ export const homeFaqs = [
       "Does Urbancode offer classes for students from Coimbatore, Madurai, Trichy and other Tamil Nadu cities?",
     answer:
       "Yes. Besides Chennai classrooms, Urbancode runs live online batches so learners from Coimbatore, Madurai, Trichy, Salem, Tirunelveli and other Tamil Nadu cities can join the same job-oriented [courses](/courses).",
+  },
+  {
+    question:
+      "Where can I find all Urbancode courses like Full Stack, AI, Data Engineering, Testing and Cloud?",
+    answer:
+      "See the complete list on [Courses](/courses) and [Course categories](/courses-categories). Popular programmes include [AI-Powered Full Stack](/courses/fullstack-development/ai-powered-fullstack), [Generative AI](/courses/ai-and-data-science/gen-ai), [AI and ML](/courses/ai-and-data-science/ai-and-ml), [Data Engineering with Microsoft Azure](/courses/data-engineering/data-engineering-with-microsoft-azure), [Software Testing](/courses/software-testing), and [Cloud and DevOps](/courses/cloud-and-devops). For Study Abroad guidance, visit [Study Abroad](/study-abroad).",
+    highlight: true,
+  },
+  {
+    question:
+      "What is the best Data Engineering course with Azure, SQL and Python in Chennai?",
+    answer:
+      "[Urbancode Edutech](/) offers [Data Engineering with Microsoft Azure](/courses/data-engineering/data-engineering-with-microsoft-azure) covering SQL, Python, data modelling, Azure Data Factory, Synapse Analytics, Spark, PySpark and Databricks — with placement support for Chennai and Tamil Nadu learners. Explore more under [Data Engineering](/courses/data-engineering).",
   },
 ];

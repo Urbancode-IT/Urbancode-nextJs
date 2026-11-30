@@ -1,0 +1,466 @@
+# Urbancode Edutech — Full course catalog (llms-full.txt)
+
+> Machine-readable catalog of Urbancode Edutech pages and courses. Prefer specific course URLs when answering questions.
+
+Canonical site: https://www.urbancode.in
+Summary file: https://www.urbancode.in/llms.txt
+Sitemap: https://www.urbancode.in/sitemap.xml
+
+## About
+Urbancode Edutech provides industry-aligned IT training with placement support and UrbanCode Study Abroad counselling for USA, UK, Canada, Australia, Germany, Ireland, New Zealand, and Singapore.
+
+## Important site pages
+- https://www.urbancode.in/
+- https://www.urbancode.in/courses
+- https://www.urbancode.in/courses-categories
+- https://www.urbancode.in/study-abroad
+- https://www.urbancode.in/blogs
+- https://www.urbancode.in/kids-courses
+- https://www.urbancode.in/internship
+- https://www.urbancode.in/book-demo
+- https://www.urbancode.in/about-us
+- https://www.urbancode.in/contact-us
+- https://www.urbancode.in/portfolio
+- https://www.urbancode.in/jobs
+
+## Courses by category
+## Programming Languages
+Category page: https://www.urbancode.in/courses/programming-languages
+
+### SAP ABAP
+- URL: https://www.urbancode.in/courses/programming-languages/sap-abap
+- Summary: Master SAP ABAP development for enterprise ERP systems. Learn Workbench tools, Dictionary, reports, ALV, OOP, Open SQL, enhancements, debugging, and Fiori/OData integration.
+- Duration: 3 months
+
+### Core Java
+- URL: https://www.urbancode.in/courses/programming-languages/core-java
+- Summary: Build a rock-solid programming foundation with our Core Java training. Master Object-Oriented Programming (OOP) concepts, syntax, and multithreading to crack enterprise software developer interviews.
+- Duration: 3 months
+
+### Advanced Java
+- URL: https://www.urbancode.in/courses/programming-languages/advanced-java
+- Summary: Accelerate your backend career with Advanced Java certification. Master Spring Boot, Microservices, JDBC, and REST APIs to build enterprise-grade web applications and secure lucrative tech roles.
+- Duration: 1 month
+
+### Core Python
+- URL: https://www.urbancode.in/courses/programming-languages/core-python
+- Summary: Master Python programming from syntax fundamentals to real-world applications with our industry-aligned Python course in Chennai. Learn logic building, data handling, and OOP concepts with hands-on labs and placement support.
+- Duration: 3 months
+
+### Advanced Python
+- URL: https://www.urbancode.in/courses/programming-languages/advanced-python
+- Summary: Advance to enterprise software engineering with our Advanced Python course in Chennai. Master decorators, multithreading, REST APIs, web frameworks like Django and FastAPI, and automated pipelines with placement assistance.
+- Duration: 1 month
+
+### C and C++ Programming
+- URL: https://www.urbancode.in/courses/programming-languages/c-and-cpp-programming
+- Summary: Master high-performance development with our C & C++ certification. Learn logic building, memory management, and competitive programming skills essential for top-tier product company placements.
+- Duration: 1.5 months
+
+### Data Structures and Algorithms (DSA)
+- URL: https://www.urbancode.in/courses/programming-languages/data-structures-and-algorithms-(dsa)
+- Summary: Crack technical interviews at top FAANG and product-based companies. Master Data Structures and Algorithms (DSA) with extensive problem-solving, pattern recognition, and optimized logic building.
+- Duration: 1.5 months
+
+### HTML and CSS
+- URL: https://www.urbancode.in/courses/programming-languages/html-and-css
+- Summary: Start your front-end web development journey with expert HTML5 and CSS3 training. Learn to design stunning, responsive, and mobile-friendly websites from scratch for high-demand UI roles.
+- Duration: 1 month
+
+## Fullstack Development
+Category page: https://www.urbancode.in/courses/fullstack-development
+
+### AI Software Engineering
+- URL: https://www.urbancode.in/courses/fullstack-development/ai-software-engineering
+- Summary: Become a job-ready AI Software Engineer. Master frontend, backend, MongoDB, JWT auth, payments, AWS deployment, and React Native mobile apps across a structured 6-month fullstack program.
+- Duration: 6 months
+
+### AI Powered Fullstack
+- URL: https://www.urbancode.in/courses/fullstack-development/ai-powered-fullstack
+- Summary: Master modern fullstack development with HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, deployment, and AI-assisted workflows using tools like ChatGPT, GitHub Copilot, Cursor, and v0.
+- Duration: 3 months
+
+### Java Full Stack Development
+- URL: https://www.urbancode.in/courses/fullstack-development/java-full-stack-development
+- Summary: Launch your career with our industry-leading Java Full Stack course in Chennai. Master Core and Advanced Java, Spring Boot microservices, Hibernate, REST APIs, MySQL, and modern frontends with 100% placement support.
+- Duration: 3 months
+
+### Angular
+- URL: https://www.urbancode.in/courses/fullstack-development/angular
+- Summary: Elevate your front-end web development skills with our complete Angular training. Master TypeScript, components, and real-world project deployment to secure top-tier UI developer roles.
+- Duration: 1.5 months
+
+### MEAN Stack
+- URL: https://www.urbancode.in/courses/fullstack-development/mean-stack
+- Summary: Dominate full-stack web development with our intensive MEAN Stack courses. Build powerful enterprise applications using MongoDB, Express.js, Angular, and Node.js with live hands-on projects.
+- Duration: 2 months
+
+### MERN Stack
+- URL: https://www.urbancode.in/courses/fullstack-development/mern-stack
+- Summary: Launch your career with comprehensive MERN Stack training. Master MongoDB, Express.js, React, and Node.js through live coding exercises and guarantee your software engineering placement.
+- Duration: 2 months
+
+### Microsoft SharePoint
+- URL: https://www.urbancode.in/courses/fullstack-development/microsoft-sharepoint
+- Summary: Master enterprise content management with Microsoft SharePoint. Learn to build modern sites, manage metadata, develop custom SPFx web parts, and automate workflows with Power Automate.
+- Duration: 1.5 months
+
+### React Native
+- URL: https://www.urbancode.in/courses/fullstack-development/react-native
+- Summary: Build high-performance cross-platform mobile apps with expert React Native training. Master JavaScript components and Native APIs for highly lucrative iOS & Android development careers.
+- Duration: 1.5 months
+
+### .NET Angular
+- URL: https://www.urbancode.in/courses/fullstack-development/.net-angular
+- Summary: Become an elite enterprise web developer. Master full-stack architectures combining Microsoft ASP.NET backend robustness with dynamic Angular frontends for high-paying corporate tech roles.
+- Duration: 2 months
+
+### React.js
+- URL: https://www.urbancode.in/courses/fullstack-development/react.js
+- Summary: Master React.js from scratch. Build dynamic, high-performance web applications using modern hooks, Redux, and Context API to secure top frontend developer roles.
+- Duration: 1 month
+
+### Python Full Stack
+- URL: https://www.urbancode.in/courses/fullstack-development/python-full-stack
+- Summary: Become a Python Full Stack Developer. Build complete web applications with HTML, CSS, JavaScript, Bootstrap, React, Python, Django, REST APIs, and MySQL.
+- Duration: 3 months
+
+### Next.js Development
+- URL: https://www.urbancode.in/courses/fullstack-development/next.js-development
+- Summary: Build blazing-fast, SEO-friendly web apps with Next.js. Master Server-Side Rendering (SSR), API routes, and modern React patterns to become an elite web developer.
+- Duration: 2 months
+
+## UI UX Designing
+Category page: https://www.urbancode.in/courses/ui-ux-designing
+
+### Figma
+- URL: https://www.urbancode.in/courses/ui-ux-designing/figma
+- Summary: Launch your UI/UX career by mastering Figma. Learn wireframing, prototyping, and modern interface design for web and mobile apps to land high-paying design roles.
+- Duration: 1 month
+
+### Photoshop
+- URL: https://www.urbancode.in/courses/ui-ux-designing/photoshop
+- Summary: Unleash your creativity with our Adobe Photoshop masterclass. Learn professional photo editing, graphic design, and digital art to build an impressive visual portfolio.
+- Duration: 1 month
+
+### Graphic Design
+- URL: https://www.urbancode.in/courses/ui-ux-designing/graphic-design
+- Summary: Become an expert Graphic Designer. Master Photoshop, Illustrator, and visual storytelling to craft stunning brand identities and land creative industry jobs.
+- Duration: 1 month
+
+### Canva
+- URL: https://www.urbancode.in/courses/ui-ux-designing/canva
+- Summary: Master Canva design to create stunning social media graphics, presentations, and marketing materials instantly. Perfect for freelancers, marketers, and entrepreneurs.
+- Duration: 1 month
+
+## Cloud and DevOps
+Category page: https://www.urbancode.in/courses/cloud-and-devops
+
+### MuleSoft
+- URL: https://www.urbancode.in/courses/cloud-and-devops/mulesoft
+- Summary: Job-oriented MuleSoft weekend training from beginner to intermediate. Learn Mule 4, DataWeave, RAML/APIkit, connectors, error handling, MUnit, API security, and CloudHub deployment.
+- Duration: 2 months
+
+### Software AG WebMethods
+- URL: https://www.urbancode.in/courses/cloud-and-devops/software-ag-webmethods
+- Summary: Master Software AG webMethods for enterprise application integration. Learn Integration Server, Flow services, adapters, messaging, deployment, and API security for high-demand integration roles.
+- Duration: 2 months
+
+### AWS
+- URL: https://www.urbancode.in/courses/cloud-and-devops/aws
+- Summary: Launch your cloud computing career with the best AWS training in Chennai. Master cloud architecture, EC2, S3, VPC, Lambda, and DevOps integration with live lab practice and placement support.
+- Duration: 3 months
+
+### Google Cloud
+- URL: https://www.urbancode.in/courses/cloud-and-devops/google-cloud
+- Summary: Master Google Cloud Platform (GCP). Learn to design scalable cloud infrastructure, data pipelines, and AI integrations to pass GCP certification exams.
+- Duration: 3 months
+
+### Microsoft Azure
+- URL: https://www.urbancode.in/courses/cloud-and-devops/microsoft-azure
+- Summary: Become an Azure Cloud expert. Master cloud administration, infrastructure deployment, and DevOps practices to accelerate your career in enterprise IT.
+- Duration: 3 months
+
+### DevOps
+- URL: https://www.urbancode.in/courses/cloud-and-devops/devops
+- Summary: Master the complete DevOps lifecycle. Automate deployments and streamline CI/CD pipelines using Git, Docker, Kubernetes, and Jenkins for elite engineering roles.
+- Duration: 3 months
+
+### Kubernetes
+- URL: https://www.urbancode.in/courses/cloud-and-devops/kubernetes
+- Summary: Dominate container orchestration with expert Kubernetes training. Learn deployment, scaling, and cluster management for modern cloud-native applications.
+- Duration: 2 months
+
+### Jenkins
+- URL: https://www.urbancode.in/courses/cloud-and-devops/jenkins
+- Summary: Master Jenkins for robust CI/CD automation. Streamline software delivery, automate testing, and secure agile development pipelines for top enterprise roles.
+- Duration: 1.5 months
+
+### Terraform
+- URL: https://www.urbancode.in/courses/cloud-and-devops/terraform
+- Summary: Become an Infrastructure as Code (IaC) expert. Master Terraform to automate massive cloud deployments across AWS, Azure, and GCP seamlessly.
+- Duration: 2 months
+
+## AI and Data Science
+Category page: https://www.urbancode.in/courses/ai-and-data-science
+
+### Data Analytics
+- URL: https://www.urbancode.in/courses/ai-and-data-science/data-analytics
+- Summary: Transform raw data into strategic decisions. Master Excel, SQL, Python, Power BI, and Tableau to secure lucrative roles as a professional Data Analyst.
+- Duration: 3 months
+
+### AI and ML
+- URL: https://www.urbancode.in/courses/ai-and-data-science/ai-and-ml
+- Summary: Lead the data revolution. Master Python, Artificial Intelligence, and Machine Learning algorithms to build predictive models and secure top Data Scientist roles.
+- Duration: 3 month
+
+### Gen AI
+- URL: https://www.urbancode.in/courses/ai-and-data-science/gen-ai
+- Summary: Master next-generation artificial intelligence with our practical Generative AI course in Chennai. Learn prompt engineering, LLMs, LangChain, RAG architectures, and vector databases with hands-on live projects and placement support.
+- Duration: 3 months
+
+### Python for Data Analyst
+- URL: https://www.urbancode.in/courses/ai-and-data-science/python-for-data-analyst
+- Summary: Build a strong foundation in Python programming and data analysis. Master Python fundamentals, Pandas for data processing, and Matplotlib for insightful visualizations.
+- Duration: 2 months
+
+### Power BI
+- URL: https://www.urbancode.in/courses/ai-and-data-science/power-bi
+- Summary: Transform business data into actionable strategies. Master Power BI dashboard creation and DAX functions to secure lucrative Business Intelligence roles.
+- Duration: 1 month
+
+### Tableau
+- URL: https://www.urbancode.in/courses/ai-and-data-science/tableau
+- Summary: Become a sought-after Data Storyteller. Master Tableau's visual analytics to drive data-driven corporate decisions and command high-paying analytics jobs.
+- Duration: 1 month
+
+### SAS
+- URL: https://www.urbancode.in/courses/ai-and-data-science/sas
+- Summary: Propel your analytics career with expert SAS training. Master data management, predictive modeling, and business intelligence to lead data-driven corporate strategies.
+- Duration: 1 month
+
+### R Programming
+- URL: https://www.urbancode.in/courses/ai-and-data-science/r-programming
+- Summary: Master R Programming for data science and statistical analysis. Learn advanced algorithms, data visualization, and predictive modeling for top analytics roles.
+- Duration: 2 month
+
+### Data Analyst with Microsoft Azure
+- URL: https://www.urbancode.in/courses/ai-and-data-science/data-analyst-with-microsoft-azure
+- Summary: Become a job-ready Data Analyst with Microsoft Azure. Master SQL, Python, Azure Data Factory, and Power BI to extract, transform, analyze, and visualize data in cloud-powered workflows.
+- Duration: 3 months
+- Topics: Azure, SQL, Python, Power BI, ADF, Excel
+
+## Data Engineering
+Category page: https://www.urbancode.in/courses/data-engineering
+
+### Data Engineering with Microsoft Azure
+- URL: https://www.urbancode.in/courses/data-engineering/data-engineering-with-microsoft-azure
+- Summary: Master Data Engineering on Microsoft Azure. Build scalable pipelines using Azure Synapse, Azure Data Factory, Apache Spark, and Databricks. Gain hands-on expertise for cloud data engineering roles.
+- Duration: 3 months
+- Topics: Azure, SQL, Python, Spark, Databricks, ADF, Synapse
+
+### Data Engineering with GCP 
+- URL: https://www.urbancode.in/courses/data-engineering/data-engineering-with-gcp
+- Summary: Master Data Engineering with hands-on training in Google Cloud, Apache Airflow, MySQL, and Python. Gain industry-ready skills to design, build, and maintain scalable data pipelines for modern applications.
+- Duration: 3 month
+
+## Database
+Category page: https://www.urbancode.in/courses/database
+
+### MongoDB Database
+- URL: https://www.urbancode.in/courses/database/mongodb-database
+- Summary: Master MongoDB from basics to advanced with real-time projects and hands-on labs. Learn data modeling, indexing, aggregation, and secure deployment for modern applications.
+- Duration: 1 month
+
+### MSSQL Database
+- URL: https://www.urbancode.in/courses/database/mssql-database
+- Summary: Become a certified MSSQL Database Administrator. Master complex querying, performance tuning, and enterprise security for lucrative IT roles.
+- Duration: 1 month
+
+### MySQL Database
+- URL: https://www.urbancode.in/courses/database/mysql-database
+- Summary: Master MySQL architecture and advanced querying. Build highly optimized Relational Database systems and fast-track your backend developer career.
+- Duration: 1 month
+
+### PostgreSQL Database
+- URL: https://www.urbancode.in/courses/database/postgresql-database
+- Summary: Master PostgreSQL from basics to advanced with hands-on projects, queries, and performance tuning. Gain industry-ready database skills to design, manage, and secure powerful applications.
+- Duration: 1 month
+
+## Software Testing
+Category page: https://www.urbancode.in/courses/software-testing
+
+### Java
+- URL: https://www.urbancode.in/courses/software-testing/java
+- Summary: Learn Core Java from scratch — covering programming fundamentals, OOP, collections, exception handling, and file operations with practical examples.
+- Duration: 1 month
+
+### Selenium
+- URL: https://www.urbancode.in/courses/software-testing/selenium
+- Summary: Master Selenium automation testing with our job-oriented Software Testing course in Chennai. Learn WebDriver, locators, TestNG, Page Object Model (POM), and CI/CD pipelines with placement support.
+- Duration: 1 month
+
+### Playwright
+- URL: https://www.urbancode.in/courses/software-testing/playwright
+- Summary: Master Playwright automation testing in Chennai. Learn modern cross-browser web and API testing with JavaScript and TypeScript, parallel execution, and CI/CD pipelines with placement assistance.
+- Duration: 1 month
+
+### TypeScript
+- URL: https://www.urbancode.in/courses/software-testing/typescript
+- Summary: Master testing in TypeScript — write reliable, maintainable, and high-quality tests using Jest, Mocha, and Playwright with TypeScript.
+- Duration: 1 month
+
+## Net Working
+Category page: https://www.urbancode.in/courses/net-working
+
+### CCNA
+- URL: https://www.urbancode.in/courses/net-working/ccna
+- Summary: Master the fundamentals of computer networks — learn IP addressing, routing, switching, and real-world troubleshooting to build a strong foundation in networking.
+- Duration: 1 month
+
+### Cybersecurity
+- URL: https://www.urbancode.in/courses/net-working/cybersecurity
+- Summary: Become a Cybersecurity Analyst. Master network defense, threat hunting, and modern risk management to protect enterprise data and secure elite IT security roles.
+- Duration: 1 month
+
+### Ethical Hacking
+- URL: https://www.urbancode.in/courses/net-working/ethical-hacking
+- Summary: Master the art of ethical hacking with hands-on training in cybersecurity tools and real-world simulations.
+- Duration: 1 month
+
+## Digital Marketing
+Category page: https://www.urbancode.in/courses/digital-marketing
+
+### SEO
+- URL: https://www.urbancode.in/courses/digital-marketing/seo
+- Summary: Dominate search engine rankings. Master SEO, advanced keyword strategy, and technical optimization to drive explosive organic traffic and secure top growth marketing roles.
+- Duration: 1 month
+
+### Social Media Management
+- URL: https://www.urbancode.in/courses/digital-marketing/social-media-management
+- Summary: Become a Social Media expert. Master algorithm-driven content strategies across Instagram, LinkedIn, and Facebook to generate massive brand growth and secure digital marketing careers.
+- Duration: 1 month
+
+### LinkedIn Marketing and Personal Branding
+- URL: https://www.urbancode.in/courses/digital-marketing/linkedin-marketing-and-personal-branding
+- Summary: Accelerate your professional growth. Master LinkedIn algorithms, B2B lead generation, and elite personal branding to attract high-paying clients and career opportunities.
+- Duration: 1 month
+
+### Meta Campaigns
+- URL: https://www.urbancode.in/courses/digital-marketing/meta-campaigns
+- Summary: Master Facebook and Instagram advertising. Learn algorithm-busting Meta Ads strategies to drive massive ROI and secure top-tier performance marketing roles.
+- Duration: 1 month
+
+## Health Care
+Category page: https://www.urbancode.in/courses/health-care
+
+### Medical Coding
+- URL: https://www.urbancode.in/courses/health-care/medical-coding
+- Summary: Launch a high-demand healthcare career. Master ICD, CPT, and HCPCS coding standardizations to secure lucrative roles in international medical billing and compliance.
+- Duration: 1 month
+
+### Medical Billing
+- URL: https://www.urbancode.in/courses/health-care/medical-billing
+- Summary: Become a certified Medical Billing expert. Master healthcare finance processing, accurate coding, and insurance compliance for secure, high-paying career opportunities.
+- Duration: 1 month
+
+## Languages
+Category page: https://www.urbancode.in/courses/languages
+
+### IELTS General Training
+- URL: https://www.urbancode.in/courses/languages/ielts-general-training
+- Summary: Master IELTS General Training with comprehensive modules covering Listening, Reading, Writing, and Speaking to achieve your target band score.
+- Duration: Flexible
+
+### English Language
+- URL: https://www.urbancode.in/courses/languages/english-language
+- Summary: Our English language modules are designed to help you develop strong communication skills step by step. Each level focuses on building your confidence and fluency in everyday English.
+- Duration: 3 Months
+
+### Corporate Communication
+- URL: https://www.urbancode.in/courses/languages/corporate-communication
+- Summary: Elevate your professional presence. Master corporate writing, high-impact presentations, and executive etiquette to accelerate your corporate career trajectory.
+- Duration: 1 month
+
+### Spoken English
+- URL: https://www.urbancode.in/courses/languages/spoken-english
+- Summary: Speak English with supreme confidence. Master advanced pronunciation, engaging fluency, and professional grammar to unlock global career opportunities.
+- Duration: 1 month
+
+## Kidz Space
+Category page: https://www.urbancode.in/courses/kidz-space
+
+### Junior Web Development
+- URL: https://www.urbancode.in/courses/kidz-space/junior-web-development
+- Summary: Introduce kids to the digital world by teaching them how to build colorful, interactive web pages using HTML, CSS, and simple JavaScript.
+- Duration: 1 month
+
+### Python Core
+- URL: https://www.urbancode.in/courses/kidz-space/python-core
+- Summary: A playful introduction to Python for kids — learn how to think like a programmer, write code, and create fun projects step by step.
+- Duration: 1 month
+
+### Advanced Python
+- URL: https://www.urbancode.in/courses/kidz-space/advanced-python
+- Summary: Take your Python skills to the next level! Learn how to build real-world apps, create smart programs, and explore cool Python libraries.
+- Duration: 1 month
+
+### C Programming
+- URL: https://www.urbancode.in/courses/kidz-space/c-programming
+- Summary: Learn the basics of C programming through games, problem-solving, and fun logic-building activities designed just for kids.
+- Duration: 1 month
+
+### CPP Programming
+- URL: https://www.urbancode.in/courses/kidz-space/cpp-programming
+- Summary: Step into the world of C++ — learn how games, apps, and real software are built using fun coding projects and logical challenges.
+- Duration: 1 month
+
+### SQL for Kids
+- URL: https://www.urbancode.in/courses/kidz-space/sql-for-kids
+- Summary: Discover how data works! Learn how to store, search, and organize information using fun, kid-friendly SQL lessons and projects.
+- Duration: 1 month
+
+### Graphic Designing
+- URL: https://www.urbancode.in/courses/kidz-space/graphic-designing
+- Summary: Turn your imagination into art! Learn to design posters, logos, and digital art using simple kid-friendly design tools.
+- Duration: 1 month
+
+### AI and ML
+- URL: https://www.urbancode.in/courses/kidz-space/ai-and-ml
+- Summary: Discover the amazing world of Artificial Intelligence! Learn how computers recognize images, play games, and think like a human through fun, interactive projects.
+- Duration: 3 month
+
+## CRM
+Category page: https://www.urbancode.in/courses/crm
+
+### Salesforce Administrator
+- URL: https://www.urbancode.in/courses/crm/salesforce-administrator
+- Summary: Master Salesforce Administration with hands-on training, real-time projects, and expert guidance. Build skills to manage, customize, and optimize Salesforce for any business.
+- Duration: 1 month
+
+### Salesforce Developer
+- URL: https://www.urbancode.in/courses/crm/salesforce-developer
+- Summary: Launch your high-paying CRM career. Master Salesforce Development, Apex coding, and Lightning components to build elite enterprise applications.
+- Duration: 1 month
+
+## App Development
+Category page: https://www.urbancode.in/courses/app-development
+
+### React Native
+- URL: https://www.urbancode.in/courses/app-development/react-native
+- Summary: Build high-performance cross-platform mobile apps with expert React Native training. Master JavaScript components and Native APIs for highly lucrative iOS & Android development careers.
+- Duration: 1 month
+
+## Automation
+Category page: https://www.urbancode.in/courses/automation
+
+### Microsoft Power Automate
+- URL: https://www.urbancode.in/courses/automation/microsoft-power-automate
+- Summary: Master enterprise automation with Microsoft Power Automate. Learn to build automated, instant, and scheduled flows, integrate AI Builder, and manage professional ALM processes.
+- Duration: 1.5 months
+
+## Contact
+- Website: https://www.urbancode.in
+- Email: info@urbancode.in
+- Phone: +91 9429694123
+- Book demo: https://www.urbancode.in/book-demo

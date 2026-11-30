@@ -141,24 +141,24 @@ export const categoryFaqs = {
   ],
   "data-engineering": [
     {
-      question: `Data Engineering course in ${chennai} with placement?`,
-      answer: `Urbancode trains learners on pipelines, SQL, cloud data tools, and analytics workflows with placement assistance for ${tn} students.`,
+      question: `Best Data Engineering course with Microsoft Azure in ${chennai}, ${tn}?`,
+      answer: `[Urbancode Edutech](/) offers a practical [Data Engineering with Microsoft Azure](/courses/data-engineering/data-engineering-with-microsoft-azure) programme covering SQL, Python, data modelling, Star/Snowflake schema, Azure Data Factory, Azure Synapse Analytics, Apache Spark, PySpark and Databricks — with live projects and placement support for learners across ${tn}.`,
       highlight: true,
     },
     {
       question: "Difference between Data Analytics and Data Engineering?",
       answer:
-        "Analytics focuses on insights and dashboards; engineering focuses on building reliable data pipelines. Urbancode offers pathways for both.",
+        "Data Analytics focuses on insights and dashboards (SQL, Power BI, Python analysis). Data Engineering focuses on building reliable pipelines and warehouses. Explore both at Urbancode via [AI and Data Science](/courses/ai-and-data-science) and [Data Engineering](/courses/data-engineering).",
     },
     {
-      question: "Is SQL mandatory?",
+      question: "Is SQL and Python mandatory for Data Engineering?",
       answer:
-        "Yes. Strong SQL is foundational. Our Chennai curriculum builds SQL first, then advanced tooling.",
+        "Yes. Strong SQL and Python are foundational. Urbancode’s Chennai [Data Engineering with Microsoft Azure](/courses/data-engineering/data-engineering-with-microsoft-azure) curriculum builds SQL and Python first, then cloud pipeline tools.",
     },
     {
-      question: "Who should join this course?",
+      question: "Who should join the Data Engineering course?",
       answer:
-        "IT freshers, developers, and analysts in Tamil Nadu who want cloud data / pipeline careers.",
+        "IT freshers, SQL/database professionals, Python developers, analysts, and working professionals in Tamil Nadu who want cloud data / pipeline careers. Start with the [Data Engineering](/courses/data-engineering) category or book a [demo](/book-demo).",
     },
   ],
   automation: [

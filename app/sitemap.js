@@ -58,11 +58,12 @@ export default function sitemap() {
   Object.entries(coursesData).forEach(([categoryName, category]) => {
     const categorySlug = slugifyCategoryName(categoryName);
     (category.courses || []).forEach((course) => {
-      if (!course?.title || course.locked) return;
+      // Index all course pages (locked = enrollment UI only, still public SEO pages)
+      if (!course?.title) return;
       courseRoutes.push(
         entry(
           `/courses/${categorySlug}/${slugifyCourseTitle(course.title)}`,
-          0.9,
+          course.locked ? 0.75 : 0.9,
           "weekly"
         )
       );

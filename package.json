@@ -8,7 +8,8 @@
     "dev:turbo": "next dev --turbopack",
     "start": "next start",
     "export": "next export",
-    "sitemap": "next-sitemap"
+    "sitemap": "next-sitemap",
+    "generate:llms": "node scripts/generate-llms-txt.js"
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.22.0",
