@@ -31,9 +31,9 @@ const INTEREST_OPTIONS = [
 ];
 
 const BULLETS = [
-  "Personalised university and country shortlist",
-  "Clear guidance on eligibility and documents",
-  "Visa, scholarship and loan advice in one place",
+  "Personalised university and destination shortlist",
+  "Clear guidance on eligibility, SOPs and documents",
+  "Visa checklist, scholarship info and loan guidance at Velachery",
 ];
 
 export default function StudyAbroadV2Consult() {
@@ -141,8 +141,9 @@ export default function StudyAbroadV2Consult() {
             </h2>
 
             <p className="sa-v2-consult-desc">
-              Discuss your goals with an expert counsellor. It&apos;s free,
-              with no obligation, and focused on what&apos;s right for you.
+              Discuss your overseas study plans with a counsellor at our
+              Velachery, Chennai desk or online. Admissions, scholarships and
+              visas depend on universities and immigration authorities.
             </p>
 
             {/* Bullet checklist */}

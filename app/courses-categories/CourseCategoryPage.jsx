@@ -43,120 +43,134 @@ const COSMIC_STARS = Array.from({ length: 60 }, (_, i) => {
 });
 
 const toolLogos = [
-  { name: 'Angular', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/angularjs/angularjs-original.svg', desc: 'Master Angular to build industry-ready single-page applications. Our curriculum focuses on TypeScript, RxJS, and high-performance front-end architecture.', link: '/courses/fullstack-development' },
-  { name: 'GitHub', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg', desc: 'Global standard for version control. Learn Git workflows, pull requests, and CI/CD integration to succeed in modern collaborative coding environments.', link: '/courses/software-testing' },
-  { name: 'React', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg', desc: 'React is the most popular library for modern web interfaces. Learn hooks, state management, and component-driven design in our expert-led modules.', link: '/courses/fullstack-development' },
-  { name: 'Python', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg', desc: 'The preferred language for Data Science and AI. Learn Python fundamentals to advanced automation and machine learning at Chennai\'s top IT institute.', link: '/courses/programming-languages' },
-  { name: 'MongoDB', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg', desc: 'Master NoSQL with MongoDB. Gain expertise in document-based databases, indexing, and aggregation for scalable, data-intensive modern applications.', link: '/courses/database' },
-  { name: 'Terraform', logo: 'https://www.vectorlogo.zone/logos/terraformio/terraformio-icon.svg', desc: 'Infrastructure as Code (IaC) with Terraform. Learn to automate cloud infrastructure across AWS and Azure for faster and safer deployments.', link: '/courses/cloud-and-devops' },
-  { name: 'Kubernetes', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg', desc: 'Orchestrate containers like a pro. Master Kubernetes (K8s) for scaling, managing, and automating containerized applications in production.', link: '/courses/cloud-and-devops' },
-  { name: 'AWS', logo: '/images/home/tools/aws.svg', desc: 'Get certified in AWS Cloud. Learn EC2, S3, Lambda, and cloud security from industry experts to lead cloud transformation projects.', link: '/courses/cloud-and-devops' },
-  { name: 'Azure', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg', desc: 'Scale with Microsoft Azure. Our training covers cloud solutions architecture, virtual machines, and cloud-native application development.', link: '/courses/cloud-and-devops' },
-  { name: 'Jenkins', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg', desc: 'Automate your life with Jenkins. Master CI/CD pipelines, build automation, and DevOps integration to speed up software delivery cycles.', link: '/courses/cloud-and-devops' },
-  { name: 'Docker', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg', desc: 'Containerization simplified with Docker. Learn to package, ship, and run any application as a portable container for consistent development.', link: '/courses/cloud-and-devops' },
-  { name: 'Node.js', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg', desc: 'High-speed backend development with Node.js. Master asynchronous programming, Express, and REST APIs for scalable real-time web applications.', link: '/courses/fullstack-development' },
-  { name: 'TensorFlow', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg', desc: 'Build brain-like models with TensorFlow. Dive into Deep Learning, Neural Networks, and AI-driven automation using powerful frameworks.', link: '/courses/ai-and-data-science' },
-  { name: 'PyTorch', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg', desc: 'Flexible Deep Learning with PyTorch. Master computer vision, natural language processing (NLP), and sophisticated AI model development.', link: '/courses/ai-and-data-science' },
-  { name: 'Java', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg', desc: 'Robust enterprise development starts here. Master Java Collections, Multi-threading, and Spring Boot to build large-scale secure software systems.', link: '/courses/programming-languages' },
-  { name: 'Gen AI', logo: 'https://cdn.svgporn.com/logos/openai-icon.svg', desc: 'Join the AI revolution. Learn Generative AI, Large Language Models (LLMs), and Prompt Engineering to stay ahead in the age of Automation.', link: '/courses/ai-and-data-science' },
-  { name: 'Power BI', logo: 'https://cdn.svgporn.com/logos/microsoft-power-bi.svg', desc: 'Visualize data effectively with Power BI. Learn to create professional business intelligence reports and interactive dashboards for data-driven decisions.', link: '/courses/ai-and-data-science' },
-  { name: 'Spark', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/apachespark/apachespark-original.svg', desc: 'Process Big Data at lightning speed. Master Spark for large-scale data processing, streaming, and SQL analytics in modern data environments.', link: '/courses/data-engineering' },
-  { name: 'Power Automate', logo: '/images/home/tools/power-automate.svg', desc: 'Transform business processes with intelligent automation. Master Microsoft Power Automate to build scalable workflows and integrate AI efficiently.', link: '/courses/automation' },
-  { name: 'SharePoint', logo: '/images/home/tools/sharepoint.svg', desc: 'Master SharePoint for advanced document management and collaboration. Learn to build modern intranets and integrate with Power Platform.', link: '/courses/automation' },
-  { name: 'Teams', logo: '/images/home/tools/ms-teams.svg', desc: 'Collaborate like a pro. Learn to integrate Microsoft Teams with Power Automate and SharePoint for seamless business workflows.', link: '/courses/automation' },
-  { name: 'Power Platform', logo: '/images/home/tools/microsoft.svg', desc: 'Master the entire Power Platform suite including Power Apps, Power BI, and Power Automate to build end-to-end business solutions.', link: '/courses/automation' }
+  { name: 'Angular', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/angularjs/angularjs-original.svg', desc: 'Master Angular to build industry-ready single-page applications. Our curriculum focuses on TypeScript, RxJS, and high-performance front-end architecture.', link: '/angular-training-in-chennai' },
+  { name: 'GitHub', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg', desc: 'Global standard for version control. Learn Git workflows, pull requests, and CI/CD integration to succeed in modern collaborative coding environments.', link: '/software-testing-course-in-chennai' },
+  { name: 'React', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg', desc: 'React is the most popular library for modern web interfaces. Learn hooks, state management, and component-driven design in our expert-led modules.', link: '/reactjs-training-in-chennai' },
+  { name: 'Python', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg', desc: 'The preferred language for Data Science and AI. Learn Python fundamentals to advanced automation and machine learning with Urbancode in Chennai and online.', link: '/core-python-training-in-chennai' },
+  { name: 'MongoDB', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg', desc: 'Master NoSQL with MongoDB. Gain expertise in document-based databases, indexing, and aggregation for scalable, data-intensive modern applications.', link: '/mongodb-database-training-in-chennai' },
+  { name: 'Terraform', logo: 'https://www.vectorlogo.zone/logos/terraformio/terraformio-icon.svg', desc: 'Infrastructure as Code (IaC) with Terraform. Learn to automate cloud infrastructure across AWS and Azure for faster and safer deployments.', link: '/terraform-training-in-chennai' },
+  { name: 'Kubernetes', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg', desc: 'Orchestrate containers like a pro. Master Kubernetes (K8s) for scaling, managing, and automating containerized applications in production.', link: '/kubernetes-training-in-chennai' },
+  { name: 'AWS', logo: '/images/home/tools/aws.svg', desc: 'Get certified in AWS Cloud. Learn EC2, S3, Lambda, and cloud security from industry experts to lead cloud transformation projects.', link: '/aws-training-in-chennai' },
+  { name: 'Azure', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg', desc: 'Scale with Microsoft Azure. Our training covers cloud solutions architecture, virtual machines, and cloud-native application development.', link: '/microsoft-azure-training-in-chennai' },
+  { name: 'Jenkins', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg', desc: 'Automate your life with Jenkins. Master CI/CD pipelines, build automation, and DevOps integration to speed up software delivery cycles.', link: '/jenkins-training-in-chennai' },
+  { name: 'Docker', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg', desc: 'Containerization simplified with Docker. Learn to package, ship, and run any application as a portable container for consistent development.', link: '/devops-training-in-chennai' },
+  { name: 'Node.js', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg', desc: 'High-speed backend development with Node.js. Master asynchronous programming, Express, and REST APIs for scalable real-time web applications.', link: '/mern-stack-training-in-chennai' },
+  { name: 'TensorFlow', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg', desc: 'Build brain-like models with TensorFlow. Dive into Deep Learning, Neural Networks, and AI-driven automation using powerful frameworks.', link: '/ai-and-machine-learning-training-in-chennai' },
+  { name: 'PyTorch', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg', desc: 'Flexible Deep Learning with PyTorch. Master computer vision, natural language processing (NLP), and sophisticated AI model development.', link: '/ai-and-machine-learning-training-in-chennai' },
+  { name: 'Java', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg', desc: 'Robust enterprise development starts here. Master Java Collections, Multi-threading, and Spring Boot to build large-scale secure software systems.', link: '/core-java-training-in-chennai' },
+  { name: 'Generative AI', logo: 'https://cdn.svgporn.com/logos/openai-icon.svg', desc: 'Join the AI revolution. Learn Generative AI, Large Language Models (LLMs), and Prompt Engineering to stay ahead in the age of Automation.', link: '/generative-ai-training-in-chennai' },
+  { name: 'Power BI', logo: 'https://cdn.svgporn.com/logos/microsoft-power-bi.svg', desc: 'Visualize data effectively with Power BI. Learn to create professional business intelligence reports and interactive dashboards for data-driven decisions.', link: '/power-bi-training-in-chennai' },
+  { name: 'Spark', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/apachespark/apachespark-original.svg', desc: 'Process Big Data at lightning speed. Master Spark for large-scale data processing, streaming, and SQL analytics in modern data environments.', link: '/data-engineering-with-microsoft-azure-training-in-chennai' },
+  { name: 'Power Automate', logo: '/images/home/tools/power-automate.svg', desc: 'Transform business processes with intelligent automation. Master Microsoft Power Automate to build scalable workflows and integrate AI efficiently.', link: '/microsoft-power-automate-training-in-chennai' },
+  { name: 'SharePoint', logo: '/images/home/tools/sharepoint.svg', desc: 'Master SharePoint for advanced document management and collaboration. Learn to build modern intranets and integrate with Power Platform.', link: '/microsoft-sharepoint-training-in-chennai' },
+  { name: 'Teams', logo: '/images/home/tools/ms-teams.svg', desc: 'Collaborate like a pro. Learn to integrate Microsoft Teams with Power Automate and SharePoint for seamless business workflows.', link: '/microsoft-power-platform-automation-course-in-chennai' },
+  { name: 'Power Platform', logo: '/images/home/tools/microsoft.svg', desc: 'Master the entire Power Platform suite including Power Apps, Power BI, and Power Automate to build end-to-end business solutions.', link: '/microsoft-power-platform-automation-course-in-chennai' }
 ];
 
 const courses = [
   {
-    title: "Fullstack Development",
-    desc: "Master Web Development with our full stack training. Learn HTML, CSS, JavaScript, React, and Node.js through hands-on projects and guaranteed placement support.",
+    title: "Full Stack Development",
+    desc: "Master web engineering with Full Stack training in Chennai. Learn HTML, CSS, JavaScript, React and Node.js through live projects with placement support.",
     img: webDevImg,
-    link: "/courses/fullstack-development",
-    badge: "10 Courses",
+    link: "/full-stack-development-course-in-chennai",
+    badge: "12 Courses",
   },
   {
     title: "Software Testing",
-    desc: "Launch your QA career with top software testing courses. Master manual testing, Selenium automation, and CI/CD tools to deliver bug-free applications globally.",
+    desc: "Build your QA engineering foundation with manual testing, Selenium and Playwright automation, API testing, and CI/CD workflows.",
     img: softwareTestingImg,
-    link: "/courses/software-testing",
+    link: "/software-testing-course-in-chennai",
     badge: "4 Courses",
   },
   {
-    title: "Cloud & DevOps",
-    desc: "Accelerate your career with our Cloud Computing & DevOps certification. Master AWS, Docker, Kubernetes, and CI/CD pipelines for scalable modern IT infrastructure.",
+    title: "Cloud Computing & DevOps",
+    desc: "Develop Cloud Computing and DevOps skills across AWS, Azure, Google Cloud, Docker, Kubernetes, Jenkins, MuleSoft and Terraform.",
     img: cloudImg,
-    link: "/courses/cloud-and-devops",
+    link: "/cloud-computing-and-devops-course-in-chennai",
     badge: "9 Courses",
   },
   {
     title: "Programming Languages",
-    desc: "Build a strong coding foundation with our core programming language courses. Master C, C++, Java, Python, and SAP ABAP through hands-on logic building and software development.",
+    desc: "Build a strong coding foundation across C, C++, Java, Python, DSA, HTML/CSS, and SAP ABAP through hands-on logic building.",
     img: programmingImg,
-    link: "/courses/programming-languages",
+    link: "/programming-languages-course-in-chennai",
     badge: "8 Courses",
   },
   {
     title: "UI/UX Designing",
-    desc: "Design seamless digital experiences with our professional UI/UX Design training. Master Figma, wireframing, user research, and prototyping to build user-centric applications.",
+    desc: "Design intuitive digital interfaces with Figma, Photoshop, Graphic Design, and Canva through wireframing, research, and prototyping.",
     img: uiuxImg,
-    link: "/courses/ui-ux-designing",
+    link: "/ui-ux-designing-course-in-chennai",
     badge: "4 Courses",
   },
   {
-    title: "AI and Data Science",
-    desc: "Unlock lucrative career opportunities with our AI and Data Science certification. Master Generative AI, machine learning, deep learning, NLP, and Python to build predictive models.",
+    title: "AI & Data Science",
+    desc: "Learn Python, Data Analytics, Power BI, Tableau, AI & Machine Learning, and Generative AI to analyse data and build AI-powered solutions.",
     img: dataScienceImg,
-    link: "/courses/ai-and-data-science",
+    link: "/ai-and-data-science-course-in-chennai",
     badge: "9 Courses",
   },
   {
     title: "Data Engineering",
-    desc: "Learn to architect scalable data pipelines. Our Data Engineering courses cover big data frameworks, Hadoop, Spark, and cloud solutions for modern data ecosystems.",
+    desc: "Architect scalable data pipelines with Azure Data Factory, Synapse, Spark, PySpark, Databricks, and Google Cloud.",
     img: dataengineeringImg,
-    link: "/courses/data-engineering",
+    link: "/data-engineering-course-in-chennai",
     badge: "2 Courses",
   },
   {
-    title: "Database",
-    desc: "Master database management systems. Learn SQL, PostgreSQL, and NoSQL architecture to efficiently design, query, and manage complex enterprise data structures.",
+    title: "Database Management",
+    desc: "Learn database design, querying, and optimization across MongoDB, Microsoft SQL Server, MySQL, and PostgreSQL.",
     img: databaseImg,
-    link: "/courses/database",
+    link: "/database-management-course-in-chennai",
     badge: "4 Courses",
   },
   {
-    title: "Cybersecurity & Networking",
-    desc: "Protect digital assets with our Cybersecurity & Networking training. Learn ethical hacking, network protocols, and security practices to defend against cyber threats.",
+    title: "Networking & Cybersecurity",
+    desc: "Build networking and defensive security skills covering CCNA routing and switching, cybersecurity principles, and ethical hacking.",
     img: cyberSecurityImg,
-    link: "/courses/net-working",
-    badge: "2 Courses",
+    link: "/networking-and-cybersecurity-course-in-chennai",
+    badge: "3 Courses",
   },
   {
     title: "Digital Marketing",
-    desc: "Dominate the digital space with our comprehensive Digital Marketing courses. Master SEO, SEM, social media management, and analytics to drive exponential business growth.",
+    desc: "Master SEO, Social Media Marketing, LinkedIn branding, and Meta advertising campaigns for measurable digital growth.",
     img: seoImg,
-    link: "/courses/digital-marketing",
+    link: "/digital-marketing-course-in-chennai",
     badge: "4 Courses",
   },
   {
-    title: "CRM",
-    desc: "Optimize client relationships with professional CRM training. Learn Salesforce and other top platforms to automate sales workflows and manage customer data effectively.",
-    img: crmImg,
-    link: "/courses/crm",
+    title: "Healthcare & Medical Coding",
+    desc: "Prepare for clinical documentation, ICD-10-CM, CPT coding, HCPCS Level II and medical billing revenue cycle careers.",
+    img: medicalCodingImg,
+    link: "/healthcare-and-medical-coding-course-in-chennai",
     badge: "2 Courses",
   },
   {
-    title: "Automation",
-    desc: "Master Automation with Urbancode. Learn to build intelligent bots and streamline business workflows using top Automation tools like Power Automate.",
+    title: "Salesforce & CRM",
+    desc: "Learn Salesforce administration and Apex/LWC development to manage customer workflows and enterprise CRM systems.",
+    img: crmImg,
+    link: "/salesforce-and-crm-course-in-chennai",
+    badge: "2 Courses",
+  },
+  {
+    title: "Microsoft Power Platform & Automation",
+    desc: "Automate business approvals, notifications, and Microsoft 365 workflows using Microsoft Power Automate.",
     img: automationImg,
-    link: "/courses/automation",
+    link: "/microsoft-power-platform-automation-course-in-chennai",
     badge: "1 Course",
   },
   {
-    title: "Languages",
-    desc: "Build strong communication skills and master global languages like English, French, and German.",
+    title: "Mobile App Development",
+    desc: "Build cross-platform iOS and Android mobile applications using React Native components, navigation and REST APIs.",
+    img: appDevImg,
+    link: "/mobile-app-development-course-in-chennai",
+    badge: "1 Course",
+  },
+  {
+    title: "Spoken English & Foreign Languages",
+    desc: "Build strong workplace communication skills, Spoken English fluency, Corporate Communication and IELTS General Training.",
     img: languagesImg,
-    link: "/courses/languages",
+    link: "/english-and-foreign-languages-course-in-chennai",
     badge: "4 Courses",
   },
 ];
@@ -171,7 +185,7 @@ const CourseCategoryPage = () => {
         <div className="expert-container">
           <div className="expert-text">
             <h1>
-              Empower Your Future with <br />
+              Choose your IT domain with <br />
               <span className="text-success text-shine">Expert-Led Courses</span>
             </h1>
             
@@ -187,7 +201,7 @@ const CourseCategoryPage = () => {
               </div>
             ) : (
               <p>
-                Elevate your tech career with Chennai's leading IT training institute. We offer industry-aligned certification courses in Full Stack Web Development, Python, AWS Cloud, Data Science, and Software Testing. Designed for beginners and working professionals, our expert-led programs feature hands-on coding, real-time projects, and 100% guaranteed placement assistance to help you secure top software jobs globally.
+                Choose an IT domain at Urbancode: Full Stack, AI and Data Science, Data Engineering, Software Testing, Cloud and DevOps, Programming, Automation and more. Online and classroom options with Tamil/English mentoring where available, campuses in Velachery, Pallikaranai and Tirunelveli, plus placement assistance.
               </p>
             )}
           </div>

@@ -12,6 +12,8 @@ import HomeV2GetCertified from "./HomeV2GetCertified";
 import HomeV2VoiceVideos from "./HomeV2VoiceVideos";
 import HomeV2GoogleReviews from "./HomeV2GoogleReviews";
 import HomeV2Faq from "./HomeV2Faq";
+import HomeV2TrendingCourses from "./HomeV2TrendingCourses";
+import HomeV2InterviewPrep from "./HomeV2InterviewPrep";
 import V2PageReveal from "@/app/components/common/V2PageReveal";
 import "./NewHomePage.css";
 
@@ -67,6 +69,10 @@ export default function NewHomePage() {
       <HomeV2GoogleReviews />
 
       <HomeV2Faq />
+
+      <HomeV2TrendingCourses />
+
+      <HomeV2InterviewPrep />
     </V2PageReveal>
   );
 }

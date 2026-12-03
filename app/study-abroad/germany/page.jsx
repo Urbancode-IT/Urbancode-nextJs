@@ -14,36 +14,44 @@ const StudyInGERMANY = () => {
 
     const faqs = [
         {
-                "q": "Is education really free in Germany?",
-                "a": "Yes, most public universities in Germany do not charge tuition fees for bachelor's and many master's programs, even for international students. You only pay a small semester contribution."
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
         },
         {
-                "q": "Do I need to speak German to study there?",
-                "a": "While many undergraduate programs are taught in German, there is a growing number of programs (especially at the Master's level) taught entirely in English."
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
         },
         {
-                "q": "What is a Blocked Account (Sperrkonto)?",
-                "a": "A Blocked Account is a special type of bank account required for a German student visa, serving as proof that you have enough funds to support yourself for at least one year."
+                "q": "Is higher education tuition-free at public universities in Germany?",
+                "a": "Most German public universities charge no standard tuition fees for consecutive Bachelor's and Master's programmes, though students pay a modest semester contribution (Semesterbeitrag, often EUR 150–400). Note exceptions: Baden-Württemberg charges non-EU tuition, and select universities (such as TU Munich or private institutions) charge tuition fees."
+        },
+        {
+                "q": "Do I need to speak German to study in Germany?",
+                "a": "Many public and private Master's degrees in engineering, data science and management are taught fully in English, while German-taught undergraduate tracks require TestDaF or DSH—and learning basic German helps significantly with internships and daily life."
+        },
+        {
+                "q": "What is a Blocked Account (Sperrkonto) and APS certification?",
+                "a": "Indian applicants generally require an APS (Academic Evaluation Centre) certificate plus a Blocked Account (Sperrkonto) holding the German Federal Foreign Office minimum annual living amount (verify current threshold before applying) for student visa filing."
         },
         {
                 "q": "Can I stay in Germany after graduating?",
-                "a": "Yes, non-EU graduates can apply for an 18-month residence permit to look for a job related to their degree."
+                "a": "Non-EU graduates from recognised German higher-education institutions can generally apply for an 18-month job-seeker residence permit to find qualified employment matching their degree. Always verify current Make it in Germany / embassy rules."
         },
         {
-                "q": "What is the difference between a University and a Fachhochschule (UAS)?",
-                "a": "Universities focus more on theoretical knowledge and research, while Fachhochschulen (Universities of Applied Sciences) focus on practical training and industry connections."
+                "q": "What is the difference between a University (Universität) and a UAS (Hochschule/FH)?",
+                "a": "Universitäten emphasise theoretical research and doctoral pathways, while Universities of Applied Sciences (Fachhochschulen / Hochschulen für angewandte Wissenschaften) focus on applied engineering, business and mandatory industry internships."
         },
         {
-                "q": "Can I work part-time while studying?",
-                "a": "Yes, international students from outside the EU can work up to 120 full days or 240 half days per year."
+                "q": "Can I work part-time while studying in Germany?",
+                "a": "Under current German residence rules for international students, students from outside the EU/EEA may work up to 140 full days (or 280 half days) per year, or up to 20 hours per week under student-employment exemptions—confirm current Federal Foreign Office rules."
         },
         {
-                "q": "Is it difficult to find accommodation?",
-                "a": "Student dorms are affordable but limited. Many students live in shared apartments (WGs). It's advised to start looking for accommodation early."
+                "q": "How does student housing work in German university cities?",
+                "a": "Subsidised Studentenwerk dormitories offer lower rent than private rentals and shared flats (WGs), so early applications upon receiving your university admit are strongly recommended."
         },
         {
-                "q": "What are the intake seasons in Germany?",
-                "a": "The primary intake is the Winter semester (starting in October), with a secondary Summer semester (starting in April) available for some programs."
+                "q": "What are the main intake seasons in Germany?",
+                "a": "The primary intake is the Winter semester (September/October start, deadlines typically January–July), with a smaller Summer semester (March/April start) offered for selected degrees."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInGERMANY = () => {
                                 Study in <span className="country-banner-accent">Germany</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai guidance for German public &amp; applied-science universities, APS verification, Blocked Account prep and English-taught STEM tracks.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInGERMANY = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">Germany</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Germany is the heart of European engineering and technology. It offers world-class education, largely tuition-free at public universities, making it an incredibly attractive destination for international students.
+                                Germany stands out in continental Europe for engineering, automotive systems, robotics and applied sciences—offering English-taught Master&apos;s options and low or zero tuition at many public universities (subject to semester contributions and state/institution policies).
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                German universities provide an outstanding academic standard and are highly respected by employers worldwide. The education system strongly integrates theoretical learning with practical application, especially in STEM fields.
+                                From Urbancode&apos;s Velachery, Chennai desk, our counsellors help Indian applicants shortlist suitable TU9, Universität and Hochschule programmes, prepare APS documentation, navigate uni-assist timelines, and structure Blocked Account visa filings clearly.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInGERMANY = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -148,15 +156,15 @@ const StudyInGERMANY = () => {
                                 
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>1.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Little to no tuition fees at most public universities</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Low or zero tuition at most German public universities (semester contributions &amp; select state exceptions apply)</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>2.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>World leader in engineering, technology, and sciences</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Globally recognised strength in mechanical, automotive, industrial and software engineering</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>3.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>18-month post-study work visa to find employment</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>18-month post-study job-seeker residence permit option for eligible graduates</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>4.</span>
@@ -199,7 +207,7 @@ const StudyInGERMANY = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -220,19 +228,19 @@ const StudyInGERMANY = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In Germany, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                German universities follow the Bologna structure with 3-to-3.5-year Bachelor&apos;s degrees, 2-year (or 1.5-year) Master&apos;s degrees, and structured Doctoral programmes across both research universities and Universities of Applied Sciences (Hochschulen).
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in Germany offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                Popular English-taught programmes for Indian students include Automotive &amp; Mechanical Engineering, Embedded Systems, Data Science, Renewable Energy, Robotics, Logistics, and International Business.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in Germany offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                Many engineering and computing Master&apos;s tracks include mandatory industry internships or funded thesis collaborations with manufacturing and R&amp;D firms in Munich, Stuttgart, Berlin, Aachen and Hamburg.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in Germany significantly enhances global career prospects and networking opportunities.
+                                Connect with Urbancode&apos;s Velachery counsellors early—especially to plan APS certificate waiting times, IELTS/TestDaF targets, and public vs private tuition comparisons.
                             </p>
                         </div>
                     </div>
@@ -435,7 +443,7 @@ const StudyInGERMANY = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in Germany"
-                leadPlace="Study in Germany page — enquiry" 
+                leadPlace="Study in Germany page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

@@ -14,7 +14,16 @@ import Image from "next/image";
 import "./Courses.css";
 import coursesData from "./coursesData";
 import EnquiryFormModal from "@/app/components/common/EnquiryFormModal.jsx";
-import { slugifyCategoryName, slugifyCourseTitle } from "@/lib/courseSlugs";
+import {
+  CATEGORY_SEO_ROUTES,
+  findCategoryEntry,
+  getCategoryDisplayName,
+  getCategoryPath,
+  getCourseDisplayName,
+  getCoursePath,
+  slugifyCategoryName,
+  slugifyCourseTitle,
+} from "@/lib/courseSlugs";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Star, Users, Clock } from "lucide-react";
@@ -124,33 +133,19 @@ const defaultTools = [
   'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg'
 ];
 
-const categories = [
-  "Fullstack Development",
-  "Software Testing",
-  "AI and Data Science",
-  "Cloud and DevOps",
-  "Programming Languages",
-  "UI UX Designing",
-  "Database",
-  "Data Engineering",
-  "Net Working",
-  "Digital Marketing",
-  "CRM",
-  "Kidz Space",
-  "Automation",
-  "Languages",
-];
+const categories = CATEGORY_SEO_ROUTES.map((c) => c.key);
 
 const slugify = slugifyCategoryName;
-const deslugify = (slug) =>
-  categories.find((cat) => slugifyCategoryName(cat) === slug) || categories[0];
+const deslugify = (slug) => {
+  const entry = findCategoryEntry(coursesData, slug);
+  return entry ? entry[0] : categories[0];
+};
 
 export default function Courses({ categorySlug }) {
   const [selectedCourse, setSelectedCourse] = useState(null);
   
-  // Use categorySlug prop or default to first category
-  const [activeCategory, setActiveCategory] = useState(
-    categorySlug ? categorySlug.replace(/-/g, " ") : categories[0]
+  const [activeCategory, setActiveCategory] = useState(() =>
+    categorySlug ? deslugify(categorySlug) : categories[0]
   );
   
   // Keep a safe slug for routing
@@ -204,10 +199,11 @@ export default function Courses({ categorySlug }) {
 
   const activeCategoryData = coursesData[activeCategory] || {};
   
-  // Flatten all courses and inject their category slug for correct routing during search
+  // Flatten all courses and inject their category key/slug for correct routing during search
   const allCourses = Object.entries(coursesData).flatMap(([categoryName, catData]) => 
     (catData.courses || []).map(course => ({
       ...course,
+      parentCategoryName: categoryName,
       parentCategorySlug: slugify(categoryName)
     }))
   );
@@ -216,9 +212,15 @@ export default function Courses({ categorySlug }) {
     search.trim() === ""
       ? coursesData[activeCategory]?.courses || []
       : allCourses.filter(
-        (course) =>
-          course.title.toLowerCase().includes(search.toLowerCase()) ||
-          course.desc.toLowerCase().includes(search.toLowerCase())
+        (course) => {
+          const q = search.toLowerCase();
+          const disp = getCourseDisplayName(course.title, course.parentCategoryName).toLowerCase();
+          return (
+            course.title.toLowerCase().includes(q) ||
+            disp.includes(q) ||
+            course.desc.toLowerCase().includes(q)
+          );
+        }
       );
 
   const [isClient, setIsClient] = useState(false);
@@ -253,7 +255,7 @@ export default function Courses({ categorySlug }) {
             <Col md={7} lg={7} className="my-auto course-hero-text-col">
               <h1 className="main-title">
                 {(() => {
-                  const title = activeCategoryData.mainCategoryDesc || "";
+                  const title = `${getCategoryDisplayName(activeCategory)} Courses in Chennai`;
                   const words = title.split(" ");
                   if (words.length <= 2) {
                     return <span className="text-shine">{title}</span>;
@@ -306,7 +308,7 @@ export default function Courses({ categorySlug }) {
         <Container fluid className="min-vh-100 p-3 p-md-4">
           <Row>
             <Col xs={12}>
-              <h1 className="text-center course-title mb-2">{activeCategory}</h1>
+              <h2 className="text-center course-title mb-2">{getCategoryDisplayName(activeCategory)} Courses in Chennai</h2>
               <p className="text-center mb-4">{activeCategoryData.subHeading}</p>
             </Col>
           </Row>
@@ -322,11 +324,11 @@ export default function Courses({ categorySlug }) {
                     active={activeCategory === cat}
                     onClick={() => {
                       setActiveCategory(cat);
-                      router.push(`/courses/${slugify(cat)}`);
+                      router.push(getCategoryPath(cat));
                     }}
                     className="mb-1 border-0 rounded bg-transparent text-start"
                   >
-                    {cat}
+                    {getCategoryDisplayName(cat)}
                   </ListGroup.Item>
                 ))}
               </ListGroup>
@@ -362,21 +364,22 @@ export default function Courses({ categorySlug }) {
                   <Row>
                     {filteredCourses && filteredCourses.length > 0 ? (
                       filteredCourses.map((course, idx) => {
-                        const courseSlug = slugifyCourseTitle(course.title);
+                        const finalCategoryKey = course.parentCategoryName || activeCategory;
+                        const displayCourseTitle = getCourseDisplayName(course.title, finalCategoryKey);
+                        const cardHeadingTitle =
+                          /in\s+chennai$/i.test(displayCourseTitle)
+                            ? displayCourseTitle
+                            : finalCategoryKey === "Kidz Space"
+                              ? `${displayCourseTitle} in Chennai`
+                              : `${displayCourseTitle} Course in Chennai`;
+                        const courseHref = getCoursePath(finalCategoryKey, course.title);
 
                         return (
                           <Col xs={12} sm={6} lg={6} xl={4} className="mb-4" key={idx}>
                             <Card
                               className="h-100 card rounded-4 p-2 p-sm-3 p-md-3"
                               style={{ cursor: "pointer" }}
-                              onClick={() => {
-                                const finalCategorySlug = course.parentCategorySlug || currentCategorySlug;
-                                if (courseSlug === "mern-stack") {
-                                  router.push(`/courses/fullstack-development/ai-powered-fullstack`);
-                                } else {
-                                  router.push(`/courses/${finalCategorySlug}/${courseSlug}`);
-                                }
-                              }}
+                              onClick={() => router.push(courseHref)}
                             >
                               <div
                                 className="img-holder rounded-3 position-relative"
@@ -387,7 +390,7 @@ export default function Courses({ categorySlug }) {
                                 )}
                                 <Image
                                   src={course.img}
-                                  alt={course.title}
+                                  alt={cardHeadingTitle}
                                   fill
                                   className="rounded-3 card-img object-contain"
                                 />
@@ -395,7 +398,7 @@ export default function Courses({ categorySlug }) {
 
                               <Card.Body className="p-0 pt-3">
                                 <Card.Title className="card-course-title course-card-title-shine">
-                                  {course.title}
+                                  {cardHeadingTitle}
                                 </Card.Title>
                                 <Card.Text className="text-muted course-desc">
                                   {course.desc}

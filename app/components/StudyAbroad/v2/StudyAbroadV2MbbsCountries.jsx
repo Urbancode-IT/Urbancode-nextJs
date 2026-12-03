@@ -15,42 +15,42 @@ const COUNTRIES = [
   {
     id: "russia",
     name: "Russia",
-    desc: "Long-established medical universities with English-medium programs available at selected institutions.",
+    desc: "Established public medical universities with English-medium tracks at selected institutions. Check current NMC FMGL compliance and internship terms.",
     image: `${MBBS_COUNTRY_ASSETS}/russia-mbbs.png`,
     flag: `${FLAG_ASSETS}/russia-flag.webp`,
   },
   {
     id: "georgia",
     name: "Georgia",
-    desc: "European-style medical curriculum with English-taught programs available.",
+    desc: "European-credit medical programmes offered in English at select universities; verify duration, clinical internship rules and NMC eligibility.",
     image: `${MBBS_COUNTRY_ASSETS}/georgia-mbbs.jpg`,
     flag: `${FLAG_ASSETS}/georgia-flag.webp`,
   },
   {
     id: "romania",
     name: "Romania",
-    desc: "A growing number of medical universities welcome international students.",
+    desc: "EU-member medical universities offering English-taught MD tracks with higher entry competition; verify licensing rules and living costs.",
     image: `${MBBS_COUNTRY_ASSETS}/romania-mbbs.png`,
     flag: `${FLAG_ASSETS}/romania-flag.webp`,
   },
   {
     id: "ukraine",
     name: "Ukraine",
-    desc: "Medical education opportunities with English-medium programs at selected universities.",
+    desc: "Review current Government of India travel advisories, campus operational status and NMC compliance carefully before considering applications.",
     image: `${MBBS_COUNTRY_ASSETS}/ukraine-mbbs.png`,
     flag: `${FLAG_ASSETS}/ukraine-flag.webp`,
   },
   {
     id: "kyrgyzstan",
     name: "Kyrgyzstan",
-    desc: "Affordable medical education with English-medium programs at selected universities.",
+    desc: "Lower-cost medical universities with English-medium cohorts; check individual university accreditation, hospital rotations and NMC FMGL rules.",
     image: `${MBBS_COUNTRY_ASSETS}/Kyrgyzstan-mbbs.png`,
     flag: `${FLAG_ASSETS}/kyrgyzstan-flag.webp`,
   },
   {
     id: "philippines",
     name: "Philippines",
-    desc: "English-medium medical education following a US-influenced curriculum, with extensive clinical training.",
+    desc: "BS + MD pathway in an English-speaking setting; verify total programme length and current NMC eligibility guidelines for Indian students.",
     image: `${MBBS_COUNTRY_ASSETS}/philippines-mbbs.png`,
     flag: `${FLAG_ASSETS}/philippines-flag.webp`,
   },
@@ -131,8 +131,9 @@ export default function StudyAbroadV2MbbsCountries() {
               Top countries for MBBS abroad
             </h2>
             <p className="sa-v2-mbbs-countries-desc">
-              Recognition, fees and eligibility change frequently. Always verify
-              current requirements with your national medical regulator before
+              Medical university recognition, NMC FMGL regulations, NEET rules
+              and government travel advisories change regularly. Always confirm
+              eligibility with official NMC and Indian embassy sources before
               applying.
             </p>
           </div>

@@ -17,13 +17,13 @@ const commonHighlights = [
     { icon: <FaLanguage />, label: "Language", value: "Tamil/English" },
     { icon: <FaCertificate />, label: "Qualification", value: "Freshers/Experienced" },
     { icon: <FaBriefcase />, label: "Internship", value: "1 - 3 months" },
-    { icon: <FaCheckCircle />, label: "Placement", value: "100% Job Guaranteed" },
+    { icon: <FaCheckCircle />, label: "Placement", value: "Placement Assistance" },
 ];
 
 const commonFaq = [
     {
         q: "Is this course available in Chennai and across Tamil Nadu?",
-        a: "Yes. Urbancode Edutech offers offline batches in Velachery & Pallikaranai (Chennai) plus live online classes for learners across Tamil Nadu, with Tamil/English mentoring.",
+        a: "Yes. Urbancode Edutech offers offline batches in Velachery and Pallikaranai (Chennai) and Tirunelveli, plus live online classes for learners across Tamil Nadu, with Tamil/English mentoring, hands-on projects and internship opportunities based on performance and availability.",
     },
     {
         q: "Do you provide live projects?",
@@ -31,15 +31,15 @@ const commonFaq = [
     },
     {
         q: "Do you provide internship opportunities?",
-        a: "Yes, internship opportunities (typically 1–3 months) are provided based on performance and availability.",
+        a: "Yes, internship opportunities (typically 1-3 months) are provided based on performance and availability.",
     },
     {
         q: "Are the trainers working professionals?",
-        a: "Yes, trainers are industry experts and working professionals who coach for Tamil Nadu’s IT hiring market.",
+        a: "Yes, trainers are industry experts and working professionals who coach for Tamil Nadu IT hiring needs.",
     },
     {
         q: "Do you support placements?",
-        a: "Yes, we provide placement assistance including resume prep, mock interviews, and hiring partner referrals.",
+        a: "Yes, we provide placement assistance including resume prep, mock interviews, and hiring partner referrals. Outcomes depend on eligibility, performance and openings.",
     },
 ];
 
@@ -58,14 +58,18 @@ const mernFaq = [
     },
     {
         q: "Do you offer placement support for MERN Stack developers in Chennai?",
-        a: "Yes. We offer 100% placement support covering resume preparation, GitHub profile reviews, mock technical coding rounds, and direct interview scheduling with hiring partners across Chennai and pan-India.",
+        a: "Yes. We offer placement assistance covering resume preparation, GitHub profile reviews, mock technical coding rounds, and interview scheduling with hiring partners across Chennai and pan-India, subject to eligibility and openings.",
+    },
+    {
+        q: "What is the duration and batch schedule for MERN Stack training?",
+        a: "The core MERN Stack program runs over structured practical sessions with weekday, weekend, offline (Velachery, Pallikaranai, Tirunelveli) and live online batch options plus 100% job guarantee pathway eligibility terms.",
     },
 ];
 
 const dataAnalyticsFaq = [
     {
-        q: "Which is the best Data Analytics course in Chennai with placement?",
-        a: "Urbancode Edutech provides one of the best Data Analytics courses in Chennai with placement assistance. The curriculum covers Advanced Excel, SQL database queries, Power BI interactive dashboards, and Python data visualization with real-world business case studies.",
+        q: "Is there a Data Analytics course in Chennai with placement assistance?",
+        a: "Urbancode Edutech provides a practical Data Analytics course in Chennai with placement assistance. The curriculum covers Advanced Excel, SQL database queries, Power BI interactive dashboards, and Python data visualization with real-world business case studies.",
     },
     {
         q: "Do I need prior coding or mathematical background to learn Data Analytics?",
@@ -78,6 +82,10 @@ const dataAnalyticsFaq = [
     {
         q: "What job roles can I apply for after completing Data Analytics training in Chennai?",
         a: "Graduates are prepared for in-demand roles such as Data Analyst, Business Intelligence (BI) Analyst, MIS Executive, Reporting Analyst, and Operations Data Specialist across IT, finance, healthcare, and retail sectors.",
+    },
+    {
+        q: "Does the Data Analytics course include real-time dashboard projects?",
+        a: "Yes. Learners complete end-to-end case studies combining SQL data extraction, Excel modeling, Power BI DAX dashboards, and Python exploratory analysis for portfolio review.",
     },
 ];
 
@@ -94,12 +102,20 @@ const dataScienceFaq = [
         q: "Does the Data Science course include placement assistance in Chennai?",
         a: "Yes. We provide end-to-end placement assistance including machine learning project reviews, portfolio hosting, mock technical interviews, and hiring referrals for Data Scientist, ML Engineer, and AI Associate positions.",
     },
+    {
+        q: "Which machine learning and AI libraries are covered in this course?",
+        a: "The syllabus covers Python, NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch, NLP fundamentals, and model evaluation metrics through guided industry datasets.",
+    },
+    {
+        q: "Are weekday, weekend, and online Data Science batches available?",
+        a: "Yes. You can attend classroom sessions at Velachery, Pallikaranai or Tirunelveli, or join live instructor-led online batches with recorded revision support.",
+    },
 ];
 
 const awsDevOpsFaq = [
     {
-        q: "Where can I get the best AWS training in Chennai with placement?",
-        a: "Urbancode Edutech provides hands-on AWS training in Chennai at our Velachery and Pallikaranai training centers and online. The program covers EC2, S3, VPC, IAM, Lambda, Docker, Kubernetes, Terraform, and CI/CD pipelines with comprehensive placement support.",
+        q: "Where can I get AWS DevOps training in Chennai with placement assistance?",
+        a: "Urbancode Edutech provides hands-on AWS training in Chennai at our Velachery and Pallikaranai training centers, Tirunelveli and online. The program covers EC2, S3, VPC, IAM, Lambda, Docker, Kubernetes, Terraform, and CI/CD pipelines with placement assistance.",
     },
     {
         q: "Is this AWS and DevOps course suitable for beginners?",
@@ -108,6 +124,14 @@ const awsDevOpsFaq = [
     {
         q: "Are offline classroom batches available for AWS training in Velachery, Chennai?",
         a: "Yes. We conduct regular weekday and weekend classroom batches in Velachery and Pallikaranai, easily accessible for students from Tambaram, Chrompet, Guindy, and OMR, as well as live interactive online classes.",
+    },
+    {
+        q: "Which DevOps and IaC tools will I practise alongside AWS?",
+        a: "You practise Git, Jenkins CI/CD pipelines, Docker containers, Kubernetes orchestration, Terraform Infrastructure as Code, and cloud monitoring workflows in hands-on labs.",
+    },
+    {
+        q: "Does this track prepare learners for AWS certifications and DevOps interviews?",
+        a: "Yes. The curriculum aligns with core AWS Solutions Architect / Cloud Practitioner concepts alongside scenario-based DevOps mock interviews and resume guidance.",
     },
 ];
 
@@ -311,12 +335,58 @@ const reactNativeFaq = [
     },
 ];
 
+const meanStackFaq = [
+    {
+        q: "What technologies are covered in the MEAN Stack course in Chennai?",
+        a: "Urbancode's MEAN Stack course covers HTML5, CSS3, JavaScript ES6+, TypeScript, Angular (components, routing, forms, RxJS, REST integration), Node.js, Express.js, and MongoDB.",
+    },
+    {
+        q: "How is MEAN Stack different from MERN Stack?",
+        a: "MEAN Stack uses Angular (a TypeScript-based enterprise frontend framework) while MERN uses React. MEAN is widely used in structured enterprise portals, dashboards, and CRUD applications.",
+    },
+    {
+        q: "Where are MEAN Stack classroom and online batches conducted?",
+        a: "Offline classroom batches run at Velachery, Pallikaranai (Chennai) and Tirunelveli, with live online classes and Tamil/English mentor support across Tamil Nadu.",
+    },
+    {
+        q: "What backend and API skills will I build in the MEAN Stack course?",
+        a: "You build RESTful Node.js and Express APIs with JWT authentication, MongoDB Mongoose schemas, validation middleware, and live frontend-to-backend Angular integration.",
+    },
+    {
+        q: "Does MEAN Stack include career and placement support?",
+        a: "Yes. Eligible learners receive GitHub code reviews, mock technical interviews, resume optimization, and placement assistance with hiring drives.",
+    },
+];
+
+const dotnetAngularFaq = [
+    {
+        q: "What will I learn in the .NET Angular course in Chennai?",
+        a: "The curriculum covers HTML, CSS, Bootstrap, Angular (forms, routing, guards, REST integration), C# programming, .NET Core 8 Web APIs with JWT authentication, Entity Framework Core, SQL Server, and deployment.",
+    },
+    {
+        q: "Is .NET Angular suitable for freshers and career switchers?",
+        a: "Yes. Training begins with frontend and C# programming fundamentals before progressing to .NET Core APIs, database migrations, and a full-stack capstone project.",
+    },
+    {
+        q: "Does the .NET Angular course include SQL Server and deployment practice?",
+        a: "Yes. Dedicated modules cover SQL Server queries, joins, stored procedures, normalization, and hosting Angular and .NET Core APIs.",
+    },
+    {
+        q: "What job roles target C# ASP.NET Core and Angular skills?",
+        a: "Graduates prepare for .NET Full Stack Developer, Angular + .NET Web API Developer, and Enterprise Software Engineer roles across product and IT services firms.",
+    },
+    {
+        q: "Are weekday and weekend .NET Angular batches available in Chennai?",
+        a: "Yes. Classroom batches are available in Velachery, Pallikaranai and Tirunelveli along with live interactive online sessions.",
+    },
+];
+
 export const newCourseData = {
     "mern-stack": {
         heroData: {
             titleTop: "Fast track your career growth",
-            highlightText: "MERN Stack Development",
-            subtitle: "Master modern web development with our hands-on MERN Stack course in Chennai. Build full-stack applications with MongoDB, Express.js, React, Node.js, and modern AI developer tools with 100% placement support for freshers and career switchers.",
+            highlightText: "MERN Stack Development Training in Chennai",
+            subtitle: "Master modern web development with our hands-on MERN Stack course in Chennai. Build full-stack applications with MongoDB, Express.js, React, Node.js, and modern AI developer tools with placement assistance for freshers and career switchers.",
             rating: 4.8,
             reviewCount: "400+",
             totalStars: 5,
@@ -630,8 +700,8 @@ export const newCourseData = {
     "mean-stack": {
         heroData: {
             titleTop: "Advanced training in",
-            highlightText: "MEAN Stack Development",
-            subtitle: "Become a professional developer with MongoDB, Express.js, Angular, and Node.js. Build scalable apps from scratch.",
+            highlightText: "MEAN Stack Development Training in Chennai",
+            subtitle: "MEAN Stack course in Chennai: MongoDB, Express.js, Angular and Node.js with projects. Classroom in Velachery, Pallikaranai and Tirunelveli or live online, with placement assistance.",
             rating: 4.7,
             reviewCount: "350+",
             totalStars: 5,
@@ -980,13 +1050,13 @@ export const newCourseData = {
             { id: 9, name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
             { id: 10, name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
         ],
-        faqData: commonFaq,
+        faqData: [...meanStackFaq, ...commonFaq],
     },
     "dotnet-angular": {
         heroData: {
             titleTop: "Master Enterprise Tech",
-            highlightText: ".NET Angular Development",
-            subtitle: "Combine the power of C# .NET with Angular to build industry-level enterprise applications.",
+            highlightText: ".NET Angular Full Stack Training in Chennai",
+            subtitle: ".NET Angular course in Chennai for enterprise full stack roles. Learn C# .NET and Angular with projects, online or classroom batches, interview prep and placement assistance.",
             rating: 4.9,
             reviewCount: "250+",
             totalStars: 5,
@@ -1137,13 +1207,13 @@ export const newCourseData = {
             { id: 9, name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
             { id: 10, name: "Visual Studio", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" },
         ],
-        faqData: commonFaq,
+        faqData: [...dotnetAngularFaq, ...commonFaq],
     },
     "data-analytics": {
         heroData: {
             titleTop: "Drive Business Decisions",
-            highlightText: "Data Analytics",
-            subtitle: "Launch your data career with the best Data Analytics course in Chennai. Master Advanced Excel, SQL database querying, Power BI interactive dashboards, and Python data analysis with live business case studies and placement assistance.",
+            highlightText: "Data Analytics Training in Chennai",
+            subtitle: "Build practical analytics skills with our Data Analytics course in Chennai. Master Advanced Excel, SQL querying, Power BI interactive dashboards, Tableau and Python analysis with business case studies and placement assistance.",
             rating: 4.8,
             reviewCount: "500+",
             totalStars: 5,
@@ -1268,7 +1338,7 @@ export const newCourseData = {
     "ai-ml": {
         heroData: {
             titleTop: "Build Intelligent Systems",
-            highlightText: "AI & Machine Learning",
+            highlightText: "AI & Machine Learning Training in Chennai",
             subtitle: "Master Data Science, Machine Learning, and Deep Learning with Python in Chennai. Build predictive models, neural networks, and computer vision pipelines with live project mentoring and placement support.",
             rating: 4.9,
             reviewCount: "300+",
@@ -1572,8 +1642,8 @@ export const newCourseData = {
     "automation-testing": {
         heroData: {
             titleTop: "Ensure Quality and Speed",
-            highlightText: "Automation Testing",
-            subtitle: "Kickstart your QA career with our job-oriented Software Testing course in Chennai. Master Manual Testing methodologies, Selenium Java, Playwright TypeScript, API testing, and CI/CD automation pipelines with 100% placement support.",
+            highlightText: "Automation Testing Training in Chennai",
+            subtitle: "Kickstart your QA career with job-oriented Automation Testing in Chennai. Master Manual Testing, Selenium Java, Playwright TypeScript, API testing and CI/CD pipelines with online or classroom options and placement assistance.",
             rating: 4.7,
             reviewCount: "450+",
             totalStars: 5,
@@ -1706,8 +1776,8 @@ export const newCourseData = {
     "aws-devops": {
         heroData: {
             titleTop: "Infrastructure as Code",
-            highlightText: "AWS & DevOps",
-            subtitle: "Become a cloud engineer with our industry-standard AWS training in Chennai. Master AWS infrastructure, Docker containerization, Kubernetes orchestration, Terraform IaC, and CI/CD automation with placement backing.",
+            highlightText: "AWS & DevOps Training in Chennai",
+            subtitle: "AWS DevOps course in Chennai: AWS services, Docker, Kubernetes, Terraform and CI/CD labs. Online or classroom training with interview prep and placement assistance.",
             rating: 4.9,
             reviewCount: "600+",
             totalStars: 5,

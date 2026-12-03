@@ -19,18 +19,18 @@ const COUNTRIES = [
     bgImage: `${DREAM_ASSETS}/BDC-main.webp`,
     secondaryImage: `${DREAM_ASSETS}/BDC-secondary.webp`,
     highlights: [
-      "Globally recognized degrees from highly ranked institutions.",
-      "Stay and work in Australia for up to 3 years after graduation.",
-      "Choose from over 22,000 diverse postgraduate programs.",
-      "Dependent visa holders can work full-time during your studies.",
-      "Structured pathways for permanent residency and local settlement.",
+      "TEQSA-regulated universities with strong research and coursework programmes.",
+      "Eligible degree graduates may apply for Subclass 485 post-study work rights (verify current Home Affairs rules).",
+      "Broad postgraduate choice across IT, engineering, health and business.",
+      "Student visa holders have work-hour caps during study terms; verify partner rules.",
+      "Structured skilled-migration pathways exist separately and are never guaranteed.",
     ],
   },
   {
     id: "usa",
     shortName: "USA",
     eyebrow: "Study in USA",
-    headline: "The ultimate destination for tech & research",
+    headline: "Research universities and flexible degree structures",
     btnText: "Talk to our USA expert",
     flag: `${FLAG_ASSETS}/us-flag.webp`,
     bgImage:
@@ -38,18 +38,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&q=80&w=600",
     highlights: [
-      "Access state-of-the-art labs and Ivy League academic standards.",
-      "Work in the US for up to 36 months under the STEM OPT program.",
-      "Generous assistantships, research fellowships, and grants.",
-      "Direct proximity to Silicon Valley and global tech headquarters.",
-      "Unrivaled industry networking and startup incubation hubs.",
+      "Access research laboratories across accredited public and private U.S. universities.",
+      "F-1 students may apply for OPT and STEM OPT extensions subject to USCIS approval.",
+      "Explore merit scholarships, graduate assistantships and research funding options.",
+      "Flexible undergraduate curricula allowing major declaration after initial coursework.",
+      "Campus career centres, internships (CPT) and interdisciplinary study tracks.",
     ],
   },
   {
     id: "uk",
     shortName: "UK",
     eyebrow: "Study in UK",
-    headline: "Accelerated learning in a historic academic hub",
+    headline: "Accelerated degrees in a historic academic hub",
     btnText: "Talk to our UK expert",
     flag: `${FLAG_ASSETS}/uk-flag.webp`,
     bgImage:
@@ -57,18 +57,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?q=80&w=600&auto=format&fit=crop",
     highlights: [
-      "Complete your postgraduate degree in just 12 fast-paced months.",
-      "Secure a 2-year post-study work permit via the Graduate Route.",
-      "Learn at historic Russell Group universities with high global rank.",
-      "Access comprehensive medical coverage under the NHS program.",
-      "Center of international finance and world culture.",
+      "Complete many taught master's programmes in 12 months and bachelor's degrees in 3 years.",
+      "Eligible graduates may apply for the UK Graduate Route (verify current GOV.UK rules).",
+      "Choose from Russell Group and modern industry-focused UK universities.",
+      "Immigration Health Surcharge provides access to NHS healthcare while studying.",
+      "Note current GOV.UK restrictions on student dependants for most taught courses.",
     ],
   },
   {
     id: "canada",
     shortName: "Canada",
     eyebrow: "Study in Canada",
-    headline: "Diverse culture, quality education, and PR focus",
+    headline: "Co-op education and multicultural campuses",
     btnText: "Talk to our Canada expert",
     flag: `${FLAG_ASSETS}/canada-flag.webp`,
     bgImage:
@@ -76,18 +76,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&q=80&w=600",
     highlights: [
-      "Gain paid professional corporate experience through Co-Op terms.",
-      "Work post-graduation for up to 3 years with PGWP status.",
-      "Highly structured immigration pathways for qualified graduates.",
-      "Extremely safe, welcoming, and culturally diverse communities.",
-      "Highly subsidized living and tuition support systems.",
+      "Co-op diplomas and degrees combine classroom study with paid industry work terms.",
+      "Graduates from eligible DLIs may apply for a Post-Graduation Work Permit (check IRCC field rules).",
+      "Regular study permit process applies since IRCC discontinued SDS in November 2024.",
+      "Safe, multicultural cities with English and French academic options.",
+      "Long-term immigration depends on separate IRCC points and eligibility criteria.",
     ],
   },
   {
     id: "ireland",
     shortName: "Ireland",
     eyebrow: "Study in Ireland",
-    headline: "Europe’s tech capital for aspiring minds",
+    headline: "English-speaking European tech and research hub",
     btnText: "Talk to our Ireland expert",
     flag: `${FLAG_ASSETS}/ireland-flag.webp`,
     bgImage:
@@ -95,18 +95,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1590089415225-401ed6f9db8e?q=80&w=600&auto=format&fit=crop",
     highlights: [
-      "Study in the European hub of Google, Meta, Apple, and Pfizer.",
-      "Stay and work in Ireland for up to 2 years after your degree.",
-      "The leading English-speaking country in the Eurozone.",
-      "Ranked among the top 10 peaceful countries on the Global Index.",
-      "Rich tradition of innovation, creative arts, and research.",
+      "Strong European presence of global technology, fintech and pharmaceutical employers.",
+      "Honours bachelor's and master's graduates may check eligibility for Stamp 1G stay-back permission.",
+      "English-taught degree programmes within the European Union and Eurozone.",
+      "One-year master's options across data analytics, cloud computing and business.",
+      "Verify IRP registration, part-time work caps and financial proof guidelines.",
     ],
   },
   {
     id: "germany",
     shortName: "Germany",
     eyebrow: "Study in Germany",
-    headline: "Zero tuition fees and engineering leadership",
+    headline: "Engineering strength and public university options",
     btnText: "Talk to our Germany expert",
     flag: `${FLAG_ASSETS}/germany-flag.webp`,
     bgImage:
@@ -114,18 +114,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=600",
     highlights: [
-      "Tuition-free master's education at state-funded public institutions.",
-      "Direct corporate integration with automotive and tech titans.",
-      "18-month post-grad job-seeker visa to launch your career.",
-      "Access major career options in the largest economy in Europe.",
-      "Excellent social benefits, safety, and high living standards.",
+      "Many public universities charge low or no tuition fees (verify state/university fees and semester charges).",
+      "Strong engineering, automotive, AI and applied science focus across TU and UAS institutions.",
+      "Blocked account (Sperrkonto) financial proof required for German student visas.",
+      "Eligible graduates may apply for an 18-month job-seeker residence permit.",
+      "Growing selection of English-taught master's programmes plus German language value.",
     ],
   },
   {
     id: "france",
     shortName: "France",
     eyebrow: "Study in France",
-    headline: "Culinary, business, and tech innovation hub",
+    headline: "Business schools, engineering and cultural heritage",
     btnText: "Talk to our France expert",
     flag: `${FLAG_ASSETS}/france-flag.webp`,
     bgImage:
@@ -133,18 +133,18 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&q=80&w=600",
     highlights: [
-      "Study at world-class triple-accredited schools (HEC, INSEAD).",
-      "Highly subsidized tuition fee structure for public universities.",
-      "Secure up to a 2-year work search visa (APS) post-graduation.",
-      "Access housing subsidies (CAF) to significantly reduce costs.",
-      "Gateway to European tech clusters and multinational brands.",
+      "Internationally recognised business schools, Grande Ecoles and engineering institutes.",
+      "Differentiated public tuition with Campus France and EEF application procedures.",
+      "Eligible master's graduates may explore post-study APS/job-search visa options.",
+      "Eligible students may apply for CAF housing assistance based on accommodation rules.",
+      "Growing English-taught postgraduate options in management, luxury and technology.",
     ],
   },
   {
     id: "singapore",
     shortName: "Singapore",
     eyebrow: "Study in Singapore",
-    headline: "Global financial hub & academic excellence",
+    headline: "Asian finance, technology and education hub",
     btnText: "Talk to our Singapore expert",
     flag: `${FLAG_ASSETS}/singapore-flag.webp`,
     bgImage:
@@ -152,11 +152,11 @@ const COUNTRIES = [
     secondaryImage:
       "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&q=80&w=600",
     highlights: [
-      "Study at prestigious universities like NUS and NTU (Ranked #1 in Asia).",
-      "Direct corporate gateway to Asian headquarters of leading global MNCs.",
-      "Safe, clean, and modern society with student-friendly culture.",
-      "Outstanding local employment rate and high-paying starting salaries.",
-      "Strategic global hub with seamless international travel links.",
+      "Study at established public universities or accredited private and branch campuses.",
+      "Regional headquarters hub for global finance, logistics and technology firms.",
+      "English-medium instruction in a safe city close to India.",
+      "Student's Pass required; verify work-rights eligibility before choosing public vs private institutes.",
+      "MOE Tuition Grant subsidies carry specific service-bond conditions where applicable.",
     ],
   },
 ];
@@ -207,8 +207,9 @@ export default function StudyAbroadV2DreamCountry() {
             Benefits of your dream country
           </h2>
           <p className="sa-v2-dream-desc">
-            Get a detailed overview of what makes each destination a top choice
-            for international studies, tailored to your career aspirations.
+            Compare academic structures, post-study work rules and visa
+            considerations across destinations with Velachery counselling
+            guidance.
           </p>
         </div>
 

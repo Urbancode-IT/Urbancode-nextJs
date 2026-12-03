@@ -14,36 +14,44 @@ const StudyInCANADA = () => {
 
     const faqs = [
         {
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
+        },
+        {
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
                 "q": "What is the Post-Graduation Work Permit (PGWP)?",
-                "a": "The PGWP allows students who have graduated from an eligible Canadian designated learning institution to obtain an open work permit to gain valuable Canadian work experience."
+                "a": "The PGWP allows eligible graduates from qualifying Canadian Designated Learning Institutions (DLIs) to apply for an open work permit (8 months up to 3 years depending on programme length and current IRCC field-of-study and language criteria). Verify latest IRCC rules before applying."
         },
         {
                 "q": "What are Co-op programs?",
-                "a": "Co-operative education (co-op) programs combine academic studies with paid, relevant work experience in your field of study, giving you a competitive edge upon graduation."
+                "a": "Co-operative education (co-op) programmes alternate academic semesters with paid, supervised work terms related to your major, helping you build Canadian workplace experience before graduation."
         },
         {
                 "q": "Is Canada safe for international students?",
-                "a": "Yes, Canada is widely regarded as one of the safest and most peaceful countries in the world for international students, with a very welcoming multicultural society."
+                "a": "Canada offers multicultural campus communities, tenant protections, and student support offices across major hubs such as Toronto, Vancouver, Montreal, Ottawa and Waterloo."
         },
         {
-                "q": "Can studying in Canada lead to Permanent Residency?",
-                "a": "Yes, Canada offers several pathways for international students to transition to permanent residency after they graduate and gain Canadian work experience."
+                "q": "Can studying in Canada support future immigration?",
+                "a": "Canadian credentials and skilled Canadian work experience can earn points under federal and provincial pathways such as Express Entry or Provincial Nominee Programs (PNPs), though permanent residency depends on changing draw cut-offs and is never guaranteed."
         },
         {
-                "q": "What is the Student Direct Stream (SDS)?",
-                "a": "The SDS is an expedited study permit processing program for legal residents of certain countries (like India, China, etc.) if they meet specific financial and language requirements."
+                "q": "Is the Student Direct Stream (SDS) still available?",
+                "a": "No. IRCC discontinued the Student Direct Stream (SDS) in November 2024. All applicants from India now apply through the standard Canadian study permit process with required Provincial Attestation Letter (PAL, where applicable), GIC/financial proof, and official IRCC documentation."
         },
         {
                 "q": "Do I need French to study in Canada?",
-                "a": "No, English is the primary language of instruction in most provinces except Quebec. However, knowing French can be an asset for immigration."
+                "a": "No. English is the medium of instruction across most universities and colleges outside Quebec, though French proficiency can support bilingual careers and certain immigration categories."
         },
         {
-                "q": "Are Canadian degrees recognized globally?",
-                "a": "Yes, Canadian degrees are equivalent to those from the US and Commonwealth countries and are highly respected globally."
+                "q": "Are Canadian degrees recognised globally?",
+                "a": "Yes. Degrees awarded by recognised Canadian public universities and colleges are respected internationally for postgraduate admissions and global employment."
         },
         {
                 "q": "Can my spouse work while I study?",
-                "a": "Yes, the spouse or common-law partner of an international student can apply for an open work permit, allowing them to work full-time in Canada."
+                "a": "Spousal Open Work Permit (SOWP) eligibility in Canada is restricted primarily to partners of students enrolled in eligible master's, doctoral, or select professional programmes under current IRCC rules—always verify current eligibility on Canada.ca."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInCANADA = () => {
                                 Study in <span className="country-banner-accent">Canada</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai counselling for Canadian DLI universities, co-op programmes, PAL/study permit preparation and current PGWP updates.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInCANADA = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">Canada</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Canada consistently ranks as one of the best countries in the world for quality of life and education. With its welcoming immigration policies and vibrant multicultural cities, it's a top destination for international students.
+                                Canada offers accredited public universities, applied college co-op tracks, and multicultural student cities across Ontario, British Columbia, Alberta, Quebec and the Atlantic provinces.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Canadian universities are known for their high standards and rigorous quality controls. A Canadian degree is globally recognized as equivalent to those from the US, UK, or Australia. The country also provides excellent co-op programs that integrate academic studies with paid work experience.
+                                From our Velachery, Chennai office, Urbancode helps you verify Designated Learning Institution (DLI) and PGWP-eligible programmes, prepare your study permit file under current IRCC guidelines, and plan tuition and living finances realistically.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInCANADA = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -148,15 +156,15 @@ const StudyInCANADA = () => {
                                 
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>1.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Highly affordable tuition fees compared to other top destinations</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Wide range of tuition tiers across public universities and colleges by province</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>2.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Up to 3-year Post-Graduation Work Permit (PGWP)</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Up to 3-year Post-Graduation Work Permit (PGWP) for eligible DLI programmes under IRCC rules</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>3.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Clear pathways to Permanent Residency (PR)</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Skills-based points pathways under Express Entry &amp; Provincial Nominee Programs (subject to eligibility)</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>4.</span>
@@ -199,7 +207,7 @@ const StudyInCANADA = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -220,19 +228,19 @@ const StudyInCANADA = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In Canada, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                Canadian institutions offer 4-year Honours Bachelor&apos;s degrees, 1-to-2-year Graduate Certificates, course-based Master&apos;s degrees, and research PhDs. Choosing a PGWP-eligible credential and province matters carefully for post-study planning.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in Canada offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                Popular study areas include Software Engineering, Data Analytics, Cloud Computing, Supply Chain &amp; Logistics, Mechanical Engineering, Health Administration, and Business Management.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in Canada offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                Many Canadian universities and polytechnics integrate co-op placements and applied capstone projects in tech and industrial corridors such as Greater Toronto, Vancouver, Montreal, Calgary and Ottawa.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in Canada significantly enhances global career prospects and networking opportunities.
+                                Urbancode&apos;s Velachery counsellors review your DLI options, Provincial Attestation Letter (PAL) timelines, IELTS/PTE/DET score targets, and financial proof requirements before you submit your application.
                             </p>
                         </div>
                     </div>
@@ -435,7 +443,7 @@ const StudyInCANADA = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in Canada"
-                leadPlace="Study in Canada page — enquiry" 
+                leadPlace="Study in Canada page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

@@ -6,136 +6,160 @@ import FlightTransition from "../../animations/FlightTransition";
 
 const BANNER_BASE = "/images/home/homepage-v2/small-banners";
 
-/** Home hero scroller — small-banners with course/page links. */
+/** Home hero scroller - small-banners with course/page links. */
 const HERO_BANNERS = [
   {
     id: "software-engineering",
     src: `${BANNER_BASE}/HomeSoftwareEngineeringbanner.webp`,
-    alt: "AI Software Engineering — 6-Months Certification Program",
-    href: "/courses/fullstack-development/ai-software-engineering",
+    alt: "AI Software Engineering training in Chennai",
+    href: "/ai-software-engineering-training-in-chennai",
   },
   {
     id: "data-engineering",
     src: `${BANNER_BASE}/homeDEbanner.webp`,
-    alt: "Data Engineering with Microsoft Azure",
-    href: "/courses/data-engineering/data-engineering-with-microsoft-azure",
+    alt: "Data Engineering with Microsoft Azure training in Chennai",
+    href: "/data-engineering-with-microsoft-azure-training-in-chennai",
   },
   {
     id: "sas",
     src: `${BANNER_BASE}/homeSasbanner.webp`,
-    alt: "SAS course",
-    href: "/courses/ai-and-data-science/sas",
+    alt: "SAS programming training in Chennai at Urbancode",
+    href: "/sas-training-in-chennai",
   },
   {
     id: "study-abroad",
     src: `${BANNER_BASE}/homeStudyAbroadbanner.webp`,
-    alt: "Study Abroad",
+    alt: "Study Abroad counselling in Velachery, Chennai",
     href: "/study-abroad",
     useFlight: true,
   },
   {
     id: "ielts",
     src: `${BANNER_BASE}/homeieltsbanner.webp`,
-    alt: "IELTS Training",
+    alt: "IELTS coaching with Urbancode Study Abroad in Velachery",
     href: "/study-abroad#english-proficiency",
     useFlight: true,
   },
 ];
 
 export default function HomeV2Hero() {
-  const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
+ const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
 
-  const handleStudyAbroadCta = (e) => {
-    e.preventDefault();
-    navigateToStudyAbroad("/study-abroad");
-  };
+ const handleStudyAbroadCta = (e) => {
+ e.preventDefault();
+ navigateToStudyAbroad("/study-abroad");
+ };
 
-  const handleBannerClick = (e, banner) => {
-    if (!banner.useFlight) return;
-    e.preventDefault();
-    navigateToStudyAbroad(banner.href);
-  };
+ const handleBannerClick = (e, banner) => {
+ if (!banner.useFlight) return;
+ e.preventDefault();
+ navigateToStudyAbroad(banner.href);
+ };
 
-  const renderBanner = (banner, key) => (
-    <Link
-      key={key}
-      href={banner.href}
-      className="home-v2-hero-card"
-      aria-label={banner.alt}
-      onClick={(e) => handleBannerClick(e, banner)}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={banner.src} alt={banner.alt} loading="lazy" />
-    </Link>
-  );
+ const renderBanner = (banner, key) => (
+ <Link
+ key={key}
+ href={banner.href}
+ className="home-v2-hero-card"
+ aria-label={banner.alt}
+ onClick={(e) => handleBannerClick(e, banner)}
+ >
+ {/* eslint-disable-next-line @next/next/no-img-element */}
+ <img src={banner.src} alt={banner.alt} loading="lazy" />
+ </Link>
+ );
 
-  return (
-    <section className="home-v2-hero">
-      <FlightTransition isAnimating={isFlying} origin={flightOrigin} />
+ return (
+ <section className="home-v2-hero">
+ <FlightTransition isAnimating={isFlying} origin={flightOrigin} />
 
-      <div className="home-v2-hero-inner">
+ <div className="home-v2-hero-inner">
         <h1 className="home-v2-hero-title">
-          <span className="home-v2-hero-line"> Gateway to tech careers and</span>
+          <span className="home-v2-hero-line">IT Training Institute &amp; Study Abroad</span>
           <span className="home-v2-hero-line">
-           overseas{" "}
-            <span className="home-v2-hero-title-accent">education</span>
+            Consultancy in{" "}
+            <span className="home-v2-hero-title-accent">Chennai</span>
           </span>
         </h1>
 
         <p className="home-v2-hero-desc">
           <span className="home-v2-hero-desc-desktop">
-            Explore AI-powered courses with placement guarantee and 
-            <br />
-            study abroad consulting with expert guidance. 
+            We provide online &amp; offline classes in Chennai (Velachery, Pallikaranai) &amp; Tirunelveli with Tamil &amp; English mentoring — plus Study Abroad consultancy &amp; IELTS coaching in Velachery.
           </span>
           <span className="home-v2-hero-desc-mobile">
             <span className="home-v2-hero-desc-line">
-              Explore AI-powered courses with placement
+              We provide online &amp; offline IT classes in
             </span>
             <span className="home-v2-hero-desc-line">
-              guarantee and study abroad consulting
+              Chennai (Velachery, Pallikaranai) &amp; Tirunelveli
             </span>
             <span className="home-v2-hero-desc-line">
-              with expert guidance.
+              with Tamil/English mentoring &amp; Study Abroad consultancy.
             </span>
           </span>
         </p>
 
-        <div className="home-v2-hero-actions">
-          <Link href="/courses-categories" className="home-v2-hero-btn-primary">
-            Explore IT Courses
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </Link>
-          <Link
-            href="/study-abroad"
-            className="home-v2-hero-btn-secondary"
-            onClick={handleStudyAbroadCta}
-          >
-            Plan Study Abroad
-          </Link>
-        </div>
-      </div>
+ <div className="home-v2-hero-actions">
+ <Link href="/courses-categories" className="home-v2-hero-btn-primary">
+ Explore IT Courses
+ <svg
+ width="18"
+ height="18"
+ viewBox="0 0 24 24"
+ fill="none"
+ stroke="#fff"
+ strokeWidth="1.5"
+ strokeLinecap="round"
+ strokeLinejoin="round"
+ aria-hidden="true"
+ >
+ <path d="M5 12h14M12 5l7 7-7 7" />
+ </svg>
+ </Link>
+ <Link
+ href="/study-abroad"
+ className="home-v2-hero-btn-secondary"
+ onClick={handleStudyAbroadCta}
+ >
+ Plan Study Abroad
+ </Link>
+ </div>
 
-      <div className="home-v2-hero-carousel-wrap" aria-label="Featured programs">
-        <div className="home-v2-hero-carousel-track">
-          {HERO_BANNERS.map((banner) => renderBanner(banner, banner.id))}
-          {HERO_BANNERS.map((banner) =>
-            renderBanner(banner, `${banner.id}-dup`)
-          )}
-        </div>
-      </div>
-    </section>
-  );
+        <a
+          href="#google-reviews"
+          className="home-v2-hero-rating"
+          aria-label="4.8 out of 5 Google Rating"
+        >
+          <span className="home-v2-hero-rating-tint" aria-hidden="true" />
+          <span className="home-v2-hero-rating-shine" aria-hidden="true" />
+          <span className="home-v2-hero-rating-icon-box">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/home/homepage-v2/google-reviews/google_logo.webp"
+              alt="Google"
+              className="home-v2-hero-rating-logo"
+              width={22}
+              height={22}
+            />
+          </span>
+          <span className="home-v2-hero-rating-body">
+            <span className="home-v2-hero-rating-score">4.8 / 5</span>
+            <span className="home-v2-hero-rating-stars" aria-hidden="true">
+              ★★★★★
+            </span>
+            <span className="home-v2-hero-rating-label">Google Rating</span>
+          </span>
+        </a>
+ </div>
+
+ <div className="home-v2-hero-carousel-wrap" aria-label="Featured programs">
+ <div className="home-v2-hero-carousel-track">
+ {HERO_BANNERS.map((banner) => renderBanner(banner, banner.id))}
+ {HERO_BANNERS.map((banner) =>
+ renderBanner(banner, `${banner.id}-dup`)
+ )}
+ </div>
+ </div>
+ </section>
+ );
 }

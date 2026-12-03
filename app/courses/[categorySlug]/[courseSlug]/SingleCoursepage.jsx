@@ -3,7 +3,7 @@
 import React from "react";
 import { FaChild, FaUserGraduate, FaChalkboardTeacher, FaGamepad, FaLanguage, FaPuzzlePiece, FaLightbulb, FaCertificate } from "react-icons/fa";
 import coursesData from "../coursesData";
-import { findCategoryEntry, findCourseBySlug } from "@/lib/courseSlugs";
+import { findCategoryEntry, findCourseBySlug, getCourseDisplayName, getCourseRouteByOldSlugs } from "@/lib/courseSlugs";
 import './styles.css';
 import { newCourseData } from "@/app/data/newCourseData";
 import NewInternalCourse from "@/app/components/CourseLayout/NewInternalCourse";
@@ -281,7 +281,7 @@ const getToolsForCourse = (title) => {
             { id: 13, name: "React Native", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
         ];
     }
-    if (t.includes("ai powered fullstack")) {
+    if (t.includes("ai powered fullstack") || t.includes("ai-powered full stack")) {
         return [
             { id: 1, name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
             { id: 2, name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
@@ -316,7 +316,7 @@ const getToolsForCourse = (title) => {
             { id: 12, name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
         ];
     }
-    if (t.includes("python for data analyst")) {
+    if (t.includes("python for data analyt")) {
         return [
             { id: 1, name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
             { id: 2, name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
@@ -341,7 +341,7 @@ const getToolsForCourse = (title) => {
             { id: 11, name: "Git & GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
         ];
     }
-    if (t.includes("data analyst with microsoft azure")) {
+    if (t.includes("data analy") && t.includes("microsoft azure")) {
         return [
             { id: 1, name: "Azure", icon: "/images/home/tools/azure.svg" },
             { id: 2, name: "SQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
@@ -411,7 +411,7 @@ const getToolsForCourse = (title) => {
     return defaultTools;
 };
 
-export default function SingleCoursepage({ params, course: courseProp = null }) {
+export default function SingleCoursepage({ params, course: courseProp = null, interviewHref = null }) {
   const { categorySlug, courseSlug } = params;
 
   // Always prefer the server-provided course snapshot so SSR and client match.
@@ -430,12 +430,16 @@ export default function SingleCoursepage({ params, course: courseProp = null }) 
     );
   }
 
+  const routeInfo = getCourseRouteByOldSlugs(categorySlug, courseSlug);
+  const displayCourseTitle = getCourseDisplayName(course.title, categorySlug);
+
   // Check if this course should use the directly mapped new layout data
-  const newCourseKey = newCourseMapping[courseSlug];
+  const newCourseKey = newCourseMapping[courseSlug] || routeInfo?.trainingSlug;
   if (newCourseKey && categorySlug !== "kidz-space" && newCourseData[newCourseKey]) {
     const combinedData = {
       ...newCourseData[newCourseKey],
-      batches: course.batches || newCourseData[newCourseKey].batches
+      batches: course.batches || newCourseData[newCourseKey].batches,
+      interviewHref,
     };
     return <NewInternalCourse data={combinedData} />;
   }
@@ -476,10 +480,17 @@ export default function SingleCoursepage({ params, course: courseProp = null }) 
     };
   });
 
+  const baseHeroTitle = course.pageTitle || displayCourseTitle;
+  const heroHighlightText = /in\s+chennai$/i.test(baseHeroTitle)
+    ? baseHeroTitle
+    : categorySlug === "kidz-space"
+      ? `${baseHeroTitle} in Chennai`
+      : `${baseHeroTitle} Course in Chennai`;
+
   const transformedData = {
     heroData: {
       titleTop: "Advanced training in",
-      highlightText: course.pageTitle || course.title,
+      highlightText: heroHighlightText,
       titleLines: course.pageTitleLines || null,
       subtitle: course.aboutData?.content1 || course.desc,
       rating: course.rating || 4.5,
@@ -497,12 +508,15 @@ export default function SingleCoursepage({ params, course: courseProp = null }) 
     faqData: getCourseFaqList({
       courseSlug,
       categorySlug,
-      courseTitle: course.title,
+      courseTitle: displayCourseTitle,
+      duration: course.duration,
+      modules: (course.courseContentData || []).map((m) => m.title).filter(Boolean),
     }),
     locked: course.locked,
     isKidsSpace: categorySlug === "kidz-space",
     batches: course.batches,
-    subCourses: course.subCourses
+    subCourses: course.subCourses,
+    interviewHref,
   };
 
   return <NewInternalCourse data={transformedData} />;

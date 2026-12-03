@@ -130,77 +130,77 @@ const Kidz = () => {
       stars: "★★★★★",
       rating: "5.0",
       students: 42,
-      url: "/courses/kidz-space/junior-web-development",
+      url: "/junior-web-development-kids-training-in-chennai",
     },
     {
-      title: "Core Python",
+      title: "Python Coding for Kids",
       img: "/images/KidsImages/kids2.webp",
       duration: "2 Months",
       desc: "Start from zero and build strong coding fundamentals—variables, loops, functions, OOP—and complete mini-projects with confidence.",
       stars: "★★★★★",
       rating: "5.0",
       students: 58,
-      url: "/courses/kidz-space/python-core",
+      url: "/python-core-kids-training-in-chennai",
     },
     {
-      title: "Advanced Python",
+      title: "Advanced Python for Kids",
       img: "/images/KidsImages/kids3.webp",
       duration: "2 Months",
       desc: "Level up with file handling, modules, APIs, testing, and best practices—prepare for automation, data, and AI tracks. Take it to next level",
       stars: "★★★★☆",
       rating: "4.8",
       students: 39,
-      url: "/courses/kidz-space/advanced-python",
+      url: "/advanced-python-kids-training-in-chennai",
     },
     {
-      title: "C Programming",
+      title: "C Programming for Kids",
       img: "/images/KidsImages/kids4.webp",
       duration: "2 Months",
       desc: "Understand how computers really work. Learn memory, pointers, arrays, and problem-solving that shapes logic for any language.",
       stars: "★★★★☆",
       rating: "4.0",
       students: 47,
-      url: "/courses/kidz-space/c-programming"
+      url: "/c-programming-kids-training-in-chennai"
     },
     {
-      title: "CPP",
+      title: "C++ Programming for Kids",
       img: "/images/KidsImages/kids5.webp",
       duration: "2 Months",
       desc: "Build high-performance apps with OOP, STL, and problem patterns used in competitive programming and real systems.",
       stars: "★★★★★",
       rating: "5.0",
       students: 34,
-      url: "/courses/kidz-space/cpp-programming"
+      url: "/cpp-programming-kids-training-in-chennai"
     },
     {
-      title: "SQL",
+      title: "SQL Databases for Kids",
       img: "/images/KidsImages/kids6.webp",
       duration: "1 Month",
       desc: "Speak the language of data. Learn queries, joins, aggregations, and build dashboards and insights with confidence.",
       stars: "★★★★☆",
       rating: "4.0",
       students: 41,
-      url: "/courses/kidz-space/sql-for-kids"
+      url: "/sql-for-kids-training-in-chennai"
     },
     {
-      title: "Graphic Designing",
+      title: "Graphic Design for Kids",
       img: "/images/KidsImages/kids7.webp",
       duration: "3 Months",
       desc: "Create eye-catching posters, thumbnails, and brand logos. Learn color, typography, and composition with hands-on projects.",
       stars: "★★★★★",
       rating: "5.0",
       students: 37,
-      url: "/courses/kidz-space/graphic-designing"
+      url: "/graphic-designing-kids-training-in-chennai"
     },
     {
-      title: "AI & ML",
+      title: "AI & Machine Learning for Kids",
       img: "/images/KidsImages/kids1.webp",
       duration: "3 Months",
       desc: "Step into the future. Learn data prep, models, and decision-making. Start applying AI concepts in beginner-friendly projects.",
       stars: "★★★★★",
       rating: "5.0",
       students: 29,
-      url: "/courses/kidz-space/ai-and-ml"
+      url: "/ai-and-ml-kids-training-in-chennai"
     },
   ];
   return (

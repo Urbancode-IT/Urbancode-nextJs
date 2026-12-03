@@ -79,11 +79,11 @@ const CourseAssistant = ({ courseName }) => {
       const cName = courseName || "this course";
       courseData = {
         "Fundamental Overview": `The **${cName}** program is a comprehensive course designed to equip you with industry-relevant skills and hands-on experience.`,
-        "Market Trends": `The demand for **${cName}** professionals is growing rapidly. Top companies are actively hiring candidates with these specialized skills.`,
-        "Fresher Salaries": `Freshers starting in **${cName}** typically earn highly competitive salaries, ranging from ₹3.5LPA to ₹7LPA depending on interview performance.`,
-        "Professional Salaries": `Experienced professionals in **${cName}** can command premium salaries, often exceeding ₹15LPA to ₹25LPA based on expertise.`,
-        "Course Duration": "The course is structured over 3 to 5 months, including in-depth training and an intensive project-based internship.",
-        "Placement Support": "We offer 100% placement support! This includes resume building, mock interviews, and direct interviews with our hiring partners.",
+        "Market Trends": `The demand for **${cName}** professionals continues to grow. Technology teams actively look for candidates with practical skills in this area.`,
+        "Fresher Salaries": `Entry-level compensation for **${cName}** roles varies widely based on company, location, project portfolio, and interview performance.`,
+        "Professional Salaries": `Experienced professionals in **${cName}** earn varying packages depending on domain depth, architecture experience, and role scope.`,
+        "Course Duration": "Program duration typically ranges from 1.5 to 6 months depending on the curriculum track, with guided hands-on projects.",
+        "Placement Support": "We provide placement assistance including resume preparation, mock interviews, and referral guidance based on eligibility and openings.",
         "Hands-on Projects": `You will build real-world, industry-standard projects specific to **${cName}** to showcase in your portfolio.`,
         "Certifications": "Yes, you will receive a verified Course Completion Certificate and an Internship Experience Certificate from Urbancode.",
         "Technology Stack": `The curriculum covers the complete, modern technology stack required to master **${cName}** from scratch.`,

@@ -19,10 +19,10 @@ const getCourseLink = (data) => {
     const idLower = data.id?.toLowerCase() || '';
     
     if (brandLower === 'aws' || idLower.startsWith('aws-')) {
-        return '/courses/cloud-and-devops/aws';
+        return '/aws-training-in-chennai';
     }
     if (brandLower === 'ccna' || brandLower === 'ccnp' || idLower.startsWith('ccna-') || idLower.startsWith('ccnp-')) {
-        return '/courses/net-working/ccna';
+        return '/ccna-training-in-chennai';
     }
     return '/courses';
 };

@@ -11,36 +11,36 @@ const WhyChooseUs = () => {
 
   const comparisonPoints = [
     {
-      us: "100% Job Guaranteed Courses with commitment",
-      others: "Generic certificates with zero job guarantee"
+      us: "Career-focused courses with structured placement assistance",
+      others: "Generic certificates with limited career guidance"
     },
     {
-      us: "One-on-One Mentorship from industry veterans",
-      others: "Recorded lectures with no personal interaction"
+      us: "Mentor guidance from working industry professionals",
+      others: "Recorded lectures with minimal personal feedback"
     },
     {
-      us: "Real-world Live Projects with startup exposure",
-      others: "Simple theoretical assignments & dummy projects"
+      us: "Hands-on exercises and guided practical projects",
+      others: "Theoretical slides with limited lab practice"
     },
     {
-      us: "500+ Active Hiring Partners for direct placements",
-      others: "Random job alerts or just referral links"
+      us: "Interview preparation & hiring partner referral support",
+      others: "Unstructured job alerts without technical prep"
     },
     {
-      us: "No-Cost EMI Options with transparent pricing",
-      others: "Hidden charges or complex upfront payments"
+      us: "Clear fee communication and instalment guidance",
+      others: "Unclear charges or rigid payment workflows"
     },
     {
-      us: "Elite Resume & Interview Bootcamp (Mocks)",
-      others: "Standard resume templates with no guidance"
+      us: "Resume review & technical mock interview sessions",
+      others: "Standard templates without mentor feedback"
     },
     {
-      us: "Lifetime Career Support & Alumni Network",
-      others: "No assistance once the course duration ends"
+      us: "Post-course career guidance & portfolio review",
+      others: "No follow-up support once classes conclude"
     },
     {
-      us: "Flexible Hybrid Learning (Offline & Online)",
-      others: "Rigid schedules with limited learning modes"
+      us: "Classroom (Velachery, Pallikaranai, Tirunelveli) & Live Online",
+      others: "Single mode with limited batch schedules"
     }
   ];
 

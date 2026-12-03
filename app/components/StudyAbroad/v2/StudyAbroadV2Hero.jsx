@@ -47,15 +47,17 @@ export default function StudyAbroadV2Hero() {
 
         <div className="sa-v2-hero-content">
           <h1 id="sa-v2-hero-title" className="sa-v2-hero-title">
-            Design your international
+            Study Abroad Consultants
             <br />
-            academic{" "}
-            <span className="sa-v2-hero-title-accent">future today</span>
+            in Velachery,{" "}
+            <span className="sa-v2-hero-title-accent">Chennai</span>
           </h1>
 
           <p className="sa-v2-hero-desc">
-            Personal counselling for universities, MBBS programs, visas and
-            scholarships across the world&apos;s leading study destinations.
+            Explore international education with counselling at Urbancode,
+            Velachery, Chennai. Guidance on destination selection, university
+            applications, documentation, scholarships and visa processes.
+            Admissions and visas are never guaranteed.
           </p>
 
           <div className="sa-v2-hero-actions">

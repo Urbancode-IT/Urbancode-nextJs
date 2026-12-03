@@ -201,7 +201,7 @@ export default function HomeV2GoogleReviews() {
   }, [isPaused, loading, filteredReviews.length]);
 
   return (
-    <section className="home-v2-gr" aria-labelledby="home-v2-gr-title">
+    <section id="google-reviews" className="home-v2-gr" aria-labelledby="home-v2-gr-title">
       {/* Background Watermark Logo - positioned high up behind header & cards */}
       <div className="home-v2-gr-watermark" aria-hidden="true">
         <img
@@ -241,7 +241,7 @@ export default function HomeV2GoogleReviews() {
               </div>
 
               <div className="home-v2-gr-rating-info">
-                <div className="home-v2-gr-rating-score">4.6 / 5</div>
+                <div className="home-v2-gr-rating-score">4.8 / 5</div>
                 <div
                   className="home-v2-gr-rating-stars-row"
                   aria-hidden="true"
@@ -253,7 +253,7 @@ export default function HomeV2GoogleReviews() {
                   ))}
                 </div>
                 <p className="home-v2-gr-rating-subtitle">
-                  All branches · connect Google rating
+                  Velachery · Pallikaranai · Tirunelveli
                 </p>
               </div>
 

@@ -9,25 +9,25 @@ const milestoneSteps = [
     {
         year: "2021",
         title: "The Vision",
-        description: "Founded with a mission to deliver world-class IT education.",
+        description: "Founded to deliver hands-on, mentor-led IT and career training.",
         icon: <FaGlobe />
     },
     {
         year: "2022",
-        title: "Exponential Growth",
-        description: "Expanded horizons and empowered over 1,000 students.",
+        title: "Growing Learner Base",
+        description: "Expanded batch formats across Chennai and live online classrooms.",
         icon: <FaChartLine />
     },
     {
         year: "2023",
-        title: "Strategic Partnerships",
-        description: "Collaborated with 100+ global firms for top-tier placements.",
+        title: "Industry Collaborations",
+        description: "Strengthened hiring-partner networks, mock interviews and project mentoring.",
         icon: <FaHandshake />
     },
     {
         year: "2024",
-        title: "Premier IT Hub",
-        description: "Celebrating 5,000+ graduates leading the tech industry.",
+        title: "Multi-Branch Training Hub",
+        description: "Serving learners across Velachery, Pallikaranai, Tirunelveli and online.",
         icon: <FaGraduationCap />
     }
 ];

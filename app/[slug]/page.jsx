@@ -1,0 +1,256 @@
+import { notFound } from "next/navigation";
+import Courses from "../courses/[categorySlug]/Courses";
+import coursesData from "../courses/[categorySlug]/coursesData";
+import SingleCoursepage from "../courses/[categorySlug]/[courseSlug]/SingleCoursepage";
+import categoryMetaData from "../courses/categoryMetaData";
+import NewInternalCourse from "../components/CourseLayout/NewInternalCourse";
+import { newCourseData } from "../data/newCourseData";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
+import {
+  CATEGORY_SEO_ROUTES,
+  COURSE_SEO_ROUTES,
+  getCategoryRouteInfo,
+  getCourseRouteBySeoSlug,
+  findCategoryEntry,
+  findCourseBySlug,
+} from "@/lib/courseSlugs";
+
+export const dynamicParams = false;
+
+const TRAINING_DESCRIPTIONS = {
+  "dotnet-angular":
+    "Learn C#, ASP.NET Core Web API, Entity Framework, SQL Server and Angular in Chennai. Live online or classroom training at Velachery, Pallikaranai and Tirunelveli with projects and career support.",
+  "automation-testing":
+    "Learn Automation Testing in Chennai with Selenium Java, Playwright TypeScript, Postman API testing and CI/CD pipelines. Online and classroom batches with interview prep and job guarantee pathways.",
+  "mean-stack":
+    "Build full-stack web apps with MongoDB, Express.js, Angular and Node.js at Urbancode in Chennai and Tirunelveli or live online. Hands-on projects, interview prep and career support.",
+  "aws-devops":
+    "Learn AWS Cloud, Docker, Kubernetes, Jenkins, Terraform and CI/CD pipelines with hands-on labs in Chennai and Tirunelveli or online. Interview preparation and career support included.",
+  "data-analytics":
+    "Practical Data Analytics training in Chennai covering Advanced Excel, SQL, Power BI, Tableau and Python analysis with live business case studies and career support.",
+  "ai-ml":
+    "Learn Artificial Intelligence and Machine Learning in Chennai with Python, statistics, Scikit-learn, TensorFlow, PyTorch and NLP projects. Online and classroom options with job guarantee support.",
+  "mern-stack":
+    "Learn MERN Stack (MongoDB, Express.js, React, Node.js) with live projects and AI developer workflows in Chennai and online with job guarantee support.",
+};
+
+export async function generateStaticParams() {
+  return [
+    ...CATEGORY_SEO_ROUTES.map((cat) => ({ slug: cat.seoSlug })),
+    ...COURSE_SEO_ROUTES.map((course) => ({ slug: course.seoSlug })),
+  ];
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+
+  // 1. Category SEO page
+  const catInfo = getCategoryRouteInfo(slug);
+  if (catInfo && catInfo.seoSlug === slug) {
+    const meta = categoryMetaData[catInfo.oldSlug];
+    const title = `${catInfo.displayName} Course in Chennai, Tamil Nadu | Urbancode`;
+    const description =
+      meta?.description ||
+      `Explore ${catInfo.displayName} courses in Chennai at Urbancode Edutech. Hands-on training in Velachery, Pallikaranai, Tirunelveli and live online with project mentoring and career support.`;
+    const keywords = [
+      ...(meta?.keywords || []),
+      `${catInfo.displayName} courses in Chennai`,
+      `${catInfo.displayName} training Chennai`,
+      "Urbancode Edutech",
+      "IT training institute Chennai",
+    ];
+    const image = meta?.image ? `${SITE_URL}${meta.image}` : DEFAULT_OG_IMAGE;
+    const url = `${SITE_URL}/${slug}`;
+
+    return {
+      title,
+      description,
+      keywords,
+      alternates: { canonical: url },
+      openGraph: {
+        title,
+        description,
+        url,
+        siteName: "Urbancode Edutech",
+        images: [{ url: image, width: 1200, height: 630, alt: title }],
+        locale: "en_IN",
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [image],
+      },
+    };
+  }
+
+  // 2. Course / Training SEO page
+  const courseInfo = getCourseRouteBySeoSlug(slug);
+  if (!courseInfo) {
+    return {
+      title: "Page Not Found | Urbancode",
+      description: "The requested course or category could not be found at Urbancode.",
+    };
+  }
+
+  const categoryEntry = findCategoryEntry(coursesData, courseInfo.oldCategorySlug);
+  const categoryData = categoryEntry?.[1] || null;
+  const oldCourseSlug = courseInfo.oldCourseSlugs[0];
+  const course =
+    categoryData && oldCourseSlug ? findCourseBySlug(categoryData, oldCourseSlug) : null;
+
+  const displayName = courseInfo.displayName;
+  const catDisplay =
+    getCategoryRouteInfo(courseInfo.oldCategorySlug)?.displayName || "IT Training";
+
+  let title = `${displayName} Training in Chennai | Course & Certification | Urbancode`;
+  if (courseInfo.oldCategorySlug === "kidz-space") {
+    title = `${displayName} in Chennai | Urbancode Kids Coding`;
+  } else if (courseInfo.oldCategorySlug === "app-development") {
+    title = "React Native App Development Training in Chennai | Urbancode";
+  } else if (courseInfo.oldCategorySlug === "software-testing" && oldCourseSlug === "java") {
+    title = "Core Java for Software Testing Training in Chennai | Urbancode";
+  }
+
+  const trainingDesc = courseInfo.trainingSlug
+    ? TRAINING_DESCRIPTIONS[courseInfo.trainingSlug]
+    : null;
+  const description =
+    trainingDesc ||
+    course?.shortDesc ||
+    `${displayName} training in Chennai at Urbancode Edutech — practical ${catDisplay} curriculum, live projects and career support at Velachery, Pallikaranai, Tirunelveli and live online.`;
+
+  const newCourseEntry = courseInfo.trainingSlug
+    ? newCourseData[courseInfo.trainingSlug]
+    : null;
+  const rawImg = course?.img || newCourseEntry?.heroData?.image;
+  const image = rawImg ? `${SITE_URL}${rawImg}` : DEFAULT_OG_IMAGE;
+  const url = `${SITE_URL}/${courseInfo.seoSlug}`;
+
+  return {
+    title,
+    description,
+    keywords: [
+      `${displayName} training in Chennai`,
+      `${displayName} course in Chennai`,
+      `${displayName} institute Chennai`,
+      `${catDisplay} courses Chennai`,
+      "IT training institute Chennai",
+      "Urbancode Edutech",
+    ],
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Urbancode Edutech",
+      images: [{ url: image, width: 1200, height: 630, alt: `${displayName} Training in Chennai` }],
+      type: "article",
+      locale: "en_IN",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+    alternates: { canonical: url },
+  };
+}
+
+export default async function RootSeoCourseOrCategoryPage({ params }) {
+  const { slug } = await params;
+
+  // 1. Category route
+  const catInfo = getCategoryRouteInfo(slug);
+  if (catInfo && catInfo.seoSlug === slug) {
+    return <Courses categorySlug={catInfo.oldSlug} />;
+  }
+
+  // 2. Course route
+  const courseInfo = getCourseRouteBySeoSlug(slug);
+  if (!courseInfo) {
+    notFound();
+  }
+
+  const courseUrl = `${SITE_URL}/${courseInfo.seoSlug}`;
+  const interviewHref = `/interview-questions/${courseInfo.seoSlug.replace(/-training-in-chennai$/, "")}`;
+
+  // Training-only routes using newCourseData + NewInternalCourse layout
+  if (courseInfo.trainingOnly && courseInfo.trainingSlug && newCourseData[courseInfo.trainingSlug]) {
+    const baseData = {
+      ...newCourseData[courseInfo.trainingSlug],
+      interviewHref,
+    };
+    const courseSchema = {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: `${courseInfo.displayName} Training in Chennai`,
+      description:
+        TRAINING_DESCRIPTIONS[courseInfo.trainingSlug] || baseData.heroData?.subtitle || "",
+      provider: {
+        "@type": "Organization",
+        name: "Urbancode Edutech",
+        sameAs: SITE_URL,
+      },
+      url: courseUrl,
+      areaServed: ["Chennai", "Tamil Nadu", "IN"],
+      inLanguage: ["en", "ta"],
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        />
+        <NewInternalCourse data={baseData} />
+      </>
+    );
+  }
+
+  const categoryEntry = findCategoryEntry(coursesData, courseInfo.oldCategorySlug);
+  const category = categoryEntry?.[1] || null;
+  const oldCourseSlug = courseInfo.oldCourseSlugs[0];
+  const course = category && oldCourseSlug ? findCourseBySlug(category, oldCourseSlug) : null;
+
+  const courseSchema = course
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        name: `${courseInfo.displayName} Training in Chennai`,
+        description:
+          course.shortDesc ||
+          course.desc ||
+          `${courseInfo.displayName} training at Urbancode Edutech Chennai, Tamil Nadu.`,
+        provider: {
+          "@type": "Organization",
+          name: "Urbancode Edutech",
+          sameAs: SITE_URL,
+        },
+        url: courseUrl,
+        image: course.img ? `${SITE_URL}${course.img}` : DEFAULT_OG_IMAGE,
+        areaServed: ["Chennai", "Tamil Nadu", "IN"],
+        inLanguage: ["en", "ta"],
+      }
+    : null;
+
+  return (
+    <>
+      {courseSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        />
+      )}
+      <SingleCoursepage
+        params={{
+          categorySlug: courseInfo.oldCategorySlug,
+          courseSlug: oldCourseSlug,
+        }}
+        course={course}
+        interviewHref={interviewHref}
+      />
+    </>
+  );
+}

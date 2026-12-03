@@ -9,50 +9,50 @@ const IMG_BASE =
 const SERVICES = [
   {
     id: "course-selection",
-    title: "Course Selection",
-    desc: "Expert counseling to help you choose the right course that aligns with your career goals and interests.",
+    title: "Course & Profile Evaluation",
+    desc: "Profile assessment and counselling to match your academic background, career goals and preferred intake.",
     image: `${IMG_BASE}/study-abroad-services1.webp`,
   },
   {
     id: "university-selection",
-    title: "University Selection",
-    desc: "Shortlisting top-ranked universities globally that best fit your academic profile and budget.",
+    title: "University Shortlisting",
+    desc: "Shortlist programmes and universities based on entry criteria, tuition budgets and academic fit.",
     image: `${IMG_BASE}/study-abroad-services2.webp`,
   },
   {
     id: "application-sop",
-    title: "Application & SOP",
-    desc: "End-to-end support for your application, including professional SOP editing and LOR guidance.",
+    title: "Application & Document Guidance",
+    desc: "Structured assistance with university forms, academic transcripts, SOP review and LOR checklists.",
     image: `${IMG_BASE}/study-abroad-services3.webp`,
   },
   {
     id: "loan-application",
-    title: "Loan Application",
-    desc: "Assistance with educational loans through our partner banks to fund your international education.",
+    title: "Education Loan Guidance",
+    desc: "Guidance on organising offer letters, fee schedules and financial paperwork needed for education loan applications.",
     image: `${IMG_BASE}/study-abroad-services4.webp`,
   },
   {
     id: "visa-success",
-    title: "Visa Success",
-    desc: "Expert guidance for visa documentation and mock interview preparation to ensure high success rates.",
+    title: "Visa Documentation Guidance",
+    desc: "Checklists for financial proofs, biometrics and interview preparation. Final visa decisions rest with immigration authorities.",
     image: `${IMG_BASE}/study-abroad-services5.webp`,
   },
   {
     id: "scholarship-guidance",
-    title: "Scholarship Guidance",
-    desc: "Identifying and applying for eligible scholarships to reduce your overall financial burden.",
+    title: "Scholarship Information",
+    desc: "Information on merit or country scholarships you may apply for, subject to university eligibility and availability.",
     image: `${IMG_BASE}/study-abroad-services6.webp`,
   },
   {
     id: "pre-departure-support",
-    title: "Pre-Departure Support",
-    desc: "Briefing sessions on culture, lifestyle, and travel essentials before you fly to your destination.",
+    title: "Pre-Departure Guidance",
+    desc: "Orientation briefings covering accommodation planning, travel checklists, health cover and campus reporting.",
     image: `${IMG_BASE}/study-abroad-services7.webp`,
   },
   {
     id: "post-arrival-support",
-    title: "Post-Arrival Support",
-    desc: "Assistance with airport pickup, local accommodation, and settling into your new environment.",
+    title: "Arrival Checklist Support",
+    desc: "Guidance on initial arrival steps such as local registration, banking setup and university orientation resources.",
     image: `${IMG_BASE}/study-abroad-services8.webp`,
   },
 ];
@@ -211,8 +211,8 @@ export default function StudyAbroadV2Services() {
               Our expert services
             </h2>
             <p className="sa-v2-services-desc">
-              Practical guidance at every stage, so you can focus on your
-              future.
+              Practical guidance from our Velachery, Chennai counselling desk
+              at every stage of your study abroad plan.
             </p>
           </div>
         </aside>

@@ -9,14 +9,14 @@ import "./HomeV2AiCourses.css";
 const ICONS = "/images/home/homepage-v2/AI-powered-icons";
 const T = "/images/home/tools";
 
-/** AI courses carousel — Figma glowing cards, fluid scale, color tool icons. */
+/** AI courses carousel  -  Figma glowing cards, fluid scale, color tool icons. */
 const COURSES = [
   {
     id: 1,
     title: "AI-Powered Full Stack",
-    desc: "Build modern web apps with AI copilots, LLM integrations and smart features.",
+    desc: "Master HTML, CSS, JavaScript, React, Node.js and MongoDB paired with AI coding workflows and placement support in Chennai.",
     level: "Beginner",
-    duration: "6 months",
+    duration: "3 months",
     theme: "orange",
     icon: `${ICONS}/AIPoweredFullstackcardicon.webp`,
     tools: [
@@ -25,12 +25,12 @@ const COURSES = [
       { name: "MongoDB", src: `${T}/mongodb.svg` },
       { name: "OpenAI", src: `${T}/openai-color.svg` },
     ],
-    link: "/courses/fullstack-development/ai-powered-fullstack",
+    link: "/ai-powered-fullstack-training-in-chennai",
   },
   {
     id: 2,
     title: "AI Software Engineering",
-    desc: "Write, test and ship production software faster with AI-assisted engineering.",
+    desc: "Comprehensive Chennai software engineering covering full stack apps, REST APIs, AWS deployment and React Native mobile builds.",
     level: "Intermediate",
     duration: "6 months",
     theme: "blue",
@@ -41,14 +41,14 @@ const COURSES = [
       { name: "MongoDB", src: `${T}/mongodb.svg` },
       { name: "AWS", src: `${T}/aws.svg` },
     ],
-    link: "/courses/fullstack-development/ai-software-engineering",
+    link: "/ai-software-engineering-training-in-chennai",
   },
   {
     id: 3,
-    title: "AI & ML",
-    desc: "Go from Python basics to training, evaluating and deploying machine learning models.",
+    title: "AI & Machine Learning",
+    desc: "Go from Python foundations and statistics to supervised ML, deep learning models and real portfolio projects.",
     level: "Intermediate",
-    duration: "6 months",
+    duration: "3 months",
     theme: "purple",
     icon: `${ICONS}/AiMlcardicon.webp`,
     tools: [
@@ -57,14 +57,14 @@ const COURSES = [
       { name: "PyTorch", src: `${T}/pytorch.svg` },
       { name: "OpenAI", src: `${T}/openai-color.svg` },
     ],
-    link: "/courses/ai-and-data-science/ai-and-ml",
+    link: "/ai-and-machine-learning-training-in-chennai",
   },
   {
     id: 4,
-    title: "Power Automate",
-    desc: "Automate everyday business workflows across Microsoft 365 and beyond.",
-    level: "Intermediate",
-    duration: "6 months",
+    title: "Microsoft Power Automate",
+    desc: "Automate approval workflows, Teams alerts and Microsoft 365 connectors with hands-on business automation labs.",
+    level: "Beginner",
+    duration: "1.5 months",
     theme: "cyan",
     icon: `${ICONS}/PowerAutomateicon.webp`,
     tools: [
@@ -73,14 +73,14 @@ const COURSES = [
       { name: "Excel", src: "/images/home/excel_logo.svg" },
       { name: "Microsoft", src: `${T}/microsoft-color.svg` },
     ],
-    link: "/courses/automation/microsoft-power-automate",
+    link: "/microsoft-power-automate-training-in-chennai",
   },
   {
     id: 5,
-    title: "Data Analyst with Azure",
-    desc: "Clean, analyse and visualise data to turn it into actionable insights.",
-    level: "Intermediate",
-    duration: "6 months",
+    title: "Data Analytics with Azure",
+    desc: "Combine SQL, Python, Power BI dashboards and Azure Data Factory pipelines for Chennai cloud analytics careers.",
+    level: "Beginner",
+    duration: "3 months",
     theme: "pink",
     icon: `${ICONS}/DTwithAzurecardicon.webp`,
     tools: [
@@ -89,14 +89,14 @@ const COURSES = [
       { name: "Azure", src: `${T}/azure.svg` },
       { name: "Excel", src: "/images/home/excel_logo.svg" },
     ],
-    link: "/courses/ai-and-data-science/data-analyst-with-microsoft-azure",
+    link: "/data-analyst-with-microsoft-azure-training-in-chennai",
   },
   {
     id: 6,
     title: "Generative AI",
-    desc: "Design prompts, RAG pipelines and AI agents for real products.",
+    desc: "Build prompt engineering systems, LLMs, LangChain agents, vector databases and production RAG applications in Chennai.",
     level: "Intermediate",
-    duration: "6 months",
+    duration: "3 months",
     theme: "green",
     icon: `${ICONS}/GenAIcardicon.webp`,
     tools: [
@@ -105,14 +105,14 @@ const COURSES = [
       { name: "Claude", src: `${T}/claude-color.svg` },
       { name: "Gemini", src: `${T}/gemini-color.svg` },
     ],
-    link: "/courses/ai-and-data-science/gen-ai",
+    link: "/generative-ai-training-in-chennai",
   },
   {
     id: 7,
     title: "Data Engineering (Azure)",
-    desc: "Build scalable data pipelines and lakehouses on Azure.",
+    desc: "Architect scalable ETL pipelines and lakehouses using SQL, Python, Azure Data Factory, Synapse, Spark and Databricks.",
     level: "Intermediate",
-    duration: "6 months",
+    duration: "3 months",
     theme: "gold",
     icon: `${ICONS}/DEwithAzurecardicon.webp`,
     tools: [
@@ -121,12 +121,12 @@ const COURSES = [
       { name: "Spark", src: `${T}/spark.svg` },
       { name: "Databricks", src: `${T}/databricks-color.svg` },
     ],
-    link: "/courses/data-engineering/data-engineering-with-microsoft-azure",
+    link: "/data-engineering-with-microsoft-azure-training-in-chennai",
   },
 ];
 
 const GAP_DESKTOP = 24;
-/** Target card width — actual width fills the track so only whole cards show. */
+/** Target card width  -  actual width fills the track so only whole cards show. */
 const CARD_WIDTH_TARGET = 300;
 
 function getGap(width) {
@@ -167,7 +167,7 @@ export default function HomeV2AiCourses() {
       nextVisible = 1;
       nextCardW = width;
     } else {
-      // Only as many full target-width cards as fit — then stretch to fill exactly.
+      // Only as many full target-width cards as fit  -  then stretch to fill exactly.
       nextVisible = Math.max(
         1,
         Math.floor((width + nextGap) / (CARD_WIDTH_TARGET + nextGap))
@@ -237,17 +237,19 @@ export default function HomeV2AiCourses() {
         <div className="home-v2-ai-inner">
           <div className="home-v2-ai-head-row">
             <div className="home-v2-ai-head">
-              <p className="home-v2-ai-eyebrow">AI-powered courses</p>
+              <p className="home-v2-ai-eyebrow">AI-powered courses in Chennai</p>
               <h2 className="home-v2-ai-title">
-                Learn the skills shaping the future of tech
+                Job-ready AI &amp; software training for modern tech careers
               </h2>
             </div>
           </div>
 
           <div className="home-v2-ai-subrow">
             <p className="home-v2-ai-desc">
-              Every program blends core engineering with practical AI tools, so
-              you stay ahead of how modern teams work.
+              Master Generative AI, Azure Data Engineering, AI-Powered Full
+              Stack and Machine Learning through live projects, GitHub
+              portfolios and placement support in Velachery, Pallikaranai,
+              Tirunelveli and live online.
             </p>
 
             <div className="home-v2-ai-nav">

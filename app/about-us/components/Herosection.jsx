@@ -10,13 +10,13 @@ const Herosection = () => {
             <span className="text-shine">About Us</span>
           </h1>
           <p className="text-lg">
-            Urbancode Edutech Solutions Pvt. Ltd. is a premier skill development
-            and technology training provider, dedicated to shaping future-ready
-            professionals. We specialize in Full Stack Development, Cloud Computing,
-            Data Analytics, Artificial Intelligence, Machine Learning, Cybersecurity,
-            Digital Marketing, and Automation Testing. At Urbancode, we believe in
-            empowering students and professionals with cutting-edge skills, placement assistance,
-            and career guidance, enabling them to thrive in today's fast-evolving digital landscape.
+            Urbancode Edutech Solutions Pvt. Ltd. is a career-focused IT and non-IT training
+            institute serving learners in Velachery, Pallikaranai, Tirunelveli and live online.
+            We deliver practical training in Full Stack Development, Cloud Computing, Data Science,
+            AI &amp; Machine Learning, Cybersecurity, Software Testing, Digital Marketing, SAP,
+            Medical Coding and Kids Coding—paired with Tamil and English mentor support,
+            portfolio projects, placement assistance, and Study Abroad counselling exclusively
+            at our Velachery, Chennai branch.
           </p>
         </div>
 

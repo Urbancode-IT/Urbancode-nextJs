@@ -16,8 +16,8 @@ const COURSES = [
     gradient:
       "linear-gradient(144.55deg, rgba(221, 186, 255, 0.81) -2.68%, rgba(132, 112, 153, 0.81) 120.67%)",
     btnGradient: "linear-gradient(180deg, #FFFFFF 28.41%, #DEC2FC 132.95%)",
-    title: "Achieve 7+ Band in IELTS in just 4 weeks!",
-    desc: "Boost your IELTS score with Urbancode's expert coaching, proven strategies, and personalized plans covering all four modules.",
+    title: "IELTS preparation (Band scale 0–9)",
+    desc: "Structured practice for Academic or General Training across Listening, Reading, Writing and Speaking at our Velachery desk.",
     image: `${IMG_BASE}/Ielts.webp`,
     imageAlt: "IELTS exam preparation students",
   },
@@ -29,8 +29,8 @@ const COURSES = [
     gradient:
       "linear-gradient(144.55deg, rgba(220, 255, 186, 0.81) -2.68%, rgba(81, 156, 7, 0.81) 120.67%)",
     btnGradient: "linear-gradient(180deg, #FFFFFF 28.41%, #B3DC8D 132.95%)",
-    title: "Achieve Your Target PTE Score in 4 weeks!",
-    desc: "Achieve your target PTE score with expert guidance. A computer-based English proficiency test for students aspiring to study abroad.",
+    title: "PTE Academic prep (Score scale 10–90)",
+    desc: "Computer-based training across Speaking & Writing, Reading and Listening for university and migration pathways.",
     image: `${IMG_BASE}/PTE.webp`,
     imageAlt: "PTE Core mock test classroom",
   },
@@ -42,8 +42,8 @@ const COURSES = [
     gradient:
       "linear-gradient(144.55deg, rgba(255, 221, 186, 0.81) -2.68%, rgba(217, 135, 51, 0.81) 120.67%)",
     btnGradient: "linear-gradient(180deg, #FFFFFF 28.41%, #F0C49A 132.95%)",
-    title: "Master the Duolingo English Test with Ease!",
-    desc: "A convenient, affordable online English proficiency test with flexible, anytime access and comprehensive preparation in under an hour.",
+    title: "Duolingo English Test (Score scale 10–160)",
+    desc: "Preparation for the 1-hour online adaptive test covering Literacy, Comprehension, Conversation and Production.",
     image: `${IMG_BASE}/Dualingo.webp`,
     imageAlt: "Interactive Duolingo language learning",
   },
@@ -70,8 +70,9 @@ export default function StudyAbroadV2EnglishProficiency() {
             Master your English<br className="sa-v2-ep-title-br" /> proficiency
           </h2>
           <p className="sa-v2-ep-desc">
-            Small batches, expert trainers, and mock tests that mirror the real
-            exam.
+            Compare IELTS, PTE Academic and Duolingo formats with small batches,
+            mock practice and Study Abroad counselling in Velachery, Chennai.
+            Target scores are never guaranteed.
           </p>
         </div>
 
@@ -80,7 +81,7 @@ export default function StudyAbroadV2EnglishProficiency() {
           {COURSES.map((c) => (
             <Link
               key={c.id}
-              href={`/study-abroad/${c.id}`}
+              href={`/${c.id}-coaching-in-chennai`}
               className="sa-v2-ep-card"
               style={{ background: c.gradient }}
               aria-label={`Learn more about ${c.label} preparation`}

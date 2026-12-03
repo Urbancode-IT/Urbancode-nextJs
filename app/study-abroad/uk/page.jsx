@@ -14,36 +14,44 @@ const StudyInUK = () => {
 
     const faqs = [
         {
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
+        },
+        {
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
                 "q": "What is the Graduate Route visa?",
-                "a": "The Graduate Route allows international students who have successfully completed an undergraduate or master's degree to stay and work in the UK for two years (three years for PhD graduates) after completing their studies."
+                "a": "The Graduate Route lets eligible international students who complete a UK undergraduate or master's degree apply for permission to stay and work for 2 years (or 3 years for doctoral graduates). Always verify current UKVI/GOV.UK policies before applying."
         },
         {
                 "q": "Do I need IELTS to study in the UK?",
-                "a": "Most universities require IELTS or an equivalent English proficiency test. However, some universities may waive this requirement if you scored high in English during your high school education (depending on your country)."
+                "a": "Most UK universities require IELTS Academic, PTE Academic, or another recognised test, though select institutions accept Standard XII CBSE/ISC English scores meeting published thresholds—subject to UKVI sponsor rules."
         },
         {
                 "q": "Can I work part-time while studying?",
-                "a": "Yes, international students on a Student Visa can work up to 20 hours per week during term time and full-time during university holidays."
+                "a": "Students holding a Student Route visa at a licensed higher-education provider can typically work up to 20 hours per week during term time and full-time during official university vacations."
         },
         {
                 "q": "How much does it cost to study in the UK?",
-                "a": "Tuition fees for international students vary widely depending on the course and university, typically ranging from £12,000 to £25,000 per year."
+                "a": "Annual international tuition commonly ranges from £13,000 to £30,000+ depending on the degree and university, alongside UKVI living-cost maintenance benchmarks (higher in London than outside London)."
         },
         {
-                "q": "Is healthcare free for international students?",
-                "a": "International students pay an Immigration Health Surcharge (IHS) during their visa application, which gives them access to free medical treatment through the NHS."
+                "q": "How does healthcare work for international students in the UK?",
+                "a": "Students on courses longer than six months pay the mandatory Immigration Health Surcharge (IHS) during the visa application, which provides access to NHS healthcare on the same basis as UK residents (some dental/prescription charges still apply)."
         },
         {
                 "q": "What is UCAS?",
-                "a": "UCAS (Universities and Colleges Admissions Service) is the centralized platform used to apply for undergraduate degrees at all UK universities."
+                "a": "UCAS (Universities and Colleges Admissions Service) is the centralised UK portal used for undergraduate degree applications (up to five choices), while postgraduate taught degrees are usually applied for directly through each university."
         },
         {
-                "q": "Are UK degrees recognized globally?",
-                "a": "Yes, UK degrees are highly respected and recognized by employers, universities, and governments worldwide."
+                "q": "Are UK degrees recognised globally?",
+                "a": "Yes. Accredited UK bachelor's (3 years in England/Wales/NI) and master's (1 year taught) degrees are widely recognised by international employers and postgraduate institutions."
         },
         {
-                "q": "Can I bring my dependents to the UK?",
-                "a": "Currently, only students enrolled in postgraduate research programs (like a PhD) or government-sponsored students can bring dependents on a student visa."
+                "q": "Can I bring my dependants to the UK?",
+                "a": "Under UK immigration rules introduced in January 2024, only students enrolled on eligible postgraduate research programmes (such as PhD or research Master's) or government-sponsored students may bring dependants on a Student visa."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInUK = () => {
                                 Study in <span className="country-banner-accent">UK</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai counselling for 1-year UK Master&apos;s, UCAS undergraduate applications, Russell Group shortlisting, CAS prep and Student Route visas.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInUK = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">UK</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                The UK is home to some of the world's oldest and most prestigious universities. Studying here offers a globally recognized education, a rich cultural history, and shorter course durations which help reduce overall tuition and living costs.
+                                The UK combines centuries-old academic institutions and modern career-focused universities with compact 3-year undergraduate and 1-year taught Master&apos;s degree formats—helping reduce overall living costs compared to longer programmes.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                The UK education system is designed to foster independent thinking and academic excellence. With a strong focus on research and innovation, UK institutions provide students with the skills required by top employers globally.
+                                At Urbancode&apos;s Velachery, Chennai office, we guide applicants through UCAS and direct postgraduate portals, IELTS/PTE preparation, CAS financial maintenance timelines, and UK Student Route visa documentation with zero false guarantees.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInUK = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -156,7 +164,7 @@ const StudyInUK = () => {
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>3.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>2-year post-study work visa (Graduate Route)</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Graduate Route post-study work permission (2 years UG/PG; 3 years PhD—check current UKVI rules)</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>4.</span>
@@ -164,11 +172,11 @@ const StudyInUK = () => {
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>5.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Excellent global employability for graduates</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Accredited QAA academic standards recognised by international employers</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>6.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Free medical treatment through the NHS</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>NHS healthcare access covered via the Immigration Health Surcharge (IHS)</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>7.</span>
@@ -203,7 +211,7 @@ const StudyInUK = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -224,19 +232,19 @@ const StudyInUK = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In UK, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                UK universities structure higher education into 3-year Bachelor&apos;s (4 years with placement year or in Scotland), 1-year MSc/MBA/MA taught Master&apos;s, MRes, and Doctoral programmes across London, Manchester, Edinburgh, Birmingham, Bristol and Glasgow.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in UK offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                Sought-after specialisations include Artificial Intelligence, Data Science, FinTech, Business Analytics, Biomedical Sciences, Sustainable Engineering, Law (LLM), and International Management.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in UK offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                Many UK degrees offer optional industrial placement years or accredited modules aligned with professional bodies across computing, finance and engineering, with main September intakes and selected January starts.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in UK significantly enhances global career prospects and networking opportunities.
+                                Speak with Urbancode&apos;s Velachery counsellors to shortlist realistic UK universities, evaluate GREAT or university-specific bursaries, and check 28-day bank fund rules prior to your CAS request.
                             </p>
                         </div>
                     </div>
@@ -439,7 +447,7 @@ const StudyInUK = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in UK"
-                leadPlace="Study in UK page — enquiry" 
+                leadPlace="Study in UK page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

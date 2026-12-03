@@ -10,33 +10,33 @@ const MBBS_IMAGE =
 
 const FEATURES = [
   {
-    title: "Accredited Universities",
-    desc: "WHO-listed and NMC-recognised government & private medical universities.",
+    title: "Regulatory & Directory Checks",
+    desc: "Guidance on checking WHO directories and current NMC Foreign Medical Graduate eligibility rules before you apply. WHO listing alone does not establish Indian practice eligibility.",
     Icon: University,
   },
   {
-    title: "Clinical Exposure",
-    desc: "Structured hospital rotations in affiliated teaching hospitals abroad.",
+    title: "Clinical Rotations Overview",
+    desc: "Compare university curriculum length, English-medium availability and affiliated teaching hospital rotations.",
     Icon: SquareCheck,
   },
   {
-    title: "End-to-End Support",
-    desc: "University shortlisting, visa, travel, and pre-departure briefing covered.",
+    title: "Documentation & Visa Guidance",
+    desc: "Help with NEET qualification checks, university applications, apostille/document checklists and visa filing.",
     Icon: SquareMenu,
   },
   {
-    title: "Affordable Education",
-    desc: "Complete MBBS abroad at a fraction of Indian private college fees.",
+    title: "Transparent Cost Planning",
+    desc: "Review current university tuition, hostel fees and living budgets upfront; fees vary by country and institution.",
     Icon: Star,
   },
 ];
 
 const STATS = [
-  { end: 10, suffix: "+", label: "MBBS Destinations" },
-  { end: 50, suffix: "+", label: "Partner Universities" },
-  { end: 6, suffix: "Yrs", label: "Programme Duration" },
-  { end: 100, suffix: "%", label: "Admission Support" },
-  { end: 95, suffix: "%", label: "Loan Approval Rate" },
+  { end: 6, suffix: "", label: "MBBS Countries Listed" },
+  { text: "NEET", label: "Required for India" },
+  { end: 6, suffix: "Yrs", label: "Typical Duration" },
+  { text: "1:1", label: "Velachery Counselling" },
+  { text: "NMC/WHO", label: "Verify Official Rules" },
 ];
 
 function useCountUp(target, duration = 1600, started = false) {
@@ -61,13 +61,12 @@ function useCountUp(target, duration = 1600, started = false) {
   return count;
 }
 
-function StatCard({ end, suffix, label, started }) {
-  const count = useCountUp(end, 1600, started);
+function StatCard({ end, suffix = "", text, label, started }) {
+  const count = useCountUp(end || 0, 1600, started && typeof end === "number");
   return (
     <div className="sa-v2-mbbs-stat">
       <p className="sa-v2-mbbs-stat-value">
-        {count}
-        {suffix}
+        {text ? text : `${count}${suffix}`}
       </p>
       <p className="sa-v2-mbbs-stat-label">{label}</p>
     </div>
@@ -104,10 +103,11 @@ export default function StudyAbroadV2Mbbs() {
                 Study MBBS Abroad
               </h2>
               <p className="sa-v2-mbbs-desc">
-                Turn your dream of becoming a doctor into reality. Study at
-                NMC-approved, WHO-listed universities across Europe and Central
-                Asia — with English-medium instruction and total costs far below
-                Indian private medical colleges.
+                Guidance for Indian students exploring MBBS abroad from our
+                Velachery, Chennai desk. Review NEET eligibility, NMC FMGL
+                regulations, course duration, internship rules and Indian
+                licensing (NExT/FMGE) requirements before applying. Admissions,
+                education loans and regulatory approvals are never guaranteed.
               </p>
 
               <div className="sa-v2-mbbs-features">
@@ -143,6 +143,7 @@ export default function StudyAbroadV2Mbbs() {
               key={stat.label}
               end={stat.end}
               suffix={stat.suffix}
+              text={stat.text}
               label={stat.label}
               started={statsStarted}
             />

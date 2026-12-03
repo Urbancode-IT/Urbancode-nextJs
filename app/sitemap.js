@@ -1,11 +1,11 @@
-import coursesData from "./courses/[categorySlug]/coursesData";
 import blogsData from "../lib/data/blogsData.json";
 import { certifications } from "./data/certificationData";
 import { SITE_URL } from "../lib/siteConfig";
 import {
-  slugifyCategoryName,
-  slugifyCourseTitle,
-} from "../lib/courseSlugs";
+  CATEGORY_SEO_ROUTES,
+  COURSE_SEO_ROUTES,
+} from "../lib/seoRoutesData.mjs";
+import { ALL_INTERVIEW_ENTRIES } from "./data/interviewQuestions";
 
 const STUDY_ABROAD_COUNTRIES = [
   "usa",
@@ -16,6 +16,21 @@ const STUDY_ABROAD_COUNTRIES = [
   "ireland",
   "new-zealand",
   "singapore",
+];
+
+const ENGLISH_PROFICIENCY_PAGES = [
+  "/ielts-coaching-in-chennai",
+  "/pte-coaching-in-chennai",
+  "/duolingo-coaching-in-chennai",
+];
+
+const SEO_LANDING_PAGES = [
+  "/it-training-institute-in-velachery",
+  "/it-training-institute-in-pallikaranai",
+  "/it-training-institute-in-tirunelveli",
+  "/study-abroad-consultants-in-chennai",
+  "/100-percent-job-guaranteed-courses-in-chennai",
+  "/software-training-institute-in-chennai",
 ];
 
 function entry(path, priority = 0.7, changeFrequency = "weekly") {
@@ -33,7 +48,7 @@ export default function sitemap() {
     entry("/about-us", 0.8),
     entry("/contact-us", 0.8),
     entry("/courses", 0.9, "daily"),
-    entry("/courses-categories", 0.8),
+    entry("/courses-categories", 0.85),
     entry("/study-abroad", 0.9),
     entry("/kids-courses", 0.8),
     entry("/internship", 0.8),
@@ -50,42 +65,44 @@ export default function sitemap() {
     entry("/cookie-policy", 0.3, "yearly"),
   ];
 
-  const categoryRoutes = Object.keys(coursesData).map((categoryName) =>
-    entry(`/courses/${slugifyCategoryName(categoryName)}`, 0.85, "weekly")
+  const categoryRoutes = CATEGORY_SEO_ROUTES.map((cat) =>
+    entry(`/${cat.seoSlug}`, 0.85, "weekly")
   );
 
-  const courseRoutes = [];
-  Object.entries(coursesData).forEach(([categoryName, category]) => {
-    const categorySlug = slugifyCategoryName(categoryName);
-    (category.courses || []).forEach((course) => {
-      // Index all course pages (locked = enrollment UI only, still public SEO pages)
-      if (!course?.title) return;
-      courseRoutes.push(
-        entry(
-          `/courses/${categorySlug}/${slugifyCourseTitle(course.title)}`,
-          course.locked ? 0.75 : 0.9,
-          "weekly"
-        )
-      );
-    });
-  });
+  const courseRoutes = COURSE_SEO_ROUTES.map((course) =>
+    entry(`/${course.seoSlug}`, 0.9, "weekly")
+  );
 
   const blogRoutes = (Array.isArray(blogsData) ? blogsData : [])
     .filter((blog) => blog?.slug)
     .map((blog) => entry(`/blogs/${blog.slug}`, 0.7, "monthly"));
 
-  const studyAbroadRoutes = STUDY_ABROAD_COUNTRIES.map((country) =>
-    entry(`/study-abroad/${country}`, 0.8)
-  );
+  const studyAbroadRoutes = [
+    ...STUDY_ABROAD_COUNTRIES.map((country) =>
+      entry(`/study-abroad/${country}`, 0.8)
+    ),
+    ...ENGLISH_PROFICIENCY_PAGES.map((ep) => entry(ep, 0.85)),
+  ];
 
   const certificationRoutes = Object.keys(certifications || {}).map((slug) =>
     entry(`/certifications/${slug}`, 0.7)
   );
 
+  const seoLandingRoutes = SEO_LANDING_PAGES.map((path) =>
+    entry(path, 0.85, "weekly")
+  );
+
+  const interviewRoutes = [
+    entry("/interview-questions", 0.85, "weekly"),
+    ...ALL_INTERVIEW_ENTRIES.map((item) => entry(item.href, 0.8, "weekly")),
+  ];
+
   return [
     ...staticRoutes,
+    ...seoLandingRoutes,
     ...categoryRoutes,
     ...courseRoutes,
+    ...interviewRoutes,
     ...blogRoutes,
     ...studyAbroadRoutes,
     ...certificationRoutes,

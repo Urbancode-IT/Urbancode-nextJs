@@ -14,36 +14,44 @@ const StudyInSINGAPORE = () => {
 
     const faqs = [
         {
-                "q": "Can I work in Singapore after my studies?",
-                "a": "Yes, graduates can apply for a Long Term Visit Pass (LTVP) for up to 1 year to seek employment in Singapore."
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
         },
         {
-                "q": "What is the cost of living in Singapore?",
-                "a": "Singapore is a premium destination, so living costs can be high (typically SGD 10,000 - 15,000 per year), but tuition is often lower than in Western countries."
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
+                "q": "Can I work in Singapore after my studies?",
+                "a": "Graduates from eligible Singapore Institutions of Higher Learning (IHLs) can apply for a Long-Term Visit Pass (LTVP) for up to 1 year to look for employment, while employer-sponsored work passes (such as Employment Pass or S Pass) depend on MOM COMPASS/salary eligibility."
+        },
+        {
+                "q": "What is the cost of living and tuition in Singapore?",
+                "a": "Living costs typically range from SGD 12,000 to SGD 18,000 per year depending on housing choices, while tuition varies substantially between autonomous public universities, MOE-subsidised options, and private education institutions."
         },
         {
                 "q": "Are courses taught in English?",
-                "a": "Yes, English is the primary language of instruction in Singapore's universities and is widely spoken throughout the country."
+                "a": "Yes. English is the standard medium of instruction across autonomous universities, polytechnics and private partner campuses in Singapore."
         },
         {
-                "q": "Is it safe to study in Singapore?",
-                "a": "Singapore is renowned as one of the safest cities in the world, with strictly enforced laws and very low crime rates."
+                "q": "Is Singapore safe for international students?",
+                "a": "Yes. Singapore is widely recognised for strict civic laws, clean public transit, and strong campus security across the island."
         },
         {
-                "q": "What is the Tuition Grant Scheme?",
-                "a": "The Ministry of Education offers Tuition Grants to international students to subsidize tuition fees. In exchange, students sign a bond to work in Singapore for three years after graduation."
+                "q": "What is the MOE Tuition Grant Scheme?",
+                "a": "Singapore's Ministry of Education offers Tuition Grants at autonomous universities and polytechnics to subsidise international tuition fees; accepting the grant typically requires signing a 3-year post-graduation employment bond with a Singapore-registered entity."
         },
         {
-                "q": "Can I work part-time while studying?",
-                "a": "International students at approved institutions can work up to 16 hours a week during term time and full-time during vacations, subject to certain conditions."
+                "q": "Can I work part-time while studying in Singapore?",
+                "a": "Under Ministry of Manpower (MOM) regulations, part-time work (up to 16 hours/week during term and full-time during vacations) is allowed only for full-time matriculated students at MOM-approved institutions—private institution students generally do not qualify for work-pass exemptions. Verify latest MOM/ICA rules."
         },
         {
-                "q": "Are scholarships available?",
-                "a": "Yes, Singapore universities and external organizations offer merit-based scholarships that can significantly reduce tuition costs."
+                "q": "Are scholarships available in Singapore?",
+                "a": "Yes. Competitive merit scholarships, university bursaries, and research fellowships are offered by Singapore universities and foundations, subject to academic cut-offs."
         },
         {
-                "q": "Do I need a student pass?",
-                "a": "Yes, all international students require a Student's Pass to pursue full-time studies in Singapore."
+                "q": "Do I need a Student's Pass for Singapore?",
+                "a": "Yes. All international students pursuing full-time study in Singapore require an Immigration & Checkpoints Authority (ICA) Student's Pass initiated via SOLAR by their admitting institution."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInSINGAPORE = () => {
                                 Study in <span className="country-banner-accent">Singapore</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai counselling for Singapore autonomous universities, EduTrust-certified private campuses, MOE Tuition Grant rules and ICA Student&apos;s Pass applications.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInSINGAPORE = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">Singapore</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Singapore is Asia's premier education hub, offering a unique blend of Eastern and Western cultures. It provides a highly safe, modern, and English-speaking environment with world-class institutions.
+                                Just a four-hour flight from Chennai, Singapore offers globally respected autonomous universities alongside international branch and partner campuses regulated under Singapore&apos;s EduTrust framework—in an English-medium finance, AI and logistics hub.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Singapore's universities frequently rank at the top in Asia and globally. The education system is renowned for its rigor and emphasis on math, science, and innovation, preparing students for the fast-paced global economy.
+                                Our Velachery Study Abroad team helps you distinguish autonomous public universities from EduTrust private institutions, check IELTS/TOEFL/GMAT/GRE prerequisites, understand MOE Tuition Grant commitments, and prepare ICA SOLAR Student&apos;s Pass documentation accurately.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInSINGAPORE = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -199,7 +207,7 @@ const StudyInSINGAPORE = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -220,19 +228,19 @@ const StudyInSINGAPORE = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In Singapore, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                Singapore institutions deliver Diploma, 3-to-4-year Honours Bachelor&apos;s, 1-to-2-year Master&apos;s, and PhD degrees across autonomous universities and accredited international university-partner programmes.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in Singapore offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                Popular fields for Chennai students include Computing &amp; AI, Quantitative Finance, Supply Chain &amp; Maritime Management, Hospitality &amp; Tourism, Data Analytics, and Biomedical Engineering.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in Singapore offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                Programmes frequently pair classroom analytics with industry casework connected to ASEAN corporate hubs in finance, logistics and deep tech—with January and August/September primary intakes.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in Singapore significantly enhances global career prospects and networking opportunities.
+                                Visit Urbancode&apos;s Velachery counselling desk to clarify MOM part-time rules between public and private institutions, evaluate scholarship eligibility, and organise SOLAR Student&apos;s Pass forms.
                             </p>
                         </div>
                     </div>
@@ -435,7 +443,7 @@ const StudyInSINGAPORE = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in Singapore"
-                leadPlace="Study in Singapore page — enquiry" 
+                leadPlace="Study in Singapore page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

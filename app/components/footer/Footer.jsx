@@ -62,12 +62,13 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Trending Courses</h4>
             <ul className="list-unstyled">
-              <li><Link href="/courses/fullstack-development/mern-stack"> MERN Stack</Link></li>
-              <li><Link href="/courses/fullstack-development/next.js-development"> Next.js</Link></li>
-              <li><Link href="/courses/fullstack-development/python-full-stack"> Python</Link></li>
-              <li><Link href="/courses/data-analytics"> Data Analytics</Link></li>
-              <li><Link href="/courses/cloud-and-devops/aws"> AWS Cloud</Link></li>
-              <li><Link href="/courses/software-testing"> Testing</Link></li>
+              <li><Link href="/generative-ai-training-in-chennai"> Generative AI</Link></li>
+              <li><Link href="/ai-powered-fullstack-training-in-chennai"> AI-Powered Full Stack</Link></li>
+              <li><Link href="/nextjs-development-training-in-chennai"> Next.js Development</Link></li>
+              <li><Link href="/python-full-stack-training-in-chennai"> Python Full Stack</Link></li>
+              <li><Link href="/data-analytics-training-in-chennai"> Data Analytics</Link></li>
+              <li><Link href="/aws-training-in-chennai"> AWS Cloud</Link></li>
+              <li><Link href="/software-testing-course-in-chennai"> Software Testing</Link></li>
             </ul>
           </div>
 
@@ -75,11 +76,11 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Kids Courses</h4>
             <ul className="list-unstyled">
-              <li><Link href="/courses/kidz-space/python-core"> Core Python</Link></li>
-              <li><Link href="/courses/kidz-space/ai-and-ml"> AI & ML</Link></li>
-              <li><Link href="/courses/kidz-space/junior-web-development"> Web Dev</Link></li>
-              <li><Link href="/courses/kidz-space/graphic-designing"> Graphics</Link></li>
-              <li><Link href="/courses/kidz-space/c-programming"> C Programming</Link></li>
+              <li><Link href="/python-core-kids-training-in-chennai"> Core Python</Link></li>
+              <li><Link href="/ai-and-ml-kids-training-in-chennai"> AI & ML</Link></li>
+              <li><Link href="/junior-web-development-kids-training-in-chennai"> Web Dev</Link></li>
+              <li><Link href="/graphic-designing-kids-training-in-chennai"> Graphics</Link></li>
+              <li><Link href="/c-programming-kids-training-in-chennai"> C Programming</Link></li>
             </ul>
           </div>
 

@@ -1,0 +1,109 @@
+.home-v2-tc {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f9f5 100%);
+  border-top: 1px solid #e4efe8;
+  border-bottom: 1px solid #dde7e1;
+  padding: 52px 24px 48px;
+  box-sizing: border-box;
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.home-v2-tc-inner {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-v2-tc-title {
+  margin: 0 0 24px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f1a16;
+}
+
+.home-v2-tc-list {
+  display: block;
+  line-height: 2.05;
+  font-size: 14.5px;
+  color: #2f3e38;
+  text-align: center;
+}
+
+.home-v2-tc-item {
+  display: inline;
+}
+
+.home-v2-tc-sep {
+  display: inline-block;
+  margin: 0 11px;
+  color: #b7c8be;
+  font-weight: 400;
+  user-select: none;
+}
+
+.home-v2-tc-link {
+  color: #24352e;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.home-v2-tc-link:hover,
+.home-v2-tc-link:focus-visible {
+  color: #009c5f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-v2-tc-extra {
+  display: none;
+}
+
+.home-v2-tc-extra.is-expanded {
+  display: inline;
+}
+
+.home-v2-tc-toggle-wrap {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.home-v2-tc-toggle {
+  background: #ffffff;
+  border: 1px solid #cbe0d3;
+  color: #0f1a16;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-v2-tc-toggle:hover,
+.home-v2-tc-toggle:focus-visible {
+  background: #00b56f;
+  border-color: #00b56f;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 181, 111, 0.2);
+}
+
+@media (max-width: 768px) {
+  .home-v2-tc {
+    padding: 40px 16px 36px;
+  }
+
+  .home-v2-tc-list {
+    font-size: 13.5px;
+    line-height: 1.95;
+  }
+
+  .home-v2-tc-sep {
+    margin: 0 8px;
+  }
+}

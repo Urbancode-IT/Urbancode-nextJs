@@ -154,17 +154,24 @@
 
 .sa-v2-service-card-desc {
   margin: 0;
+  display: block;
   flex: 1 1 auto;
+  min-height: 0;
   font-family: "Satoshi", sans-serif;
   font-weight: 400;
   font-size: 13px;
   line-height: 1.5;
   letter-spacing: normal;
   color: rgba(255, 255, 255, 0.85);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sa-v2-service-card-desc::-webkit-scrollbar {
+  display: none;
 }
 
 /* Large monitors (≥ 1440px) */
@@ -321,13 +328,16 @@
   }
 
   .sa-v2-service-card-desc {
+    display: block;
     font-size: 12px;
     line-height: 1.45;
     letter-spacing: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   .sa-v2-service-panel {

@@ -20,7 +20,7 @@ const NewInternalCourse = ({ data }) => {
     // Check if data exists
     if (!data) return <div style={{ padding: '100px', textAlign: 'center' }}>Course data not found.</div>;
 
-    const { heroData, highlightsData, curriculumData, toolsData, faqData } = data;
+    const { heroData, highlightsData, curriculumData, toolsData, faqData, interviewHref } = data;
 
     // ===========================================================================
     // STATE MANAGEMENT
@@ -468,6 +468,24 @@ const NewInternalCourse = ({ data }) => {
                                 <button className="nict-faq-mail-btn" onClick={() => (window.location.href = "mailto:admin@urbancode.in")}>
                                     Send mail
                                 </button>
+                                {interviewHref && (
+                                    <div className="mt-3 pt-3 border-top border-secondary-subtle">
+                                        <Link
+                                            href={interviewHref}
+                                            style={{
+                                                color: "#009c5f",
+                                                fontWeight: 600,
+                                                fontSize: "0.92rem",
+                                                textDecoration: "none",
+                                                display: "inline-flex",
+                                                alignItems: "center",
+                                                gap: "6px",
+                                            }}
+                                        >
+                                            Practise 10+ Real Interview Questions <FaArrowRight />
+                                        </Link>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

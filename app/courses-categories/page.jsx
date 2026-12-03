@@ -3,27 +3,26 @@
 import CourseCategoryPage from "./CourseCategoryPage";
 
 export const metadata = {
-  title: "IT Course Categories | Urbancode Edutech Chennai",
+  title: "IT Course Categories in Chennai | Full Stack, AI, Testing, Cloud",
   description:
-    "Explore Urbancode Edutech’s wide range of IT and software training categories — from Web Development, Data Science, and Cloud Computing to Digital Marketing and UI/UX Design. Learn from expert trainers in Chennai with internship and placement support.",
+    "Browse Urbancode training domains: Full Stack, AI and Data Science, Data Engineering, Software Testing, Cloud and DevOps, Programming, Automation and more. Classroom in Chennai and Tirunelveli plus online batches.",
   keywords: [
-    "IT course categories",
+    "IT course categories Chennai",
     "Software training in Chennai",
-    "Coding courses Chennai",
-    "Web development courses Chennai",
-    "Python and Data Science training",
-    "UI/UX and cloud computing courses",
-    "Digital marketing and database training",
-    "Best IT institute in Velachery and Pallikaranai",
-    "IT internship and placement courses Chennai",
+    "Full stack courses Chennai",
+    "AI and data science training",
+    "Software testing course categories",
+    "Cloud and DevOps courses",
+    "Data Engineering courses Chennai",
+    "Online IT courses Tamil Nadu",
   ],
   alternates: {
     canonical: "https://www.urbancode.in/courses-categories",
   },
   openGraph: {
-    title: "Explore IT Course Categories | Urbancode Edutech Chennai",
+    title: "IT Course Categories in Chennai | Urbancode",
     description:
-      "Discover Urbancode’s range of IT and software course categories — Web Development, Data Science, Cloud, UI/UX, and more. Learn from expert trainers with internship and placement programs.",
+      "Discover Full Stack, AI, Data Engineering, Testing, Cloud, Programming and more. Classroom and online training with placement assistance.",
     url: "https://www.urbancode.in/courses-categories",
     siteName: "Urbancode Edutech",
     images: [
@@ -31,7 +30,7 @@ export const metadata = {
         url: "https://www.urbancode.in/images/home/courses-category-banner.jpg",
         width: 1200,
         height: 630,
-        alt: "Urbancode Course Categories Overview",
+        alt: "Urbancode IT course categories in Chennai",
       },
     ],
     locale: "en_IN",

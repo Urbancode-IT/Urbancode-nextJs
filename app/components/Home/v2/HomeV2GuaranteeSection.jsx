@@ -9,50 +9,50 @@ import "./HomeV2GuaranteeSection.css";
 const BADGE_ICON =
   "/images/home/homepage-v2/guaranteed-coursesectionicons/guaranteed-sectionicons.webp";
 
-/** Same courses as legacy "100% Job Guaranteed Courses" (Courses.jsx). */
+/** Career-focused courses with structured placement assistance. */
 const GUARANTEED_COURSES = [
   {
-    title: "MERN Stack",
-    blurb: "React, Node & Mongo for product teams",
-    path: "/courses/fullstack-development/ai-powered-fullstack",
+    title: "MERN Stack Development",
+    blurb: "MongoDB, Express, React & Node.js with live AI project builds",
+    path: "/mern-stack-training-in-chennai",
   },
   {
-    title: "MEAN Stack",
-    blurb: "Angular + Node path for enterprise apps",
-    path: "/training/mean-stack",
+    title: "MEAN Stack Development",
+    blurb: "MongoDB, Express, Angular & Node.js full stack engineering",
+    path: "/mean-stack-training-in-chennai",
   },
   {
-    title: ".NET Angular",
-    blurb: "C# backends with modern Angular UIs",
-    path: "/training/dotnet-angular",
+    title: ".NET Full Stack with Angular",
+    blurb: "C# / ASP.NET Core Web API paired with Angular enterprise UIs",
+    path: "/dotnet-angular-training-in-chennai",
   },
   {
     title: "Data Analytics",
-    blurb: "SQL, dashboards & decision-ready insights",
-    path: "/training/data-analytics",
+    blurb: "Advanced Excel, SQL, Power BI, Tableau & Python workflows",
+    path: "/data-analytics-training-in-chennai",
   },
   {
-    title: "AI/ML",
-    blurb: "Python models to real business use cases",
-    path: "/training/ai-ml",
+    title: "AI & Machine Learning",
+    blurb: "Python predictive modelling, deep learning & deployment labs",
+    path: "/ai-and-machine-learning-training-in-chennai",
   },
   {
     title: "Automation Testing",
-    blurb: "Selenium, Playwright & release confidence",
-    path: "/training/automation-testing",
+    blurb: "Selenium Java, Playwright, API testing & CI/CD QA frameworks",
+    path: "/automation-testing-training-in-chennai",
   },
   {
-    title: "AWS DevOps",
-    blurb: "Pipelines, infra & cloud deployment skills",
-    path: "/training/aws-devops",
+    title: "AWS & DevOps Engineering",
+    blurb: "AWS cloud architecture, Docker, Kubernetes, Terraform & CI/CD",
+    path: "/aws-devops-training-in-chennai",
   },
 ];
 
 const BENEFITS = [
-  "Structured interview preparation",
-  "Resume & portfolio review",
-  "Mock interviews with mentors",
-  "Dedicated placement support",
+  "100% job guarantee with written eligibility milestones*",
+  "Live real-time capstone projects & GitHub portfolio review",
+  "1-on-1 technical & HR mock interviews with industry mentors",
+  "Dedicated placement drives across Chennai & pan-India hiring partners",
 ];
 
 const VISIBLE = 4;
@@ -66,7 +66,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
   const total = GUARANTEED_COURSES.length;
   const featured = GUARANTEED_COURSES[active];
 
-  /** Scroll only inside the list container — never the page. */
+  /** Scroll only inside the list container  -  never the page. */
   const scrollListToIndex = (index, behavior = "smooth") => {
     const viewport = listRef.current;
     if (!viewport) return;
@@ -145,7 +145,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
     <section
       id="home-v2-guarantee"
       className={`home-v2-guarantee${attentionMode ? " is-attention" : ""}`}
-      aria-label="Placement guarantee"
+      aria-label="100% Job Guaranteed Courses in Chennai"
     >
       <div className="home-v2-guarantee-card">
         <div className="home-v2-guarantee-left">
@@ -158,16 +158,18 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
               className="home-v2-guarantee-badge-icon"
               aria-hidden="true"
             />
-            100% Placement Guarantee
+            100% Job Guarantee*
           </span>
 
           <h2 className="home-v2-guarantee-title">
-            Courses backed by our 100% guarantee
+            100% Job Guaranteed Courses in Chennai
           </h2>
 
           <p className="home-v2-guarantee-desc">
-            Complete the program, meet the eligibility criteria, and we commit
-            to supporting you until you&apos;re placed.
+            Accelerate into high-demand IT roles with structured hands-on
+            training, real project portfolios, mock interviews and 100% job
+            guarantee career support at Velachery, Pallikaranai, Tirunelveli
+            or live online.
           </p>
 
           <ul className="home-v2-guarantee-points">
@@ -182,11 +184,11 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           </ul>
 
           <Link href="/courses-categories" className="home-v2-guarantee-cta">
-            View Guarantee Courses
+            Explore Job Guaranteed Courses
           </Link>
 
           <p className="home-v2-guarantee-terms">
-            Terms &amp; eligibility conditions apply.
+            *100% job guarantee applies to eligible learners completing attendance, project reviews and assessment criteria.
           </p>
         </div>
 
@@ -205,10 +207,10 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
         >
           <div className="home-v2-guarantee-right-head">
             <div>
-              <p className="home-v2-guarantee-eligible">Top guaranteed courses</p>
-              <p className="home-v2-guarantee-offers">Exciting offers are live</p>
+              <p className="home-v2-guarantee-eligible">100% job guarantee tracks</p>
+              <p className="home-v2-guarantee-offers">Chennai classroom &amp; live online</p>
               <p className="home-v2-guarantee-eligible-sub">
-                Pick a path that comes with placement support
+                Structured curriculum + project portfolio + interview drives
               </p>
             </div>
             <span className="home-v2-guarantee-count">{total} programs</span>
@@ -225,7 +227,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
               </span>
               <div className="home-v2-guarantee-spotlight-body">
                 <span className="home-v2-guarantee-spotlight-kicker">
-                  Guaranteed placement path
+                  100% job guarantee track
                 </span>
                 <span className="home-v2-guarantee-spotlight-title">
                   {featured.title}

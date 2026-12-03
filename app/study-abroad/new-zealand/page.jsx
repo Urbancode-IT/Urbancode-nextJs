@@ -14,36 +14,44 @@ const StudyInNEWZEALAND = () => {
 
     const faqs = [
         {
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
+        },
+        {
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
                 "q": "How long can I work in New Zealand post-graduation?",
-                "a": "Depending on your level of study, you may be eligible for a Post-Study Work Visa that allows you to work for up to 3 years."
+                "a": "Depending on your NZQA qualification level, eligible Bachelor's, Master's and PhD graduates can apply for a Post-Study Work Visa for up to 3 years (matching study duration rules), while select non-degree Level 7/below qualifications qualify only if aligned with New Zealand's Green List. Verify current Immigration New Zealand (INZ) rules before applying."
         },
         {
                 "q": "Is New Zealand safe for international students?",
-                "a": "Yes, New Zealand consistently ranks very highly on the Global Peace Index and is known for being extremely safe and welcoming to foreigners."
+                "a": "New Zealand maintains strong campus pastoral-care standards under the NZ Education (Pastoral Care of Tertiary and International Learners) Code of Practice across cities like Auckland, Wellington, Christchurch and Dunedin."
         },
         {
                 "q": "Can I bring my partner with me?",
-                "a": "In many cases, if you are studying a postgraduate qualification, your partner can apply for an open work visa for the same duration as your student visa."
+                "a": "Partner open-work visa eligibility generally applies to students studying Master's or Doctoral degrees (Level 9–10) or eligible Level 7–8 qualifications specified on New Zealand's Green List—always confirm current INZ criteria."
         },
         {
-                "q": "What is the teaching style like?",
-                "a": "The teaching style encourages independent thinking, active participation, and hands-on learning rather than just rote memorization."
+                "q": "What is the teaching style like in New Zealand?",
+                "a": "New Zealand universities combine structured lectures with small-group tutorials, research projects and applied fieldwork regulated by NZQA and Universities New Zealand quality assurance."
         },
         {
-                "q": "Can I work while studying?",
-                "a": "Yes, international students can generally work up to 20 hours a week during term time and full-time during scheduled holidays."
+                "q": "Can I work while studying in New Zealand?",
+                "a": "Eligible full-time degree students can generally work up to 20 hours per week during academic semesters and full-time during scheduled university breaks, as specified on their visa conditions."
         },
         {
-                "q": "What is the cost of living in New Zealand?",
-                "a": "You need to show you have at least NZD 20,000 per year to support yourself while studying in New Zealand."
+                "q": "What living funds are required for a New Zealand student visa?",
+                "a": "Immigration New Zealand typically requires proof of at least NZD 20,000 per year for tertiary living expenses (or proportionate amounts for shorter stays), alongside tuition fees and return travel. Confirm current INZ thresholds before filing."
         },
         {
-                "q": "Are scholarships available?",
-                "a": "Yes, the New Zealand government and universities offer various scholarships specifically for international students."
+                "q": "Are scholarships available in New Zealand?",
+                "a": "Yes. Competitive scholarships include university international excellence awards and New Zealand government programmes where open for Indian applicants, subject to academic cut-offs."
         },
         {
-                "q": "Do I need health insurance?",
-                "a": "Yes, international students must have approved medical and travel insurance for the duration of their visa."
+                "q": "Do I need health and travel insurance?",
+                "a": "Yes. International students studying in New Zealand must hold compliant medical and travel insurance throughout their enrolment period."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInNEWZEALAND = () => {
                                 Study in <span className="country-banner-accent">New Zealand</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai guidance for New Zealand&apos;s 8 public universities, NZQA programmes, Green List study alignment and INZ student visa documentation.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInNEWZEALAND = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">New Zealand</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                New Zealand offers a progressive and safe learning environment. Its education system encourages students to ask questions and think critically, set against the backdrop of unparalleled natural beauty.
+                                New Zealand offers eight state-funded universities plus applied institutes regulated under the New Zealand Qualifications Authority (NZQA), pairing research-led degrees with statutory international student care across Auckland, Wellington, Christchurch, Hamilton and Dunedin.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                All eight of New Zealand's universities rank in the top 3% globally. The educational approach balances academic excellence with practical, hands-on learning, heavily supported by the government's rigorous quality assurance.
+                                At Urbancode&apos;s Velachery, Chennai desk, our study abroad team guides you through course selection aligned with Post-Study Work Visa and Green List rules, IELTS/PTE prep, and clear INZ financial documentation.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInNEWZEALAND = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -148,11 +156,11 @@ const StudyInNEWZEALAND = () => {
                                 
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>1.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Globally recognized qualifications from top-ranked universities</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Eight public research universities quality-assured under the NZQA framework</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>2.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Post-study work rights allowing up to 3 years of employment</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Post-study work rights up to 3 years for eligible degree graduates (subject to INZ rules)</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>3.</span>
@@ -199,7 +207,7 @@ const StudyInNEWZEALAND = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -220,19 +228,19 @@ const StudyInNEWZEALAND = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In New Zealand, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                Degrees align with NZQA levels from Level 7 Bachelor&apos;s and Graduate Diplomas through Level 8 Postgraduate Diplomas, Level 9 Master&apos;s degrees (1 to 2 years), and Level 10 Doctoral programmes.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in New Zealand offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                Popular specialisations include Software Engineering, Artificial Intelligence, Civil &amp; Construction Engineering, Food &amp; Agricultural Science, Marine &amp; Environmental Studies, Hospitality Management, and Health Sciences.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in New Zealand offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                New Zealand universities welcome students across two main semesters (February and July), offering industry practicums and applied research tracks suited to smaller class cohorts.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in New Zealand significantly enhances global career prospects and networking opportunities.
+                                Consult Urbancode in Velachery to check Green List eligibility for your intended degree, prepare IELTS or PTE targets, and plan FTS (Funds Transfer Scheme) or education-loan documentation.
                             </p>
                         </div>
                     </div>
@@ -435,7 +443,7 @@ const StudyInNEWZEALAND = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in New Zealand"
-                leadPlace="Study in New Zealand page — enquiry" 
+                leadPlace="Study in New Zealand page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

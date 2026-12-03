@@ -14,36 +14,44 @@ const StudyInUSA = () => {
 
     const faqs = [
         {
-                "q": "Is it tougher to get a student visa for the USA?",
-                "a": "No, as long as you submit the right documents, show proper finances, and prepare well for your interview, getting a US student visa is as easy as getting one for any other country."
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
+        },
+        {
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
+                "q": "How does the U.S. F-1 student visa interview work?",
+                "a": "After receiving your I-20 from a SEVP-certified institution and paying the SEVIS I-901 fee, you complete the DS-160 and attend a consular interview. Approval is decided by the visa officer based on academic clarity, university fit, financial documentation and home-country ties—visas are never guaranteed."
         },
         {
                 "q": "What are the basic requirements for studying in the USA?",
-                "a": "You'll need a valid passport, an I-20 form from your university, proof of academic qualifications, English language proficiency (like TOEFL or IELTS), and proof of financial ability."
+                "a": "You typically need a valid passport, Form I-20 from an accredited U.S. university, academic transcripts, English proficiency scores (IELTS, TOEFL or DET where accepted), standardised test scores if required by the department, and verifiable financial support documents."
         },
         {
                 "q": "How do I apply for an F-1 student visa?",
-                "a": "Once you receive your I-20 form from your U.S. institution, you need to pay the SEVIS fee, fill out the DS-160 form, schedule a visa interview at a U.S. embassy or consulate, and provide necessary documents."
+                "a": "Once admitted, obtain your I-20 form from the U.S. university, pay the SEVIS fee, submit Form DS-160 online, book biometrics and consular interview appointments, and carry original academic and funding records. Check official U.S. Travel Docs / State Department guidance for current procedures."
         },
         {
                 "q": "Can I work while studying in the USA?",
-                "a": "Yes, international students on an F-1 visa can work on-campus up to 20 hours per week during the academic term and full-time during holidays."
+                "a": "F-1 students are generally permitted to work on-campus up to 20 hours per week during academic semesters and full-time during official breaks, while off-campus work requires prior authorisation such as CPT or OPT."
         },
         {
-                "q": "What should I know about the U.S. education system?",
-                "a": "The U.S. system is very flexible. You often don't need to declare your major until the end of your second year of a bachelor's degree, allowing you to explore different subjects."
+                "q": "What makes the U.S. undergraduate curriculum flexible?",
+                "a": "Many U.S. bachelor's degrees follow a liberal arts and sciences structure where students explore foundational electives before declaring a major, and graduate degrees frequently allow interdisciplinary coursework across labs and departments."
         },
         {
-                "q": "What is OPT and CPT?",
-                "a": "Optional Practical Training (OPT) allows graduates to work for 1-3 years. Curricular Practical Training (CPT) allows you to do internships during your studies."
+                "q": "What are OPT and CPT?",
+                "a": "Curricular Practical Training (CPT) supports degree-linked internships during study, while Optional Practical Training (OPT) permits 12 months of post-study work authorization—with an additional 24-month extension (up to 36 months total) for qualifying STEM degree holders."
         },
         {
-                "q": "Are scholarships available for international students in the USA?",
-                "a": "Yes, many universities offer merit-based and need-based scholarships for international students, which can significantly reduce tuition costs."
+                "q": "Are scholarships or assistantships available in the USA?",
+                "a": "Yes. Many U.S. universities offer merit scholarships, graduate research assistantships (RA), and teaching assistantships (TA) that can offset part of tuition or stipends, subject to competitive departmental selection."
         },
         {
-                "q": "How much does it cost to live in the USA?",
-                "a": "Living expenses vary greatly by state and city, but generally range from $10,000 to $18,000 per year, covering accommodation, food, travel, and personal expenses."
+                "q": "What tuition and living costs should I budget for the USA?",
+                "a": "Total costs vary widely between public state universities, private institutions, and cities—typically from USD 25,000 to over USD 65,000 per year combined for tuition and living expenses. Refer to your university's official I-20 estimate."
         },
         {
                 "q": "What is a GPA and why is it important?",
@@ -101,7 +109,7 @@ const StudyInUSA = () => {
                                 Study in <span className="country-banner-accent">USA</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent admissions counselling from Velachery, Chennai for U.S. STEM, business and research degrees, funding research, and F-1 visa readiness.
                             </p>
                         </motion.div>
                     </div>
@@ -115,10 +123,10 @@ const StudyInUSA = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">USA</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Studying in the USA offers international students access to cutting-edge technology, world-class research, and advanced English language skills, all while gaining valuable intercultural experience. The U.S. education system is renowned for its academic standards, diverse institutions, and a vast array of specialized degrees.
+                                Studying in the USA gives Indian students access to research-intensive laboratories, interdisciplinary degree pathways, and over 4,000 accredited colleges ranging from public state universities to private research institutions.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Studying in the USA provides a dynamic and diverse educational experience. The education system emphasizes a broad-based approach to learning, allowing students to explore various fields before specializing, and encouraging interdisciplinary studies that prepare them for complex, real-world challenges.
+                                At Urbancode&apos;s Velachery, Chennai desk, our study abroad counsellors help you match target U.S. universities to your academic profile, budget, SOP narrative, and scholarship eligibility—keeping timelines realistic from shortlisting through F-1 interview preparation.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -134,7 +142,7 @@ const StudyInUSA = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -156,35 +164,35 @@ const StudyInUSA = () => {
                                 
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>1.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Study in top USA universities at affordable cost</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Flexible tuition pathways across public universities, assistantships and 2+2 community college transfers</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>2.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Consistently ranks among the world's top education institutions</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Accredited public and private research universities across 50 states</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>3.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Wide availability of scholarships for international students</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Merit scholarships, research assistantships (RA) and teaching assistantships (TA) based on eligibility</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>4.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>High average salary for graduates globally</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Strong global employer demand across software, data science, biotechnology and finance</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>5.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Post study work permit up to 3 years (STEM)</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Up to 12 months OPT, plus a 24-month STEM OPT extension for qualifying degrees</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>6.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Global leader in technological advancements and research</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Funded university R&amp;D centres, incubators and industry-sponsored capstone labs</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>7.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Flexible academic environment to explore interests</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Flexible curriculum supporting double majors, minors and elective exploration</span>
                                 </li>
                                 <li className="d-flex align-items-start mb-3">
                                     <span className="text-success fw-bold me-3" style={{ fontSize: '1.1rem' }}>8.</span>
-                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>Over 4,000 higher education institutions to choose from</span>
+                                    <span className="text-muted" style={{ fontSize: '1.05rem' }}>4,000+ degree-granting institutions covering Fall, Spring and Summer intakes</span>
                                 </li>
                             </ul>
                         </div>
@@ -215,7 +223,7 @@ const StudyInUSA = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -236,19 +244,19 @@ const StudyInUSA = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In USA, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                U.S. higher education spans Associate degrees (2 years), Bachelor&apos;s degrees (typically 4 years), Master&apos;s programmes (1.5 to 2 years), and Doctoral research tracks. Many STEM-designated programmes qualify eligible F-1 graduates for extended practical training.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in USA offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                High-demand disciplines for Indian applicants include Computer Science, Data Science, Cloud Engineering, Artificial Intelligence, Cybersecurity, Financial Analytics, Biotechnology, and Supply Chain Management.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in USA offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                U.S. universities combine credit-based flexibility with hands-on research assistantships, CPT summer internships, and industry projects across hubs like California, Texas, Massachusetts, New York, and Illinois.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in USA significantly enhances global career prospects and networking opportunities.
+                                Our Velachery Study Abroad team helps you evaluate public vs private tuition tiers, IELTS/TOEFL/DET and GRE/GMAT requirements, and realistic I-20 funding planning before submission.
                             </p>
                         </div>
                     </div>
@@ -451,7 +459,7 @@ const StudyInUSA = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in USA"
-                leadPlace="Study in USA page — enquiry" 
+                leadPlace="Study in USA page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

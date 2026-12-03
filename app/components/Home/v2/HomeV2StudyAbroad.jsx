@@ -17,17 +17,17 @@ const HERO_IMAGE =
 const FEATURES = [
   {
     title: "Study Abroad Counselling",
-    desc: "University shortlisting, applications, SOP and visa guidance.",
+    desc: "University shortlisting, application assistance, documentation, scholarship info and visa guidance at our Velachery branch.",
     Icon: HiOutlineGlobeAlt,
   },
   {
     title: "IELTS Training",
-    desc: "Band-focused coaching across Listening, Reading, Writing and Speaking.",
+    desc: "Structured coaching across Listening, Reading, Writing and Speaking with mock test feedback.",
     Icon: HiOutlineBookOpen,
   },
   {
     title: "PTE Training",
-    desc: "Computer-based mock tests and scoring strategies for PTE Academic.",
+    desc: "Computer-based English test preparation across speaking, writing, reading and listening.",
     Icon: HiOutlineTrophy,
   },
 ];
@@ -62,13 +62,15 @@ export default function HomeV2StudyAbroad() {
         </div>
 
         <div className="home-v2-sa-content">
-          <p className="home-v2-sa-eyebrow">Study abroad</p>
+          <p className="home-v2-sa-eyebrow">Study abroad consultancy</p>
           <h2 className="home-v2-sa-title">
-            Study abroad and IELTS | PTE training
+            Study abroad consultancy &amp; IELTS | PTE coaching
           </h2>
           <p className="home-v2-sa-desc">
-            Plan your international education with expert counselling and
-            language test coaching in one place.
+            Separate from our IT training programmes, Study Abroad consultancy
+            and counselling operate exclusively at our Velachery, Chennai branch. Scholarship
+            availability depends on university eligibility, and admissions or
+            visa approvals are never guaranteed.
           </p>
 
           <ul className="home-v2-sa-features">
@@ -109,7 +111,7 @@ export default function HomeV2StudyAbroad() {
         isDemoMode={true}
         isSelectMode={true}
         customTitle="Book a One on One Session"
-        leadPlace="Home V2 — Study Abroad Book Free Counselling"
+        leadPlace="Home V2  -  Study Abroad Book Free Counselling"
         useExternalCourses={false}
         extraOptions={[
           "Study in UK",

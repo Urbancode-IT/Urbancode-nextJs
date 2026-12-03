@@ -90,8 +90,8 @@ export default function HomeV2GetCertified() {
             Get certified and get ahead in your career
           </h2>
           <p className="home-v2-cert-desc">
-            Prep for certifications with comprehensive courses, practice tests,
-            and special offers on exam vouchers.
+            Prepare for AWS and Cisco networking certifications with structured
+            training, hands-on lab practice, and guided mock tests.
           </p>
           <div className="home-v2-cert-tabs" role="tablist" aria-label="Certification category">
             <button

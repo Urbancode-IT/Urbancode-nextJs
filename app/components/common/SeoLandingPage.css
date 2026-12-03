@@ -1,0 +1,499 @@
+.slp-root,
+.slp-root h1,
+.slp-root h2,
+.slp-root h3,
+.slp-root p,
+.slp-root span,
+.slp-root a,
+.slp-root button,
+.slp-root li {
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.slp-root {
+  background: #ffffff;
+  color: #18181b;
+  padding-top: var(--site-header-height, 74px);
+  overflow-x: clip;
+}
+
+/* ── Hero (aligned with Home V2 mint-to-white theme) ───────────────── */
+.slp-hero {
+  position: relative;
+  padding: 64px 24px 60px;
+  background: linear-gradient(
+    180deg,
+    rgba(182, 225, 209, 0.52) 0%,
+    rgba(241, 250, 245, 0.85) 55%,
+    #ffffff 100%
+  );
+  border-bottom: 1px solid #e7f0eb;
+}
+
+.slp-container {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+}
+
+.slp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.slp-hero-grid.has-branch {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+}
+
+.slp-title {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.slp-subtitle {
+  margin: 0 0 28px;
+  font-size: clamp(15.5px, 1.35vw, 18px);
+  line-height: 1.65;
+  color: #52525b;
+  max-width: 720px;
+}
+
+.slp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.slp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #00b56f;
+  color: #ffffff;
+  border: 1px solid #00b56f;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slp-btn-primary:hover {
+  background: #009c5f;
+  border-color: #009c5f;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 181, 111, 0.24);
+}
+
+.slp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #d4e3db;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.slp-btn-secondary:hover {
+  border-color: #00b56f;
+  color: #008a53;
+  background: #f5fbf7;
+}
+
+/* Branch Info Card */
+.slp-branch-card {
+  background: #ffffff;
+  border: 1px solid #d6ebe0;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 20px 48px rgba(15, 26, 22, 0.07);
+}
+
+.slp-branch-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #00824f;
+}
+
+.slp-branch-addr {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #52525b;
+}
+
+.slp-branch-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #18181b;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.slp-branch-phone:hover {
+  color: #00b56f;
+}
+
+.slp-branch-timings {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #71717a;
+}
+
+.slp-branch-btn {
+  width: 100%;
+  background: #18181b;
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slp-branch-btn:hover {
+  background: #00b56f;
+}
+
+/* ── Section Shared Header ────────────────────────────────────────── */
+.slp-section {
+  padding: 64px 24px;
+}
+
+.slp-section-soft {
+  background: #f6faf7;
+  border-top: 1px solid #e7f0eb;
+  border-bottom: 1px solid #e7f0eb;
+}
+
+.slp-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.slp-sec-eyebrow {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #009c5f;
+}
+
+.slp-sec-title {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.slp-sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #008c55;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.slp-sec-link:hover {
+  color: #00b56f;
+  text-decoration: underline;
+}
+
+/* ── Highlights Grid ──────────────────────────────────────────────── */
+.slp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.slp-highlight-card {
+  background: #ffffff;
+  border: 1px solid #e3ece7;
+  border-radius: 20px;
+  padding: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.slp-highlight-card:hover {
+  border-color: #9edec0;
+  box-shadow: 0 14px 32px rgba(15, 26, 22, 0.06);
+  transform: translateY(-2px);
+}
+
+.slp-highlight-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.slp-check-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(0, 181, 111, 0.12);
+  color: #009c5f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.slp-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #18181b;
+}
+
+.slp-card-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #52525b;
+}
+
+/* ── Featured Courses Cards ───────────────────────────────────────── */
+.slp-course-card {
+  background: #ffffff;
+  border: 1px solid #dfeae4;
+  border-radius: 22px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.slp-course-card:hover {
+  border-color: #00b56f;
+  box-shadow: 0 16px 36px rgba(0, 181, 111, 0.1);
+  transform: translateY(-2px);
+}
+
+.slp-course-tag {
+  display: inline-block;
+  background: rgba(0, 181, 111, 0.11);
+  color: #007d4b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 12px;
+}
+
+.slp-course-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #18181b;
+}
+
+.slp-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.slp-course-btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid #00b56f;
+  color: #00824f;
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.slp-course-btn-link:hover {
+  background: #00b56f;
+  color: #ffffff;
+}
+
+.slp-course-btn-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid #18181b;
+  background: #18181b;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.slp-course-btn-enquire:hover {
+  background: #00b56f;
+  border-color: #00b56f;
+}
+
+/* ── FAQ Section (Home V2 style) ──────────────────────────────────── */
+.slp-faq-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.slp-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slp-faq-item {
+  background: #ffffff;
+  border: 1px solid #e1ebe5;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.slp-faq-item.is-open {
+  border-color: #00b56f;
+}
+
+.slp-faq-q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181b;
+  cursor: pointer;
+}
+
+.slp-faq-chevron {
+  flex-shrink: 0;
+  color: #009c5f;
+  transition: transform 0.2s ease;
+}
+
+.slp-faq-item.is-open .slp-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.slp-faq-a {
+  margin: 0;
+  padding: 0 22px 18px;
+  font-size: 14.8px;
+  line-height: 1.7;
+  color: #52525b;
+}
+
+/* ── Bottom Dark Conversion Card (aligned with HomeV2Guarantee) ───── */
+.slp-cta-section {
+  padding: 20px 24px 72px;
+}
+
+.slp-cta-card {
+  max-width: 1216px;
+  margin: 0 auto;
+  background: #18181b;
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 48px 36px;
+  text-align: center;
+}
+
+.slp-cta-title {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.slp-cta-desc {
+  margin: 0 auto 26px;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #a1a1aa;
+}
+
+@media (max-width: 992px) {
+  .slp-hero-grid.has-branch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slp-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .slp-hero {
+    padding: 44px 16px 40px;
+  }
+
+  .slp-section {
+    padding: 44px 16px;
+  }
+
+  .slp-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slp-cta-section {
+    padding: 12px 16px 48px;
+  }
+
+  .slp-cta-card {
+    padding: 34px 20px;
+    border-radius: 22px;
+  }
+}

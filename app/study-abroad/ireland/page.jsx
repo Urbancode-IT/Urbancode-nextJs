@@ -14,36 +14,44 @@ const StudyInIRELAND = () => {
 
     const faqs = [
         {
+                "q": "Does Urbancode provide Study Abroad counselling in Chennai?",
+                "a": "Yes. Urbancode Study Abroad counselling is available in Velachery, Chennai. We help with profile assessment, university shortlisting, applications, SOP guidance, English test prep support and visa documentation. Admissions and visas are never guaranteed."
+        },
+        {
+                "q": "When should I start my study abroad application?",
+                "a": "Most students begin 8 to 12 months before the intake. Earlier planning helps with tests, documents, shortlisting and deadlines. Book a counselling session in Velachery to map a realistic timeline for your destination."
+        },
+        {
                 "q": "What is the stay-back option in Ireland?",
-                "a": "The Third Level Graduate Scheme allows non-EU students who have graduated from recognized Irish institutions to remain in Ireland for up to 2 years to seek employment."
+                "a": "Under Ireland's Third Level Graduate Programme (Stamp 1G), eligible non-EEA graduates at NFQ Level 8 (Honours Bachelor's) can stay for up to 12 months, and Level 9/10 (Master's/PhD) graduates can stay up to 24 months (renewed after 12 months) to seek graduate employment. Always verify latest Irish Immigration Service Delivery (ISD) rules."
         },
         {
                 "q": "Is Ireland an English-speaking country?",
-                "a": "Yes, Ireland is an English-speaking country, making it very accessible for international students to study, live, and work without learning a new language."
+                "a": "Yes. English is the primary language of instruction across Irish universities, institutes of technology, and everyday business—making it the main English-speaking European Union higher-education hub."
         },
         {
-                "q": "Are there job opportunities after graduation?",
-                "a": "Absolutely. With many major global tech and pharmaceutical companies having their European headquarters in Ireland, there is a high demand for skilled graduates."
+                "q": "What career sectors hire international graduates in Ireland?",
+                "a": "Ireland hosts European regional offices across cloud computing, software engineering, fintech, medical devices and biopharmaceuticals in Dublin, Cork, Galway and Limerick—though employment always depends on individual skills and visa eligibility."
         },
         {
-                "q": "Can I work part-time during my studies?",
-                "a": "Yes, international students can work up to 20 hours per week during term time and 40 hours per week during normal college holiday periods."
+                "q": "Can I work part-time during my studies in Ireland?",
+                "a": "Non-EEA students on Stamp 2 permission in full-time eligible courses can generally work up to 20 hours per week during academic terms and up to 40 hours per week during specified summer and winter holiday periods."
         },
         {
-                "q": "Do I need a visa to study in Ireland?",
-                "a": "Non-EU students require a student visa to study in Ireland. You must have a confirmed acceptance from an Irish institution before applying."
+                "q": "Do I need a student visa for Ireland?",
+                "a": "Yes. Non-EEA applicants enrolling for courses longer than 90 days require an Irish Long Stay Study (D) visa, supported by an offer letter, tuition payment proof and ISD financial evidence."
         },
         {
-                "q": "Are Irish degrees recognized internationally?",
-                "a": "Yes, Ireland is part of the Bologna Process, and its degrees are globally recognized and respected by employers worldwide."
+                "q": "Are Irish degrees recognised internationally?",
+                "a": "Yes. Ireland's National Framework of Qualifications (NFQ) aligns with the European Bologna Process, making Irish Honours Bachelor's, 1-year taught Master's and doctoral degrees widely recognised globally."
         },
         {
-                "q": "What is the cost of studying in Ireland?",
-                "a": "Tuition typically ranges from €10,000 to €25,000 per year, depending on the course. Living costs range from €9,000 to €14,000 annually."
+                "q": "What are typical tuition and living costs in Ireland?",
+                "a": "Annual international tuition typically ranges between EUR 10,000 and EUR 25,000+ depending on institution and discipline, while applicants must demonstrate ISD-mandated living funds (currently around EUR 10,000 per year—check current ISD guidance) for student visa filing."
         },
         {
                 "q": "Are scholarships available in Ireland?",
-                "a": "Yes, the Irish government and individual universities offer various scholarships for international students, such as the Government of Ireland International Education Scholarship."
+                "a": "Yes. Competitive merit scholarships include the Government of Ireland International Education Scholarship (GOI-IES) as well as institutional fee waivers offered by Irish universities and technological universities."
         }
 ];
     const faqsPerPage = 5;
@@ -93,7 +101,7 @@ const StudyInIRELAND = () => {
                                 Study in <span className="country-banner-accent">Ireland</span>
                             </h1>
                             <p className="country-banner-desc mb-0">
-                                Your ultimate guide to global education, top universities, and career success.
+                                Transparent Velachery, Chennai counselling for Irish 1-year Master&apos;s, NFQ Level 8/9 degrees, Stamp 1G post-study pathways and Irish Study Visa preparation.
                             </p>
                         </motion.div>
                     </div>
@@ -107,10 +115,10 @@ const StudyInIRELAND = () => {
                         <div className="col-lg-7">
                             <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem' }}>Begin Your Journey in <span className="text-success">Ireland</span></h2>
                             <p className="text-muted mb-3" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Known as the Silicon Valley of Europe, Ireland hosts the European headquarters for major global tech and pharmaceutical companies. It offers a friendly, English-speaking environment with excellent career prospects.
+                                As the primary English-speaking destination in the European Union, Ireland combines respected public universities and technological universities with regional technology, biopharma and financial hubs across Dublin, Cork, Galway and Limerick.
                             </p>
                             <p className="text-muted mb-4" style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-                                Ireland's education system is among the best in Europe, strongly aligned with industry needs. Universities collaborate closely with enterprise, ensuring that courses are relevant and graduates are employment-ready.
+                                Urbancode&apos;s Velachery, Chennai counsellors help you evaluate 1-year Irish Master&apos;s and 3-to-4-year Honours Bachelor&apos;s options, prepare IELTS/PTE/DET scores, review Stamp 1G stay-back rules, and organise compliant Irish Long Stay D visa files.
                             </p>
                             <button onClick={() => setIsModalOpen(true)} className="btn btn-success px-4 py-2 rounded-pill fw-bold shadow-sm">
                                 Request Callback
@@ -126,7 +134,7 @@ const StudyInIRELAND = () => {
                                     </div>
                                     <h3 className="fw-bold mb-3">Fund Your Education</h3>
                                     <p className="mb-4" style={{ fontSize: '0.95rem', opacity: '0.9', lineHeight: '1.6' }}>
-                                        Every Urbancode student gets expert guidance to win a scholarship at their dream university. Rewards include tuition fee discounts ranging from partial up to 100% waivers. Call us now and apply!
+                                        Urbancode counsellors in Velachery, Chennai help you identify scholarship options you may be eligible for and guide you through related applications. Scholarship awards depend on university criteria and are never guaranteed.
                                     </p>
                                     <button onClick={() => setIsModalOpen(true)} className="btn btn-dark w-100 rounded-pill py-3 fw-bold">
                                         Request Callback
@@ -199,7 +207,7 @@ const StudyInIRELAND = () => {
                                         <div className="col-6">
                                             <div className="bg-white p-3 rounded-3 shadow-sm h-100">
                                                 <FaCheckDouble className="text-success fs-3 mb-2" />
-                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Assurance</h6>
+                                                <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.9rem' }}>Visa Documentation Guidance</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -220,19 +228,19 @@ const StudyInIRELAND = () => {
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Popular Academic Disciplines</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                In Ireland, academic degrees are categorized into several levels. Foundation courses provide basic preparatory education. Bachelor degrees represent the completion of undergraduate studies, typically lasting three to four years. Master degrees follow, offering advanced, specialized knowledge usually attained within one to two years. Doctorate degrees are the highest academic qualifications, involving rigorous research.
+                                Irish higher education follows the 10-level National Framework of Qualifications (NFQ): Honours Bachelor&apos;s degrees (Level 8, 3–4 years), Postgraduate Diplomas and 1-year taught Master&apos;s (Level 9), and Doctoral research (Level 10).
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                The best courses in Ireland offer diverse specializations, including Computer Science, Data Science, Business Analytics, Engineering, Health Informatics, and Artificial Intelligence. These programs provide cutting-edge education and prepare students for global opportunities.
+                                High-demand subjects in Ireland include Cloud Computing, Cybersecurity, Data Analytics, Pharmaceutical Sciences, Bioprocessing, FinTech, Business Analytics, and Software Engineering.
                             </p>
                         </div>
                         <div className="col-md-6">
                             <h3 className="fw-bold text-dark mb-4">Undergraduate & Postgraduate Opportunities</h3>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                Top-ranked universities in Ireland offer high-quality education, producing graduates excelling in their fields. The programs provide academic versatility, allowing for customized study experiences with flexible courses and extracurricular activities.
+                                Universities and technological universities across Dublin, Cork, Galway, Limerick and Maynooth integrate applied lab capstones and industry-linked modules suited to September and selected January intakes.
                             </p>
                             <p className="text-muted" style={{ lineHeight: '1.8' }}>
-                                These programs help students succeed both academically and professionally by sharpening their competitive edge and boosting their marketability. Graduating from an institution in Ireland significantly enhances global career prospects and networking opportunities.
+                                Meet Urbancode&apos;s Velachery counsellors to compare university and technological-university tuition bands, check GOI-IES or institutional bursary windows, and organise clear financial evidence.
                             </p>
                         </div>
                     </div>
@@ -435,7 +443,7 @@ const StudyInIRELAND = () => {
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
                 courseName="Study in Ireland"
-                leadPlace="Study in Ireland page — enquiry" 
+                leadPlace="Study in Ireland page , enquiry" 
             />
             
             {/* Style handled globally in StudyAbroad.css */}

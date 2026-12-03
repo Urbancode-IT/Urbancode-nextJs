@@ -31,7 +31,7 @@ export const institutionVideosData = [
     id: 4,
     videoId: "DaSLV8-ynTt",
     title: "No IT Background? IT-ku Switch Pannalama",
-    description: "How non-IT students and professionals can switch to high-paying software jobs with 100% placement training at UrbanCode Chennai and Tirunelveli.",
+    description: "How non-IT students and professionals can transition into software engineering roles with practical coding training and placement assistance at UrbanCode Chennai and Tirunelveli.",
     reelUrl: "https://www.instagram.com/reel/DaSLV8-ynTt/",
     thumbnail: "/images/home/reels/reel-3-no-it-background.webp",
     uploadDate: "2026-07-02T10:00:00+05:30",

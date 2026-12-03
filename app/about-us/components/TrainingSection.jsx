@@ -22,7 +22,7 @@ const TrainingSection = () => {
         {
             icon: <FaCode />,
             title: "Flexible Training Modules",
-            desc: "Weekend and weekday classroom batches at Velachery and Pallikaranai, alongside interactive live online sessions across Tamil Nadu.",
+            desc: "Weekend and weekday classroom batches at Velachery, Pallikaranai and Tirunelveli, alongside interactive live online sessions across Tamil Nadu.",
             posClass: "node-bottom-left"
         },
         {

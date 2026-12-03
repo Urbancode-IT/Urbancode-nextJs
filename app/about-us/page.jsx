@@ -8,15 +8,15 @@ import EventsSection from "./components/EventsSection";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 
 export const metadata = {
-  title: "About Urbancode | Best IT Training Institute in Chennai, Tamil Nadu",
+  title: "About Urbancode | IT & Non-IT Training Institute in Chennai, Tamil Nadu",
   description:
-    "Urbancode Edutech is a leading IT training and placement institute in Chennai, Tamil Nadu — Full Stack, AI, Testing, Cloud, kids coding, and study abroad guidance with campuses in Velachery & Pallikaranai.",
+    "Urbancode Edutech is a practical IT & non-IT training institute in Chennai and Tirunelveli offering Full Stack, AI, Data Science, Testing, Cloud, Medical Coding, kids coding and Study Abroad guidance (Velachery desk).",
   keywords: [
     "About Urbancode",
     "IT training institute Chennai",
-    "best coding institute Tamil Nadu",
+    "software training Tamil Nadu",
     "software training Velachery",
-    "placement institute Chennai",
+    "skill development institute Chennai",
     "Urbancode Edutech",
   ],
   alternates: {
@@ -36,7 +36,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About Urbancode | IT Training Institute in Chennai",
     description:
-      "Leading IT training & placement institute in Chennai, Tamil Nadu.",
+      "Practical IT & non-IT training, career counselling and Study Abroad guidance at Urbancode Edutech in Chennai & Tamil Nadu.",
     images: [DEFAULT_OG_IMAGE],
   },
 };

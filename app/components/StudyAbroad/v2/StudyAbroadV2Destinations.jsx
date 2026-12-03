@@ -16,7 +16,7 @@ const DESTINATIONS = [
   {
     id: "usa",
     name: "United States",
-    desc: "Flexible curricula and a wide range of programs.",
+    desc: "Flexible four-year undergraduate and research-led MS degrees across public and private universities.",
     href: "/study-abroad/usa",
     image: DESTINATION_IMAGES.usa,
     flag: `${FLAG_ASSETS}/us-flag.webp`,
@@ -24,7 +24,7 @@ const DESTINATIONS = [
   {
     id: "canada",
     name: "Canada",
-    desc: "Welcoming communities and high quality of life.",
+    desc: "Designated learning institutions offering co-op diplomas, bachelor's and postgraduate programmes.",
     href: "/study-abroad/canada",
     image: DESTINATION_IMAGES.canada,
     flag: `${FLAG_ASSETS}/canada-flag.webp`,
@@ -32,7 +32,7 @@ const DESTINATIONS = [
   {
     id: "australia",
     name: "Australia",
-    desc: "Practical learning in vibrant coastal cities.",
+    desc: "TEQSA-regulated universities with practical coursework and research strengths across major cities.",
     href: "/study-abroad/australia",
     image: DESTINATION_IMAGES.australia,
     flag: `${FLAG_ASSETS}/autralia-flag.webp`,
@@ -40,7 +40,7 @@ const DESTINATIONS = [
   {
     id: "germany",
     name: "Germany",
-    desc: "Strong research culture and engineering programs.",
+    desc: "Public universities and Universities of Applied Sciences noted for engineering and STEM.",
     href: "/study-abroad/germany",
     image: DESTINATION_IMAGES.germany,
     flag: `${FLAG_ASSETS}/germany-flag.webp`,
@@ -48,7 +48,7 @@ const DESTINATIONS = [
   {
     id: "ireland",
     name: "Ireland",
-    desc: "English-speaking hub for technology and business.",
+    desc: "English-speaking European destination with strong technology, pharma and analytics curricula.",
     href: "/study-abroad/ireland",
     image: DESTINATION_IMAGES.ireland,
     flag: `${FLAG_ASSETS}/ireland-flag.webp`,
@@ -56,7 +56,7 @@ const DESTINATIONS = [
   {
     id: "new-zealand",
     name: "New Zealand",
-    desc: "Safe, scenic and student-friendly environment.",
+    desc: "NZQA-accredited universities and polytechnics emphasising applied learning and research.",
     href: "/study-abroad/new-zealand",
     image: DESTINATION_IMAGES["new-zealand"],
     flag: `${FLAG_ASSETS}/newzealand-flag.webp`,
@@ -64,7 +64,7 @@ const DESTINATIONS = [
   {
     id: "uk",
     name: "United Kingdom",
-    desc: "World-class universities and rich academic heritage.",
+    desc: "Three-year undergraduate degrees and intensive one-year taught master's courses.",
     href: "/study-abroad/uk",
     image: DESTINATION_IMAGES.uk,
     flag: `${FLAG_ASSETS}/uk-flag.webp`,
@@ -72,7 +72,7 @@ const DESTINATIONS = [
   {
     id: "singapore",
     name: "Singapore",
-    desc: "Asia’s education hub with strong career pathways.",
+    desc: "English-medium Asian hub offering public universities and global branch campuses.",
     href: "/study-abroad/singapore",
     image: DESTINATION_IMAGES.singapore,
     flag: `${FLAG_ASSETS}/singapore-flag.webp`,
@@ -147,8 +147,8 @@ export default function StudyAbroadV2Destinations() {
               Top study destinations
             </h2>
             <p className="sa-v2-destinations-desc">
-              Choose your pathway to global excellence. We represent top
-              universities across 8+ major educational hubs worldwide.
+              Explore 8 major study destinations with university shortlisting,
+              application and visa documentation guidance from Velachery, Chennai.
             </p>
           </div>
 
