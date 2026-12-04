@@ -162,7 +162,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           </span>
 
           <h2 className="home-v2-guarantee-title">
-            100% Job Guaranteed Courses in Chennai
+            100% Job guaranteed courses in Chennai
           </h2>
 
           <p className="home-v2-guarantee-desc">

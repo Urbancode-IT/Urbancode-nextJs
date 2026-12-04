@@ -75,28 +75,20 @@ export default function HomeV2Hero() {
 
  <div className="home-v2-hero-inner">
         <h1 className="home-v2-hero-title">
-          <span className="home-v2-hero-line">IT Training Institute &amp; Study Abroad</span>
           <span className="home-v2-hero-line">
-            Consultancy in{" "}
+            IT training institute and study
+          </span>
+          <span className="home-v2-hero-line">
+            abroad consultancy in{" "}
             <span className="home-v2-hero-title-accent">Chennai</span>
           </span>
         </h1>
 
         <p className="home-v2-hero-desc">
-          <span className="home-v2-hero-desc-desktop">
-            We provide online &amp; offline classes in Chennai (Velachery, Pallikaranai) &amp; Tirunelveli with Tamil &amp; English mentoring — plus Study Abroad consultancy &amp; IELTS coaching in Velachery.
-          </span>
-          <span className="home-v2-hero-desc-mobile">
-            <span className="home-v2-hero-desc-line">
-              We provide online &amp; offline IT classes in
-            </span>
-            <span className="home-v2-hero-desc-line">
-              Chennai (Velachery, Pallikaranai) &amp; Tirunelveli
-            </span>
-            <span className="home-v2-hero-desc-line">
-              with Tamil/English mentoring &amp; Study Abroad consultancy.
-            </span>
-          </span>
+          IT Training Institute in Chennai &amp; Tirunelveli offering online
+          and offline software courses, Tamil &amp; English mentoring, and
+          placement assistance. IELTS, English proficiency training &amp; Study
+          Abroad consultancy in Velachery, Chennai
         </p>
 
  <div className="home-v2-hero-actions">

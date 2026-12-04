@@ -170,7 +170,7 @@ export default function HomeV2TrendingCourses() {
     >
       <div className="home-v2-tc-inner">
         <h2 id="home-v2-tc-title" className="home-v2-tc-title">
-          Popular Courses in Chennai
+          Popular courses in Chennai
         </h2>
 
         <nav

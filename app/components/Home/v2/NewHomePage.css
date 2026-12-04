@@ -81,11 +81,10 @@
   overflow: hidden;
   width: 100%;
   z-index: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(182, 225, 209, 0.5) 0%,
-    rgba(255, 255, 255, 0.95) 30%,
-    rgba(255, 255, 255, 1) 65%
+  background: radial-gradient(
+    circle at top,
+    rgba(16, 185, 129, 0.05) 0%,
+    transparent 60%
   );
 }
 
@@ -223,16 +222,7 @@
   font-size: clamp(14px, 1.12vw, 16px);
   line-height: 1.58;
   text-align: center;
-  text-wrap: balance;
   color: #7c7c7c;
-}
-
-.home-v2-hero-desc-mobile {
-  display: none;
-}
-
-.home-v2-hero-desc-desktop {
-  display: inline;
 }
 
 .home-v2-hero-actions {
@@ -688,25 +678,11 @@
     white-space: nowrap;
   }
 
-  /* Description: exactly 3 fixed lines on mobile */
   .home-v2-hero-desc {
     padding: 0;
     margin: 0 auto 20px;
-    max-width: 100%;
+    max-width: 94%;
     font-size: 14px;
-  }
-
-  .home-v2-hero-desc-desktop {
-    display: none;
-  }
-
-  .home-v2-hero-desc-mobile {
-    display: inline;
-  }
-
-  .home-v2-hero-desc-line {
-    display: block;
-    white-space: nowrap;
   }
 
   .home-v2-hero-actions {
@@ -806,16 +782,12 @@
   }
 
   .home-v2-hero-line {
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .home-v2-hero-desc {
     max-width: 100%;
     font-size: 13px;
-  }
-
-  .home-v2-hero-desc-line {
-    white-space: nowrap;
   }
 
   .home-v2-hero-actions {

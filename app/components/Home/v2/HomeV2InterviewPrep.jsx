@@ -38,8 +38,8 @@ export default function HomeV2InterviewPrep() {
       <div className="home-v2-ip-inner">
         <p className="home-v2-ip-eyebrow">Practical Interview Preparation</p>
         <h2 id="home-v2-ip-title" className="home-v2-ip-title">
-          Interview Questions &amp;{" "}
-          <span className="home-v2-ip-accent">Mock Prep</span>
+          Interview questions &amp;{" "}
+          <span className="home-v2-ip-accent">Mock prep</span>
         </h2>
         <p className="home-v2-ip-sub">
           At Urbancode Edutech, we train learners for real technical and HR interviews practically—live debugging, scenario drills, and 1-on-1 mock panels in Velachery, Pallikaranai, Tirunelveli, and live online.
