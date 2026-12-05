@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useStudyAbroadFlight } from "@/app/hooks/useStudyAbroadFlight";
 import FlightTransition from "../../animations/FlightTransition";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 
 const BANNER_BASE = "/images/home/homepage-v2/small-banners";
 
@@ -42,32 +43,47 @@ const HERO_BANNERS = [
   },
 ];
 
-export default function HomeV2Hero() {
+export default function HomeV2Hero({ branch = null }) {
  const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
+ const branchHref = (href) => getBranchAwarePath(href, branch?.slug);
+ const studyAbroadHref = (href) => getBranchAwarePath(href, branch?.slug);
 
  const handleStudyAbroadCta = (e) => {
  e.preventDefault();
- navigateToStudyAbroad("/study-abroad");
+ navigateToStudyAbroad(studyAbroadHref("/study-abroad"));
  };
 
  const handleBannerClick = (e, banner) => {
  if (!banner.useFlight) return;
  e.preventDefault();
- navigateToStudyAbroad(banner.href);
+ navigateToStudyAbroad(studyAbroadHref(banner.href));
  };
 
- const renderBanner = (banner, key) => (
- <Link
- key={key}
- href={banner.href}
- className="home-v2-hero-card"
- aria-label={banner.alt}
- onClick={(e) => handleBannerClick(e, banner)}
- >
- {/* eslint-disable-next-line @next/next/no-img-element */}
- <img src={banner.src} alt={banner.alt} loading="lazy" />
- </Link>
- );
+ const renderBanner = (banner, key) => {
+   const alt =
+     branch && banner.id === "study-abroad"
+       ? `Study Abroad counselling through our Velachery team for ${branch.fullName} learners`
+       : branch
+         ? banner.alt.replace(/\bChennai\b/gi, branch.fullName)
+         : banner.alt;
+
+   return (
+     <Link
+       key={key}
+       href={
+         banner.useFlight
+           ? studyAbroadHref(banner.href)
+           : branchHref(banner.href)
+       }
+       className="home-v2-hero-card"
+       aria-label={alt}
+       onClick={(e) => handleBannerClick(e, banner)}
+     >
+       {/* eslint-disable-next-line @next/next/no-img-element */}
+       <img src={banner.src} alt={alt} loading="lazy" />
+     </Link>
+   );
+ };
 
  return (
  <section className="home-v2-hero">
@@ -80,19 +96,20 @@ export default function HomeV2Hero() {
           </span>
           <span className="home-v2-hero-line">
             abroad consultancy in{" "}
-            <span className="home-v2-hero-title-accent">Chennai</span>
+            <span className="home-v2-hero-title-accent">
+              {branch?.fullName || "Chennai"}
+            </span>
           </span>
         </h1>
 
         <p className="home-v2-hero-desc">
-          IT Training Institute in Chennai &amp; Tirunelveli offering online
-          and offline software courses, Tamil &amp; English mentoring, and
-          placement assistance. IELTS, English proficiency training &amp; Study
-          Abroad consultancy in Velachery, Chennai
+          {branch
+            ? `Urbancode offers online and offline IT courses in ${branch.fullName} with practical projects, Tamil and English mentoring, and placement assistance. Study Abroad counselling and English proficiency support are available through our Velachery team.`
+            : "Urbancode offers online and offline IT courses in Chennai and Tirunelveli with practical projects, Tamil and English mentoring, and placement assistance. Study Abroad counselling and English proficiency support are available through our Velachery team."}
         </p>
 
  <div className="home-v2-hero-actions">
- <Link href="/courses-categories" className="home-v2-hero-btn-primary">
+ <Link href={branchHref("/courses-categories")} className="home-v2-hero-btn-primary">
  Explore IT Courses
  <svg
  width="18"
@@ -109,7 +126,7 @@ export default function HomeV2Hero() {
  </svg>
  </Link>
  <Link
- href="/study-abroad"
+ href={studyAbroadHref("/study-abroad")}
  className="home-v2-hero-btn-secondary"
  onClick={handleStudyAbroadCta}
  >

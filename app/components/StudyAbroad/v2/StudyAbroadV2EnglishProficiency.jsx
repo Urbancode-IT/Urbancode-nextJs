@@ -72,7 +72,6 @@ export default function StudyAbroadV2EnglishProficiency() {
           <p className="sa-v2-ep-desc">
             Compare IELTS, PTE Academic and Duolingo formats with small batches,
             mock practice and Study Abroad counselling in Velachery, Chennai.
-            Target scores are never guaranteed.
           </p>
         </div>
 

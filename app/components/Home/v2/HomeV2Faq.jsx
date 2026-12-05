@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { homeFaqs } from "../../../data/homeFaqs";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import FaqRichText, { faqAnswerPlainText } from "../../common/FaqRichText";
 import "./HomeV2Faq.css";
 
@@ -22,13 +23,64 @@ function chunkFaqs(items, size) {
   return pages;
 }
 
-export default function HomeV2Faq() {
+function localizeFaqText(text, branch) {
+  const withBranchLinks = text.replace(
+    /\[([^\]]+)\]\(([^)]+)\)/g,
+    (match, label, href) => {
+      if (!href.startsWith("/")) return match;
+      const branchHref = getBranchAwarePath(href, branch.slug);
+      const branchPathname = branchHref.split(/[?#]/, 1)[0];
+      const validBranchPaths = new Set([
+        `/${branch.slug}`,
+        `/courses/${branch.slug}`,
+        `/contact-us/${branch.slug}`,
+        `/study-abroad/${branch.slug}`,
+      ]);
+      const safeBranchHref =
+        branchPathname.endsWith(`/${branch.slug}`) &&
+        !validBranchPaths.has(branchPathname)
+          ? `/courses/${branch.slug}${branchHref.slice(branchPathname.length)}`
+          : branchHref;
+      return `[${label}](${safeBranchHref})`;
+    }
+  );
+  return withBranchLinks
+    .replace(
+      /Velachery and Pallikaranai,\s*Chennai,\s*Tirunelveli/gi,
+      branch.fullName
+    )
+    .replace(
+      /Chennai\s*\(Velachery\s*&\s*Pallikaranai\)\s*and\s*Tirunelveli/gi,
+      branch.fullName
+    )
+    .replace(
+      /Chennai\s*\(Velachery\s+and\s+Pallikaranai\)\s*and\s*Tirunelveli/gi,
+      branch.fullName
+    )
+    .replace(/\bChennai\b/gi, branch.fullName);
+}
+
+export default function HomeV2Faq({ branch = null }) {
   const pageIndexRef = useRef(0);
   const [pageIndex, setPageIndex] = useState(0);
   const [openIndex, setOpenIndex] = useState(null);
   const [paused, setPaused] = useState(false);
 
-  const pages = useMemo(() => chunkFaqs(homeFaqs, PAGE_SIZE), []);
+  const faqs = useMemo(() => {
+    if (!branch) return homeFaqs;
+    return homeFaqs.map((faq, index) => ({
+      ...faq,
+      question: localizeFaqText(faq.question, branch),
+      answer:
+        index === 0
+          ? `At the ${branch.fullName} branch, Urbancode learners build practical projects, ` +
+            "receive Tamil and English mentoring, and get placement assistance, including " +
+            "technical mock interviews and hiring guidance. " +
+            `[Explore courses at ${branch.fullName}](/courses/${branch.slug}).`
+          : localizeFaqText(faq.answer, branch),
+    }));
+  }, [branch]);
+  const pages = useMemo(() => chunkFaqs(faqs, PAGE_SIZE), [faqs]);
   const maxIndex = Math.max(0, pages.length - 1);
   const canPrev = pageIndex > 0;
   const canNext = pageIndex < maxIndex;
@@ -68,7 +120,7 @@ export default function HomeV2Faq() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: homeFaqs.map((faq) => ({
+            mainEntity: faqs.map((faq) => ({
               "@type": "Question",
               name: faq.question,
               acceptedAnswer: {

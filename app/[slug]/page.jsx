@@ -7,6 +7,17 @@ import NewInternalCourse from "../components/CourseLayout/NewInternalCourse";
 import { newCourseData } from "../data/newCourseData";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 import {
+  getBranchBySlug,
+  getBranchCourseRouteByPathSlug,
+  getBranchCourseRouteRecords,
+  localizeBranchCourseData,
+} from "@/lib/branchSeo.mjs";
+import {
+  getBranchCourseMetadata,
+  getBranchCourseStructuredData,
+  getCourseDataForBranchRoute,
+} from "@/lib/branchCoursePages";
+import {
   CATEGORY_SEO_ROUTES,
   COURSE_SEO_ROUTES,
   getCategoryRouteInfo,
@@ -38,11 +49,33 @@ export async function generateStaticParams() {
   return [
     ...CATEGORY_SEO_ROUTES.map((cat) => ({ slug: cat.seoSlug })),
     ...COURSE_SEO_ROUTES.map((course) => ({ slug: course.seoSlug })),
+    ...getBranchCourseRouteRecords().map((route) => ({
+      slug: route.branchSeoSlug,
+    })),
   ];
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+
+  const branchRoute = getBranchCourseRouteByPathSlug(slug);
+  if (branchRoute) {
+    const branch = getBranchBySlug(branchRoute.branchSlug);
+    const courseData = getCourseDataForBranchRoute(branchRoute.course);
+    if (!branch || !courseData) {
+      return {
+        title: "Course not found | Urbancode",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    return getBranchCourseMetadata(
+      branchRoute.course,
+      courseData,
+      branch,
+      `${SITE_URL}${branchRoute.path}`
+    );
+  }
 
   // 1. Category SEO page
   const catInfo = getCategoryRouteInfo(slug);
@@ -160,6 +193,73 @@ export async function generateMetadata({ params }) {
 
 export default async function RootSeoCourseOrCategoryPage({ params }) {
   const { slug } = await params;
+
+  const branchRoute = getBranchCourseRouteByPathSlug(slug);
+  if (branchRoute) {
+    const branch = getBranchBySlug(branchRoute.branchSlug);
+    const courseData = getCourseDataForBranchRoute(branchRoute.course);
+    if (!branch || !courseData) notFound();
+
+    const schema = getBranchCourseStructuredData(
+      branchRoute.course,
+      courseData,
+      branch,
+      `${SITE_URL}${branchRoute.path}`
+    );
+    const interviewHref = `/interview-questions/${branchRoute.course.seoSlug.replace(
+      /-training-in-chennai$/,
+      ""
+    )}/${branch.slug}`;
+
+    if (branchRoute.routeType === "training") {
+      const localizedData = localizeBranchCourseData(
+        { ...courseData, interviewHref },
+        branch
+      );
+      return (
+        <>
+          {schema.map((item) => (
+            <script
+              key={item["@type"]}
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(item).replace(/</g, "\\u003c"),
+              }}
+            />
+          ))}
+          <NewInternalCourse
+            data={localizedData}
+            branch={branch}
+            parentCourseHref={`/courses/${branch.slug}`}
+          />
+        </>
+      );
+    }
+
+    return (
+      <>
+        {schema.map((item) => (
+          <script
+            key={item["@type"]}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(item).replace(/</g, "\\u003c"),
+            }}
+          />
+        ))}
+        <SingleCoursepage
+          params={{
+            categorySlug: branchRoute.course.oldCategorySlug,
+            courseSlug: branchRoute.course.oldCourseSlugs[0],
+          }}
+          course={courseData}
+          interviewHref={interviewHref}
+          branch={branch}
+          parentCourseHref={`/courses/${branch.slug}`}
+        />
+      </>
+    );
+  }
 
   // 1. Category route
   const catInfo = getCategoryRouteInfo(slug);

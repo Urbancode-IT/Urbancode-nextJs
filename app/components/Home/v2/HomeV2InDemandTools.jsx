@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import "./HomeV2InDemandTools.css";
 
 const T = "/images/home/tools";
@@ -49,8 +50,6 @@ const TOOLS = [
 ];
 
 const MID = Math.ceil(TOOLS.length / 2);
-const ROW1 = TOOLS.slice(0, MID);
-const ROW2 = TOOLS.slice(MID);
 
 /** Triple for seamless CSS loop (translate by 1/3). */
 function loopTools(tools) {
@@ -95,7 +94,30 @@ function MarqueeRow({ tools, direction, label }) {
   );
 }
 
-export default function HomeV2InDemandTools() {
+export default function HomeV2InDemandTools({ branch = null }) {
+  const validBranchPaths = branch
+    ? new Set([
+        `/${branch.slug}`,
+        `/courses/${branch.slug}`,
+        `/contact-us/${branch.slug}`,
+        `/study-abroad/${branch.slug}`,
+      ])
+    : null;
+  const tools = branch
+    ? TOOLS.map((tool) => {
+        const href = getBranchAwarePath(tool.link, branch.slug);
+        const pathname = href.split(/[?#]/, 1)[0];
+        const safeHref =
+          pathname.endsWith(`/${branch.slug}`) &&
+          !validBranchPaths.has(pathname)
+            ? `/courses/${branch.slug}${href.slice(pathname.length)}`
+            : href;
+        return { ...tool, link: safeHref };
+      })
+    : TOOLS;
+  const row1 = tools.slice(0, MID);
+  const row2 = tools.slice(MID);
+
   return (
     <section
       className="home-v2-tools"
@@ -110,12 +132,12 @@ export default function HomeV2InDemandTools() {
 
         <div className="home-v2-tools-rows">
           <MarqueeRow
-            tools={ROW1}
+            tools={row1}
             direction="right"
             label="Tools row 1"
           />
           <MarqueeRow
-            tools={ROW2}
+            tools={row2}
             direction="left"
             label="Tools row 2"
           />

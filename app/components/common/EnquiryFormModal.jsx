@@ -36,6 +36,7 @@ const EnquiryFormModal = ({
   isKidsMode = false,
   hideMode = false,
   leadPlace = "",
+  thankYouUrl = "/thankyou",
 }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -566,7 +567,7 @@ const EnquiryFormModal = ({
       setTimeout(() => {
         onClose();
         if (!isBrochureMode && !isJoinMode) {
-          goToThankYou();
+          goToThankYou(thankYouUrl);
         }
       }, 1200);
     } catch (error) {

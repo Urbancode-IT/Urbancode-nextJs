@@ -3,11 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaLinkedin, FaFacebookF, FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import {
+  getBranchAwarePath,
+  getBranchSlugFromPath,
+} from "@/lib/branchSeo.mjs";
 import "./Footer.css";
 
 function Footer() {
   const pathname = usePathname();
   const isFeedbackPage = pathname.startsWith('/feedback');
+  const branchSlug = getBranchSlugFromPath(pathname);
+  const branchHref = (href) => getBranchAwarePath(href, branchSlug);
 
   if (isFeedbackPage) return null;
 
@@ -50,11 +56,11 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Quick Links</h4>
             <ul className="list-unstyled">
-              <li><Link href="/"> Home</Link></li>
-              <li><Link href="/about-us"> About Us</Link></li>
-              <li><Link href="/contact-us"> Contact Us</Link></li>
-              <li><Link href="/portfolio"> Portfolio</Link></li>
-              <li><Link href="/blogs">Blogs</Link></li>
+              <li><Link href={branchHref("/")}> Home</Link></li>
+              <li><Link href={branchHref("/about-us")}> About Us</Link></li>
+              <li><Link href={branchHref("/contact-us")}> Contact Us</Link></li>
+              <li><Link href={branchHref("/portfolio")}> Portfolio</Link></li>
+              <li><Link href={branchHref("/blogs")}>Blogs</Link></li>
             </ul>
           </div>
 
@@ -62,13 +68,13 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Trending Courses</h4>
             <ul className="list-unstyled">
-              <li><Link href="/generative-ai-training-in-chennai"> Generative AI</Link></li>
-              <li><Link href="/ai-powered-fullstack-training-in-chennai"> AI-Powered Full Stack</Link></li>
-              <li><Link href="/nextjs-development-training-in-chennai"> Next.js Development</Link></li>
-              <li><Link href="/python-full-stack-training-in-chennai"> Python Full Stack</Link></li>
-              <li><Link href="/data-analytics-training-in-chennai"> Data Analytics</Link></li>
-              <li><Link href="/aws-training-in-chennai"> AWS Cloud</Link></li>
-              <li><Link href="/software-testing-course-in-chennai"> Software Testing</Link></li>
+              <li><Link href={branchHref("/generative-ai-training-in-chennai")}> Generative AI</Link></li>
+              <li><Link href={branchHref("/ai-powered-fullstack-training-in-chennai")}> AI-Powered Full Stack</Link></li>
+              <li><Link href={branchHref("/nextjs-development-training-in-chennai")}> Next.js Development</Link></li>
+              <li><Link href={branchHref("/python-full-stack-training-in-chennai")}> Python Full Stack</Link></li>
+              <li><Link href={branchHref("/data-analytics-training-in-chennai")}> Data Analytics</Link></li>
+              <li><Link href={branchHref("/aws-training-in-chennai")}> AWS Cloud</Link></li>
+              <li><Link href={branchHref("/software-testing-course-in-chennai")}> Software Testing</Link></li>
             </ul>
           </div>
 
@@ -76,11 +82,11 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Kids Courses</h4>
             <ul className="list-unstyled">
-              <li><Link href="/python-core-kids-training-in-chennai"> Core Python</Link></li>
-              <li><Link href="/ai-and-ml-kids-training-in-chennai"> AI & ML</Link></li>
-              <li><Link href="/junior-web-development-kids-training-in-chennai"> Web Dev</Link></li>
-              <li><Link href="/graphic-designing-kids-training-in-chennai"> Graphics</Link></li>
-              <li><Link href="/c-programming-kids-training-in-chennai"> C Programming</Link></li>
+              <li><Link href={branchHref("/python-core-kids-training-in-chennai")}> Core Python</Link></li>
+              <li><Link href={branchHref("/ai-and-ml-kids-training-in-chennai")}> AI & ML</Link></li>
+              <li><Link href={branchHref("/junior-web-development-kids-training-in-chennai")}> Web Dev</Link></li>
+              <li><Link href={branchHref("/graphic-designing-kids-training-in-chennai")}> Graphics</Link></li>
+              <li><Link href={branchHref("/c-programming-kids-training-in-chennai")}> C Programming</Link></li>
             </ul>
           </div>
 
@@ -89,18 +95,18 @@ function Footer() {
             <div className="footer-career-study-block">
               <h4>Career</h4>
               <ul className="list-unstyled">
-                <li><Link href="/be-our-mentor"> Mentor</Link></li>
-                <li><Link href="/internship"> Internship</Link></li>
-                <li><Link href="/jobs"> Job Portal</Link></li>
+                <li><Link href={branchHref("/be-our-mentor")}> Mentor</Link></li>
+                <li><Link href={branchHref("/internship")}> Internship</Link></li>
+                <li><Link href={branchHref("/jobs")}> Job Portal</Link></li>
               </ul>
             </div>
 
             <div className="footer-career-study-block">
               <h4>Study Abroad</h4>
               <ul className="list-unstyled">
-                <li><Link href="/study-abroad"> Admissions</Link></li>
+                <li><Link href={branchHref("/study-abroad")}> Admissions</Link></li>
                 <li>
-                  <Link href="/study-abroad#english-proficiency"> IELTS | PTE</Link>
+                  <Link href={branchHref("/study-abroad#english-proficiency")}> IELTS | PTE</Link>
                 </li>
               </ul>
             </div>
@@ -110,11 +116,11 @@ function Footer() {
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
             <h4>Policies</h4>
             <ul className="list-unstyled">
-              <li><Link href="/terms-and-conditions"> Terms & Conditions</Link></li>
-              <li><Link href="/privacy-policy"> Privacy Policy</Link></li>
-              <li><Link href="/policies"> Institute Policies</Link></li>
-              <li><Link href="/disclaimer"> Disclaimer</Link></li>
-              <li><Link href="/cookie-policy"> Cookie Policy</Link></li>
+              <li><Link href={branchHref("/terms-and-conditions")}> Terms & Conditions</Link></li>
+              <li><Link href={branchHref("/privacy-policy")}> Privacy Policy</Link></li>
+              <li><Link href={branchHref("/policies")}> Institute Policies</Link></li>
+              <li><Link href={branchHref("/disclaimer")}> Disclaimer</Link></li>
+              <li><Link href={branchHref("/cookie-policy")}> Cookie Policy</Link></li>
             </ul>
           </div>
 

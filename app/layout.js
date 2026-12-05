@@ -11,6 +11,7 @@ import '@fontsource-variable/inter';
 import BootstrapClient from './components/BootstrapClient';
 import ConditionalLayout from './components/common/ConditionalLayout';
 import SmoothScroll from './components/common/SmoothScroll';
+import { getBranchOrganizationSchemas } from '@/lib/branchSeo.mjs';
 
 export const metadata = {
   metadataBase: new URL('https://www.urbancode.in'),
@@ -104,102 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     "availableLanguage": ["en", "ta"]
                   }
                 },
-                {
-                  "@type": "EducationalOrganization",
-                  "name": "Urbancode - Velachery Branch",
-                  "@id": "https://www.urbancode.in/#velachery",
-                  "parentOrganization": { "@id": "https://www.urbancode.in/#organization" },
-                  "url": "https://www.urbancode.in",
-                  "telephone": "+91 9878798797",
-                  "priceRange": "₹₹",
-                  "areaServed": ["Chennai", "Tamil Nadu"],
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "52/159, Velachery Main Rd, next to GURU NANAK COLLEGE, near Phoenix Marketcity, Velachery",
-                    "addressLocality": "Chennai",
-                    "addressRegion": "Tamil Nadu",
-                    "postalCode": "600042",
-                    "addressCountry": "IN"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 12.9419,
-                    "longitude": 80.2076
-                  },
-                  "openingHoursSpecification": [
-                    {
-                      "@type": "OpeningHoursSpecification",
-                      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                      "opens": "09:00",
-                      "closes": "20:00"
-                    }
-                  ],
-                  "hasMap": "https://www.google.com/maps?cid=9830790481062909186"
-                },
-                {
-                  "@type": "EducationalOrganization",
-                  "name": "Urbancode - Pallikaranai Branch",
-                  "@id": "https://www.urbancode.in/#pallikaranai",
-                  "parentOrganization": { "@id": "https://www.urbancode.in/#organization" },
-                  "url": "https://www.urbancode.in",
-                  "telephone": "+91 9429694123",
-                  "priceRange": "₹₹",
-                  "areaServed": ["Chennai", "Tamil Nadu"],
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "9/29, 5th St, Kamakoti Nagar, Pallikaranai",
-                    "addressLocality": "Chennai",
-                    "addressRegion": "Tamil Nadu",
-                    "postalCode": "600100",
-                    "addressCountry": "IN"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 12.9377,
-                    "longitude": 80.2154
-                  },
-                  "openingHoursSpecification": [
-                    {
-                      "@type": "OpeningHoursSpecification",
-                      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                      "opens": "09:00",
-                      "closes": "20:00"
-                    }
-                  ],
-                  "hasMap": "https://www.google.com/maps?cid=3800681766627067121"
-                },
-                {
-                  "@type": "EducationalOrganization",
-                  "name": "Urbancode - Tirunelveli Branch",
-                  "@id": "https://www.urbancode.in/#tirunelveli",
-                  "parentOrganization": { "@id": "https://www.urbancode.in/#organization" },
-                  "url": "https://www.urbancode.in",
-                  "telephone": "+91 9878798797",
-                  "priceRange": "₹₹",
-                  "areaServed": ["Tirunelveli", "Tamil Nadu"],
-                  "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": "Fab Sapphire Towers, No.29/5, 3rd Floor, South Bye Pass Road",
-                    "addressLocality": "Tirunelveli",
-                    "addressRegion": "Tamil Nadu",
-                    "postalCode": "627005",
-                    "addressCountry": "IN"
-                  },
-                  "geo": {
-                    "@type": "GeoCoordinates",
-                    "latitude": 8.6988,
-                    "longitude": 77.7270
-                  },
-                  "openingHoursSpecification": [
-                    {
-                      "@type": "OpeningHoursSpecification",
-                      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                      "opens": "09:00",
-                      "closes": "20:00"
-                    }
-                  ],
-                  "hasMap": "https://maps.app.goo.gl/ZzmVsSWf9RcvCQot8"
-                }
+                ...getBranchOrganizationSchemas("https://www.urbancode.in")
               ]
             })
           }}

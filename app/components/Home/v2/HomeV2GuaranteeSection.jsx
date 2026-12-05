@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import "./HomeV2GuaranteeSection.css";
 
 const BADGE_ICON =
@@ -58,7 +59,17 @@ const BENEFITS = [
 const VISIBLE = 4;
 const ITEM_H = 76;
 
-export default function HomeV2GuaranteeSection({ attentionMode = false }) {
+export default function HomeV2GuaranteeSection({
+  attentionMode = false,
+  branch = null,
+}) {
+  const locationName = branch?.fullName || "Chennai";
+  const benefits = branch
+    ? BENEFITS.map((item) =>
+        item.replace(/\bChennai\b/g, locationName)
+      )
+    : BENEFITS;
+  const branchHref = (path) => getBranchAwarePath(path, branch?.slug);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [animKey, setAnimKey] = useState(0);
@@ -145,7 +156,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
     <section
       id="home-v2-guarantee"
       className={`home-v2-guarantee${attentionMode ? " is-attention" : ""}`}
-      aria-label="100% Job Guaranteed Courses in Chennai"
+      aria-label={`100% Job Guaranteed Courses in ${locationName}`}
     >
       <div className="home-v2-guarantee-card">
         <div className="home-v2-guarantee-left">
@@ -162,7 +173,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           </span>
 
           <h2 className="home-v2-guarantee-title">
-            100% Job guaranteed courses in Chennai
+            100% Job guaranteed courses in {locationName}
           </h2>
 
           <p className="home-v2-guarantee-desc">
@@ -173,7 +184,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           </p>
 
           <ul className="home-v2-guarantee-points">
-            {BENEFITS.map((item) => (
+            {benefits.map((item) => (
               <li key={item} className="home-v2-guarantee-point">
                 <span className="home-v2-guarantee-check" aria-hidden="true">
                   <FiCheck />
@@ -183,7 +194,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
             ))}
           </ul>
 
-          <Link href="/courses-categories" className="home-v2-guarantee-cta">
+          <Link href={branchHref("/courses-categories")} className="home-v2-guarantee-cta">
             Explore Job Guaranteed Courses
           </Link>
 
@@ -208,7 +219,9 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           <div className="home-v2-guarantee-right-head">
             <div>
               <p className="home-v2-guarantee-eligible">100% job guarantee tracks</p>
-              <p className="home-v2-guarantee-offers">Chennai classroom &amp; live online</p>
+              <p className="home-v2-guarantee-offers">
+                {locationName} classroom &amp; live online
+              </p>
               <p className="home-v2-guarantee-eligible-sub">
                 Structured curriculum + project portfolio + interview drives
               </p>
@@ -217,7 +230,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
           </div>
 
           <Link
-            href={featured.path}
+            href={branchHref(featured.path)}
             className="home-v2-guarantee-spotlight"
             aria-label={`Explore ${featured.title}`}
           >
@@ -255,7 +268,7 @@ export default function HomeV2GuaranteeSection({ attentionMode = false }) {
               {GUARANTEED_COURSES.map((course, i) => (
                 <li key={course.path} className="home-v2-guarantee-item">
                   <Link
-                    href={course.path}
+                    href={branchHref(course.path)}
                     className={`home-v2-guarantee-link${
                       i === active ? " is-active" : ""
                     }`}

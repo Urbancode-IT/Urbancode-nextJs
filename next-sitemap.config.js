@@ -1,35 +1,24 @@
-/** @type {import('next-sitemap').IConfig} */
-import path from "path";
-import { fileURLToPath } from "url";
-import { createRequire } from "module";
-import { slugifyCategoryName, slugifyCourseTitle } from "./lib/courseSlugs.js";
-
-const require = createRequire(import.meta.url);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-// ✅ Safely import the data file with brackets in folder name
-const coursesModule = require(path.join(__dirname, "app/courses/[categorySlug]/coursesData.js"));
-const coursesData = coursesModule.default || coursesModule;
-
+import { CATEGORY_SEO_ROUTES, COURSE_SEO_ROUTES } from "./lib/seoRoutesData.mjs";
+import {
+  BRANCHES,
+  getBranchCourseRouteRecords,
+} from "./lib/branchSeo.mjs";
 const baseUrl = "https://www.urbancode.in";
 
 function generateDynamicPaths() {
-  const paths = [];
-
-  Object.entries(coursesData).forEach(([categoryName, category]) => {
-    const categorySlug = slugifyCategoryName(categoryName);
-
-    // Category page
-    paths.push(`${baseUrl}/courses/${categorySlug}`);
-
-    // Course pages
-    category.courses.forEach((course) => {
-      const courseSlug = slugifyCourseTitle(course.title);
-      paths.push(`${baseUrl}/courses/${categorySlug}/${courseSlug}`);
-    });
-  });
-
-  return paths;
+  return [
+    ...CATEGORY_SEO_ROUTES.map((category) => `${baseUrl}/${category.seoSlug}`),
+    ...COURSE_SEO_ROUTES.map((course) => `${baseUrl}/${course.seoSlug}`),
+    ...getBranchCourseRouteRecords().map(
+      (route) => `${baseUrl}${route.path}`
+    ),
+    ...Object.values(BRANCHES).flatMap((branch) => [
+      `${baseUrl}/${branch.slug}`,
+      `${baseUrl}/courses/${branch.slug}`,
+      `${baseUrl}/contact-us/${branch.slug}`,
+    ]),
+    `${baseUrl}/study-abroad/velachery`,
+  ];
 }
 
 export default {

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import "./HomeV2AiCourses.css";
 
 const ICONS = "/images/home/homepage-v2/AI-powered-icons";
@@ -30,7 +31,7 @@ const COURSES = [
   {
     id: 2,
     title: "AI Software Engineering",
-    desc: "Comprehensive Chennai software engineering covering full stack apps, REST APIs, AWS deployment and React Native mobile builds.",
+    desc: "Comprehensive software engineering training covering full stack apps, REST APIs, AWS deployment and React Native mobile builds.",
     level: "Intermediate",
     duration: "6 months",
     theme: "blue",
@@ -135,7 +136,14 @@ function getGap(width) {
   return GAP_DESKTOP;
 }
 
-export default function HomeV2AiCourses() {
+export default function HomeV2AiCourses({ branch = null }) {
+  const locationName = branch?.fullName || "Chennai";
+  const courses = branch
+    ? COURSES.map((course) => ({
+        ...course,
+        desc: course.desc.replace(/\bChennai\b/g, locationName),
+      }))
+    : COURSES;
   const trackRef = useRef(null);
   const timerRef = useRef(null);
   const indexRef = useRef(0);
@@ -237,7 +245,9 @@ export default function HomeV2AiCourses() {
         <div className="home-v2-ai-inner">
           <div className="home-v2-ai-head-row">
             <div className="home-v2-ai-head">
-              <p className="home-v2-ai-eyebrow">AI-powered courses in Chennai</p>
+              <p className="home-v2-ai-eyebrow">
+                AI-powered courses in {locationName}
+              </p>
               <h2 className="home-v2-ai-title">
                 Job-ready AI &amp; software training for modern tech careers
               </h2>
@@ -291,10 +301,10 @@ export default function HomeV2AiCourses() {
                 "--ai-card-w": `${cardWidth}px`,
               }}
             >
-              {COURSES.map((course) => (
+              {courses.map((course) => (
                 <Link
                   key={course.id}
-                  href={course.link}
+                  href={getBranchAwarePath(course.link, branch?.slug)}
                   className={`home-v2-ai-card home-v2-ai-card--${course.theme}`}
                   aria-label={`View ${course.title} course`}
                 >

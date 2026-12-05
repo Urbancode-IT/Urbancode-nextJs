@@ -36,7 +36,7 @@ const BULLETS = [
   "Visa checklist, scholarship info and loan guidance at Velachery",
 ];
 
-export default function StudyAbroadV2Consult() {
+export default function StudyAbroadV2Consult({ branch = null }) {
   const router = useRouter();
   const [formData, setFormData] = useState(INITIAL);
   const [errors, setErrors] = useState({});
@@ -144,6 +144,23 @@ export default function StudyAbroadV2Consult() {
               Discuss your overseas study plans with a counsellor at our
               Velachery, Chennai desk or online. Admissions, scholarships and
               visas depend on universities and immigration authorities.
+              {branch && (
+                <>
+                  {" "}Visit {branch.address}. Call{" "}
+                  <a href={`tel:${branch.studyAbroadPhoneHref}`}>
+                    {branch.studyAbroadPhoneDisplay}
+                  </a>{" "}
+                  or{" "}
+                  <a
+                    href={branch.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    view directions
+                  </a>
+                  .
+                </>
+              )}
             </p>
 
             {/* Bullet checklist */}

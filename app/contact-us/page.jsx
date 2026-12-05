@@ -2,8 +2,13 @@
 
 import { Suspense } from "react";
 import ContactUs from "../components/contact/ContactUs";
+import {
+  BRANCHES,
+  getBranchBySlug,
+} from "@/lib/branchSeo.mjs";
+import { SITE_URL } from "@/lib/siteConfig";
 
-export const metadata = {
+const defaultMetadata = {
   title: "Contact Urbancode | IT Training in Velachery, Pallikaranai & Tirunelveli",
   description:
     "Contact Urbancode Edutech for IT courses and counselling. Visit classroom branches in Velachery, Pallikaranai (Chennai) and Tirunelveli, or join live online batches across Tamil Nadu. Ask about courses, internships and Study Abroad guidance in Velachery.",
@@ -42,7 +47,68 @@ export const metadata = {
   },
 };
 
-export default function ContactUsPage() {
+export async function generateMetadata({ searchParams }) {
+  const { branchSlug } = await searchParams;
+  const branch = getBranchBySlug(branchSlug);
+  if (!branch) return defaultMetadata;
+
+  const title = `Contact Urbancode ${branch.fullName} | IT Training`;
+  const description =
+    `Contact Urbancode Edutech for IT courses, admissions, and placement assistance ` +
+    `at our ${branch.fullName} branch.`;
+  const url = `https://www.urbancode.in/contact-us/${branch.slug}`;
+
+  return {
+    ...defaultMetadata,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      title,
+      description,
+      url,
+    },
+  };
+}
+
+export default async function ContactUsPage({ searchParams }) {
+  const { branchSlug } = await searchParams;
+  const branch = getBranchBySlug(branchSlug);
+  const contactBranches = branch ? [branch] : Object.values(BRANCHES);
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Urbancode Edutech",
+    url: branch
+      ? `${SITE_URL}/contact-us/${branch.slug}`
+      : `${SITE_URL}/contact-us`,
+    logo: `${SITE_URL}/images/logo.png`,
+    description: branch
+      ? `Urbancode Edutech provides IT and coding training at its ${branch.fullName} branch.`
+      : "Urbancode Edutech provides IT and coding training at its Velachery, Pallikaranai and Tirunelveli branches.",
+    address: contactBranches.map((item) => ({
+      "@type": "PostalAddress",
+      streetAddress: item.streetAddress,
+      addressLocality: item.city,
+      addressRegion: "Tamil Nadu",
+      postalCode: item.postalCode,
+      addressCountry: "IN",
+    })),
+    contactPoint: contactBranches.map((item) => ({
+      "@type": "ContactPoint",
+      telephone: item.phoneDisplay,
+      contactType: "customer support",
+      areaServed: item.city,
+      availableLanguage: ["en", "ta"],
+    })),
+    sameAs: [
+      "https://www.facebook.com/profile.php?id=61563183054002#",
+      "https://www.instagram.com/urbancode_edutech/",
+      "https://www.linkedin.com/company/urbanc0de",
+    ],
+  };
+
   return (
     <>
       <link
@@ -52,61 +118,18 @@ export default function ContactUsPage() {
         crossOrigin="anonymous"
         referrerPolicy="no-referrer"
       />
-      <script type="application/ld+json">
-        {`
-          {
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "name": "Urbancode Edutech",
-            "url": "https://www.urbancode.in/contact-us",
-            "logo": "https://www.urbancode.in/images/logo.png",
-            "description": "Urbancode Edutech provides IT and coding training with classroom branches in Velachery, Pallikaranai and Tirunelveli, plus live online classes across Tamil Nadu, with internship opportunities and placement assistance.",
-            "address": [
-              {
-                "@type": "PostalAddress",
-                "streetAddress": "Velachery Main Road",
-                "addressLocality": "Velachery",
-                "addressRegion": "Chennai",
-                "postalCode": "600042",
-                "addressCountry": "IN"
-              },
-              {
-                "@type": "PostalAddress",
-                "streetAddress": "Pallikaranai",
-                "addressLocality": "Chennai",
-                "addressRegion": "Tamil Nadu",
-                "postalCode": "600100",
-                "addressCountry": "IN"
-              },
-              {
-                "@type": "PostalAddress",
-                "streetAddress": "Fab Sapphire Towers, No.29/5, 3rd Floor, South Bye Pass Road",
-                "addressLocality": "Tirunelveli",
-                "addressRegion": "Tamil Nadu",
-                "postalCode": "627005",
-                "addressCountry": "IN"
-              }
-            ],
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "telephone": "+91-9878798797",
-                "contactType": "customer support",
-                "areaServed": "IN",
-                "availableLanguage": ["en", "ta"]
-              }
-            ],
-            "sameAs": [
-              "https://www.facebook.com/profile.php?id=61563183054002#",
-              "https://www.instagram.com/urbancode_edutech/",
-              "https://www.linkedin.com/company/urbanc0de"
-            ]
-          }
-        `}
-      </script>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactSchema).replace(/</g, "\\u003c"),
+        }}
+      />
 
       <Suspense fallback={<div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div>}>
-        <ContactUs />
+        <ContactUs
+          branch={branch}
+          redirectUrl={branch ? `/thankyou/${branch.slug}` : "/thankyou"}
+        />
       </Suspense>
     </>
   );

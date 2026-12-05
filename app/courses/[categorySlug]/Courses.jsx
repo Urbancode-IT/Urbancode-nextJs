@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Container,
   Row,
@@ -30,6 +30,10 @@ import { Star, Users, Clock } from "lucide-react";
 import { FaPlus, FaMinus, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { getCategoryFaqList } from "@/app/data/seoCourseFaqs";
 import FaqRichText, { faqAnswerPlainText } from "@/app/components/common/FaqRichText";
+import {
+  getBranchAwarePath,
+  localizeBranchCourseText,
+} from "@/lib/branchSeo.mjs";
 // import CourseAssistant from "@/app/components/CourseAssistant/CourseAssistant";
 
 const categoryTools = {
@@ -141,16 +145,78 @@ const deslugify = (slug) => {
   return entry ? entry[0] : categories[0];
 };
 
-export default function Courses({ categorySlug }) {
+function localizeBranchFaqText(value, branch) {
+  const localizeText = (text) =>
+    String(text || "")
+      .replace(
+        /Velachery,\s*Pallikaranai(?:\s*\(Chennai\))?\s*,?\s*(?:and|&)\s*Tirunelveli/gi,
+        branch.fullName
+      )
+      .replace(
+        /Velachery\s+and\s+Pallikaranai,\s*Chennai,\s*Tirunelveli/gi,
+        branch.fullName
+      )
+      .replace(/\b(?:our\s+)?Chennai\s+(?:branches|campuses)\b/gi, (match) =>
+        `${/^our\b/i.test(match) ? "our " : ""}${branch.fullName} branch`
+      )
+      .replace(/\bChennai\b/gi, branch.fullName);
+  const validBranchPaths = new Set([
+    `/${branch.slug}`,
+    `/courses/${branch.slug}`,
+    `/contact-us/${branch.slug}`,
+    `/study-abroad/${branch.slug}`,
+  ]);
+
+  return String(value || "")
+    .split(/(\[[^\]]+\]\([^)]+\))/g)
+    .map((segment) => {
+      const linkMatch = segment.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (!linkMatch) return localizeText(segment);
+
+      const [, label, href] = linkMatch;
+      if (!href.startsWith("/")) return `[${localizeText(label)}](${href})`;
+
+      const branchHref = getBranchAwarePath(href, branch.slug);
+      const branchPathname = branchHref.split(/[?#]/, 1)[0];
+      const safeBranchHref =
+        branchPathname.endsWith(`/${branch.slug}`) &&
+        !validBranchPaths.has(branchPathname)
+          ? href
+          : branchHref;
+
+      return `[${localizeText(label)}](${safeBranchHref})`;
+    })
+    .join("");
+}
+
+export default function Courses({
+  categorySlug,
+  branch = null,
+  branchCourses = [],
+}) {
   const [selectedCourse, setSelectedCourse] = useState(null);
-  
+
+  const firstBranchCategory = branchCourses.find((course) => course.categorySlug)
+    ?.categorySlug;
   const [activeCategory, setActiveCategory] = useState(() =>
-    categorySlug ? deslugify(categorySlug) : categories[0]
+    categorySlug
+      ? deslugify(categorySlug)
+      : firstBranchCategory
+        ? findCategoryEntry(coursesData, firstBranchCategory)?.[0] || categories[0]
+        : categories[0]
   );
   
   // Keep a safe slug for routing
   const currentCategorySlug = categorySlug || slugify(activeCategory);
-  const faqData = getCategoryFaqList(currentCategorySlug);
+  const faqData = useMemo(() => {
+    const categoryFaqs = getCategoryFaqList(currentCategorySlug);
+    if (!branch) return categoryFaqs;
+    return categoryFaqs.map((faq) => ({
+      ...faq,
+      question: localizeBranchFaqText(faq.question, branch),
+      answer: localizeBranchFaqText(faq.answer, branch),
+    }));
+  }, [currentCategorySlug, branch]);
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [openIndex, setOpenIndex] = useState(null);
@@ -163,7 +229,7 @@ export default function Courses({ categorySlug }) {
   useEffect(() => {
     setCurrentPage(0);
     setOpenIndex(null);
-  }, [currentCategorySlug]);
+  }, [currentCategorySlug, branch?.slug]);
 
   const nextSlide = () => {
     setCurrentPage((prev) => (prev + 1) % totalPages);
@@ -194,8 +260,16 @@ export default function Courses({ categorySlug }) {
   }, [openIndex, currentPage, totalPages]);
 
   useEffect(() => {
-    setActiveCategory(deslugify(categorySlug));
-  }, [categorySlug]);
+    if (categorySlug) {
+      setActiveCategory(deslugify(categorySlug));
+    } else if (firstBranchCategory) {
+      setActiveCategory(
+        findCategoryEntry(coursesData, firstBranchCategory)?.[0] || categories[0]
+      );
+    } else {
+      setActiveCategory(categories[0]);
+    }
+  }, [categorySlug, firstBranchCategory]);
 
   const activeCategoryData = coursesData[activeCategory] || {};
   
@@ -204,25 +278,48 @@ export default function Courses({ categorySlug }) {
     (catData.courses || []).map(course => ({
       ...course,
       parentCategoryName: categoryName,
-      parentCategorySlug: slugify(categoryName)
+      parentCategorySlug: slugify(categoryName),
+      parentCourseSlug: slugifyCourseTitle(course.title),
     }))
   );
 
+  const isAvailableAtBranch = (course, categoryName) => {
+    if (!branch) return true;
+    const categoryKey = slugifyCategoryName(categoryName);
+    const courseKey = slugifyCourseTitle(course.title);
+    const displayName = getCourseDisplayName(course.title, categoryName);
+    return branchCourses.some(
+      (item) =>
+        (item.categorySlug === categoryKey && item.courseSlug === courseKey) ||
+        item.displayName === displayName
+    );
+  };
+  const visibleCategories = branch
+    ? categories.filter((category) =>
+        allCourses.some(
+          (course) =>
+            course.parentCategoryName === category &&
+            isAvailableAtBranch(course, category)
+        )
+      )
+    : categories;
+  const locationName = branch?.fullName || "Chennai";
+
   const filteredCourses =
     search.trim() === ""
-      ? coursesData[activeCategory]?.courses || []
+      ? (coursesData[activeCategory]?.courses || []).filter((course) =>
+          isAvailableAtBranch(course, activeCategory)
+        )
       : allCourses.filter(
         (course) => {
           const q = search.toLowerCase();
           const disp = getCourseDisplayName(course.title, course.parentCategoryName).toLowerCase();
-          return (
-            course.title.toLowerCase().includes(q) ||
-            disp.includes(q) ||
-            course.desc.toLowerCase().includes(q)
-          );
+          return isAvailableAtBranch(course, course.parentCategoryName) &&
+            (course.title.toLowerCase().includes(q) ||
+              disp.includes(q) ||
+              course.desc.toLowerCase().includes(q));
         }
       );
-
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -255,7 +352,7 @@ export default function Courses({ categorySlug }) {
             <Col md={7} lg={7} className="my-auto course-hero-text-col">
               <h1 className="main-title">
                 {(() => {
-                  const title = `${getCategoryDisplayName(activeCategory)} Courses in Chennai`;
+                  const title = `${getCategoryDisplayName(activeCategory)} Courses in ${locationName}`;
                   const words = title.split(" ");
                   if (words.length <= 2) {
                     return <span className="text-shine">{title}</span>;
@@ -270,7 +367,11 @@ export default function Courses({ categorySlug }) {
                   );
                 })()}
               </h1>
-              <p className="course-hero-subtext">{activeCategoryData.subDesc}</p>
+              <p className="course-hero-subtext">
+                {branch
+                  ? localizeBranchCourseText(activeCategoryData.subDesc, branch)
+                  : activeCategoryData.subDesc}
+              </p>
             </Col>
             <Col md={5} lg={5} className="course-hero-scene-col">
               <div className="course-interactive-scene">
@@ -308,8 +409,12 @@ export default function Courses({ categorySlug }) {
         <Container fluid className="min-vh-100 p-3 p-md-4">
           <Row>
             <Col xs={12}>
-              <h2 className="text-center course-title mb-2">{getCategoryDisplayName(activeCategory)} Courses in Chennai</h2>
-              <p className="text-center mb-4">{activeCategoryData.subHeading}</p>
+              <h2 className="text-center course-title mb-2">{getCategoryDisplayName(activeCategory)} Courses in {locationName}</h2>
+              <p className="text-center mb-4">
+                {branch
+                  ? localizeBranchCourseText(activeCategoryData.subHeading, branch)
+                  : activeCategoryData.subHeading}
+              </p>
             </Col>
           </Row>
           <Row>
@@ -317,14 +422,14 @@ export default function Courses({ categorySlug }) {
             <Col xs={12} md={3} className="mb-4 mb-md-0">
               <h5 className="mb-3 text-start">Categories</h5>
               <ListGroup className="cust-bg rounded p-2 shadow-sm">
-                {categories.map((cat) => (
+                {visibleCategories.map((cat) => (
                   <ListGroup.Item
                     key={cat}
                     action
                     active={activeCategory === cat}
                     onClick={() => {
                       setActiveCategory(cat);
-                      router.push(getCategoryPath(cat));
+                      if (!branch) router.push(getCategoryPath(cat));
                     }}
                     className="mb-1 border-0 rounded bg-transparent text-start"
                   >
@@ -366,13 +471,26 @@ export default function Courses({ categorySlug }) {
                       filteredCourses.map((course, idx) => {
                         const finalCategoryKey = course.parentCategoryName || activeCategory;
                         const displayCourseTitle = getCourseDisplayName(course.title, finalCategoryKey);
-                        const cardHeadingTitle =
+                        const branchCourse = branchCourses.find(
+                          (item) =>
+                            (item.categorySlug === slugifyCategoryName(finalCategoryKey) &&
+                              item.courseSlug === slugifyCourseTitle(course.title)) ||
+                            item.displayName === displayCourseTitle
+                        );
+                        const baseCourseTitle = displayCourseTitle.replace(
+                          /\s+(?:course|training)?\s*in\s+Chennai(?:,\s*Tamil Nadu)?$/i,
+                          ""
+                        );
+                        const cardHeadingTitle = branch
+                          ? `${baseCourseTitle}${finalCategoryKey === "Kidz Space" ? "" : " Course"} in ${locationName}`
+                          :
                           /in\s+chennai$/i.test(displayCourseTitle)
                             ? displayCourseTitle
                             : finalCategoryKey === "Kidz Space"
                               ? `${displayCourseTitle} in Chennai`
                               : `${displayCourseTitle} Course in Chennai`;
-                        const courseHref = getCoursePath(finalCategoryKey, course.title);
+                        const courseHref =
+                          branchCourse?.href || getCoursePath(finalCategoryKey, course.title);
 
                         return (
                           <Col xs={12} sm={6} lg={6} xl={4} className="mb-4" key={idx}>
@@ -461,6 +579,9 @@ export default function Courses({ categorySlug }) {
                   courseName={selectedCourse.title}
                   useCourseEnquiryApi={true}
                   leadPlace="Course category page — Enroll now"
+                  thankYouUrl={
+                    branch ? `/thankyou/${branch.slug}` : "/thankyou"
+                  }
                 />
               )}
             </Col>

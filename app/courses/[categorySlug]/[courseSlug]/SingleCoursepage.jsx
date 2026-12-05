@@ -8,6 +8,10 @@ import './styles.css';
 import { newCourseData } from "@/app/data/newCourseData";
 import NewInternalCourse from "@/app/components/CourseLayout/NewInternalCourse";
 import { getCourseFaqList } from "@/app/data/seoCourseFaqs";
+import {
+  localizeBranchCourseData,
+  localizeBranchCourseText,
+} from "@/lib/branchSeo.mjs";
 
 const kidsHighlights = [
   { icon: <FaChild />, label: "Age Group", value: "7 - 14 Years" },
@@ -411,7 +415,13 @@ const getToolsForCourse = (title) => {
     return defaultTools;
 };
 
-export default function SingleCoursepage({ params, course: courseProp = null, interviewHref = null }) {
+export default function SingleCoursepage({
+  params,
+  course: courseProp = null,
+  interviewHref = null,
+  branch = null,
+  parentCourseHref = null,
+}) {
   const { categorySlug, courseSlug } = params;
 
   // Always prefer the server-provided course snapshot so SSR and client match.
@@ -441,7 +451,13 @@ export default function SingleCoursepage({ params, course: courseProp = null, in
       batches: course.batches || newCourseData[newCourseKey].batches,
       interviewHref,
     };
-    return <NewInternalCourse data={combinedData} />;
+    return (
+      <NewInternalCourse
+        data={localizeBranchCourseData(combinedData, branch)}
+        branch={branch}
+        parentCourseHref={parentCourseHref}
+      />
+    );
   }
 
   // Use hero images from new internal course pages and shuffle based on title length
@@ -481,18 +497,42 @@ export default function SingleCoursepage({ params, course: courseProp = null, in
   });
 
   const baseHeroTitle = course.pageTitle || displayCourseTitle;
-  const heroHighlightText = /in\s+chennai$/i.test(baseHeroTitle)
-    ? baseHeroTitle
-    : categorySlug === "kidz-space"
-      ? `${baseHeroTitle} in Chennai`
-      : `${baseHeroTitle} Course in Chennai`;
+  const heroHighlightText = branch
+    ? `${baseHeroTitle.replace(/\s+in\s+Chennai(?:,\s*Tamil Nadu)?$/i, "")}${
+        /\b(course|training)\b/i.test(baseHeroTitle) ||
+        categorySlug === "kidz-space"
+          ? ""
+          : " Course"
+      } in ${branch.fullName}`
+    : /in\s+chennai$/i.test(baseHeroTitle)
+      ? baseHeroTitle
+      : categorySlug === "kidz-space"
+        ? `${baseHeroTitle} in Chennai`
+        : `${baseHeroTitle} Course in Chennai`;
+  const branchTitleLines = branch
+    ? localizeBranchCourseData(course.pageTitleLines || null, branch)
+    : course.pageTitleLines || null;
+  if (
+    branch &&
+    Array.isArray(branchTitleLines) &&
+    !branchTitleLines.some((line) => line.includes(branch.fullName))
+  ) {
+    const lastLineIndex = branchTitleLines.length - 1;
+    branchTitleLines[lastLineIndex] =
+      `${branchTitleLines[lastLineIndex]} in ${branch.fullName}`;
+  }
 
   const transformedData = {
     heroData: {
       titleTop: "Advanced training in",
       highlightText: heroHighlightText,
-      titleLines: course.pageTitleLines || null,
-      subtitle: course.aboutData?.content1 || course.desc,
+      titleLines: branchTitleLines,
+      subtitle: branch
+        ? localizeBranchCourseText(
+            course.aboutData?.content1 || course.desc,
+            branch
+          )
+        : course.aboutData?.content1 || course.desc,
       rating: course.rating || 4.5,
       reviewCount: `${course.students || 500}+`,
       totalStars: 5,
@@ -505,13 +545,18 @@ export default function SingleCoursepage({ params, course: courseProp = null, in
     ),
     curriculumData: mappedCurriculum,
     toolsData: course.hideTools ? [] : (course.toolsData !== undefined ? course.toolsData : getToolsForCourse(course.title)),
-    faqData: getCourseFaqList({
-      courseSlug,
-      categorySlug,
-      courseTitle: displayCourseTitle,
-      duration: course.duration,
-      modules: (course.courseContentData || []).map((m) => m.title).filter(Boolean),
-    }),
+    faqData: localizeBranchCourseData(
+      getCourseFaqList({
+        courseSlug,
+        categorySlug,
+        courseTitle: displayCourseTitle,
+        duration: course.duration,
+        modules: (course.courseContentData || [])
+          .map((m) => m.title)
+          .filter(Boolean),
+      }),
+      branch
+    ),
     locked: course.locked,
     isKidsSpace: categorySlug === "kidz-space",
     batches: course.batches,
@@ -519,5 +564,11 @@ export default function SingleCoursepage({ params, course: courseProp = null, in
     interviewHref,
   };
 
-  return <NewInternalCourse data={transformedData} />;
+  return (
+    <NewInternalCourse
+      data={transformedData}
+      branch={branch}
+      parentCourseHref={parentCourseHref}
+    />
+  );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { COURSE_SEO_ROUTES } from "@/lib/seoRoutesData.mjs";
+import { getCourseBranchPath } from "@/lib/branchSeo.mjs";
 import "./HomeV2TrendingCourses.css";
 
 const TOP_COURSE_SLUGS = [
@@ -84,40 +85,54 @@ const LABEL_OVERRIDES = {
   "ielts-general-training-in-chennai": "IELTS General Training in Chennai",
 };
 
-function formatCourseLabel(course) {
+function formatCourseLabel(course, locationName) {
   if (LABEL_OVERRIDES[course.seoSlug]) {
-    return LABEL_OVERRIDES[course.seoSlug];
+    return LABEL_OVERRIDES[course.seoSlug].replace(
+      /\bin Chennai\b/g,
+      `in ${locationName}`
+    );
   }
   const cleanName = course.displayName.trim();
   if (/for kids$/i.test(cleanName)) {
-    return `${cleanName} in Chennai`;
+    return `${cleanName} in ${locationName}`;
   }
   if (/training$/i.test(cleanName)) {
-    return `${cleanName} in Chennai`;
+    return `${cleanName} in ${locationName}`;
   }
-  return `${cleanName} Training in Chennai`;
+  return `${cleanName} Training in ${locationName}`;
 }
 
 const INITIAL_VISIBLE_COUNT = 28;
 
-export default function HomeV2TrendingCourses() {
+export default function HomeV2TrendingCourses({ branch = null }) {
   const [expanded, setExpanded] = useState(false);
+  const locationName = branch?.fullName || "Chennai";
 
   const orderedCourses = useMemo(() => {
     const bySlug = new Map();
 
-    for (const item of ENGLISH_PROFICIENCY_ITEMS) {
+    const englishProficiencyItems =
+      !branch || branch.services.studyAbroad
+        ? ENGLISH_PROFICIENCY_ITEMS
+        : [];
+    for (const item of englishProficiencyItems) {
       bySlug.set(item.seoSlug, {
         href: `/${item.seoSlug}`,
-        label: item.label,
+        label: item.label.replace(
+          /\bin Chennai\b/g,
+          `in ${locationName}`
+        ),
       });
     }
 
     for (const course of COURSE_SEO_ROUTES) {
       if (!bySlug.has(course.seoSlug)) {
         bySlug.set(course.seoSlug, {
-          href: `/${course.seoSlug}`,
-          label: formatCourseLabel(course),
+          href:
+            (branch &&
+              getCourseBranchPath(course.seoSlug, branch.slug)) ||
+            `/${course.seoSlug}`,
+          label: formatCourseLabel(course, locationName),
         });
       }
     }
@@ -141,7 +156,7 @@ export default function HomeV2TrendingCourses() {
     }
 
     return result;
-  }, []);
+  }, [branch, locationName]);
 
   const primaryCourses = orderedCourses.slice(0, INITIAL_VISIBLE_COUNT);
   const extraCourses = orderedCourses.slice(INITIAL_VISIBLE_COUNT);
@@ -170,12 +185,12 @@ export default function HomeV2TrendingCourses() {
     >
       <div className="home-v2-tc-inner">
         <h2 id="home-v2-tc-title" className="home-v2-tc-title">
-          Popular courses in Chennai
+          Popular courses in {locationName}
         </h2>
 
         <nav
           className="home-v2-tc-list"
-          aria-label="All trending courses in Chennai"
+          aria-label={`Popular courses in ${locationName}`}
         >
           {primaryCourses.map((item, idx) => renderLinkItem(item, idx, false))}
 

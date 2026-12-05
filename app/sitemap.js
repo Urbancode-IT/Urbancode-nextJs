@@ -6,6 +6,10 @@ import {
   COURSE_SEO_ROUTES,
 } from "../lib/seoRoutesData.mjs";
 import { ALL_INTERVIEW_ENTRIES } from "./data/interviewQuestions";
+import {
+  BRANCHES,
+  getBranchCourseRouteRecords,
+} from "../lib/branchSeo.mjs";
 
 const STUDY_ABROAD_COUNTRIES = [
   "usa",
@@ -73,6 +77,16 @@ export default function sitemap() {
     entry(`/${course.seoSlug}`, 0.9, "weekly")
   );
 
+  const branchCourseRoutes = getBranchCourseRouteRecords().map((route) =>
+    entry(route.path, 0.8, "weekly")
+  );
+
+  const branchHomeRoutes = Object.values(BRANCHES).flatMap((branch) => [
+    entry(`/${branch.slug}`, 0.85, "weekly"),
+    entry(`/courses/${branch.slug}`, 0.85, "weekly"),
+    entry(`/contact-us/${branch.slug}`, 0.85, "weekly"),
+  ]);
+
   const blogRoutes = (Array.isArray(blogsData) ? blogsData : [])
     .filter((blog) => blog?.slug)
     .map((blog) => entry(`/blogs/${blog.slug}`, 0.7, "monthly"));
@@ -81,6 +95,7 @@ export default function sitemap() {
     ...STUDY_ABROAD_COUNTRIES.map((country) =>
       entry(`/study-abroad/${country}`, 0.8)
     ),
+    entry("/study-abroad/velachery", 0.85),
     ...ENGLISH_PROFICIENCY_PAGES.map((ep) => entry(ep, 0.85)),
   ];
 
@@ -102,6 +117,8 @@ export default function sitemap() {
     ...seoLandingRoutes,
     ...categoryRoutes,
     ...courseRoutes,
+    ...branchCourseRoutes,
+    ...branchHomeRoutes,
     ...interviewRoutes,
     ...blogRoutes,
     ...studyAbroadRoutes,

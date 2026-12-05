@@ -207,9 +207,8 @@ export default function StudyAbroadV2DreamCountry() {
             Benefits of your dream country
           </h2>
           <p className="sa-v2-dream-desc">
-            Compare academic structures, post-study work rules and visa
-            considerations across destinations with Velachery counselling
-            guidance.
+            Compare academic structures, post-study work opportunities, and visa
+            requirements across different study destinations
           </p>
         </div>
 

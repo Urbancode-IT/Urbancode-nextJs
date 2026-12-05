@@ -32,8 +32,13 @@ const FEATURES = [
   },
 ];
 
-export default function HomeV2StudyAbroad() {
+export default function HomeV2StudyAbroad({ branch = null }) {
   const [isOpen, setIsOpen] = useState(false);
+  const description = !branch
+    ? "Separate from our IT training programmes, Study Abroad consultancy and counselling operate exclusively at our Velachery, Chennai branch. Scholarship availability depends on university eligibility, and admissions or visa approvals are never guaranteed."
+    : branch.services.studyAbroad
+      ? "Separate from our IT training programmes, Study Abroad consultancy and counselling operate at our Velachery branch. Scholarship availability depends on university eligibility, and admissions or visa approvals are never guaranteed."
+      : `Separate from our IT training programmes, Study Abroad consultancy and counselling operate through our Velachery team. ${branch.fullName} learners can connect with overseas counsellors online. Scholarship availability depends on university eligibility, and admissions or visa approvals are never guaranteed.`;
 
   return (
     <section className="home-v2-sa" aria-label="Study abroad">
@@ -67,10 +72,7 @@ export default function HomeV2StudyAbroad() {
             Study abroad consultancy &amp; IELTS | PTE coaching
           </h2>
           <p className="home-v2-sa-desc">
-            Separate from our IT training programmes, Study Abroad consultancy
-            and counselling operate exclusively at our Velachery, Chennai branch. Scholarship
-            availability depends on university eligibility, and admissions or
-            visa approvals are never guaranteed.
+            {description}
           </p>
 
           <ul className="home-v2-sa-features">

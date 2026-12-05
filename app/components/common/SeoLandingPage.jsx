@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import EnquiryFormModal from "@/app/components/common/EnquiryFormModal";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import { FaCheckCircle, FaMapMarkerAlt, FaPhoneAlt, FaChevronDown, FaArrowRight } from "react-icons/fa";
 import "./SeoLandingPage.css";
 
@@ -18,12 +19,15 @@ export default function SeoLandingPage({
   highlights = [],
   featuredCourses = [],
   branchInfo = null,
+  branchSlug = null,
   faqs = [],
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalCourse, setModalCourse] = useState(courseNameForForm);
   const [modalSelectMode, setModalSelectMode] = useState(isSelectMode);
   const [openFaq, setOpenFaq] = useState(0);
+  const allCoursesHref = getBranchAwarePath("/courses", branchSlug);
+  const getCourseHref = (href) => getBranchAwarePath(href, branchSlug);
 
   const openGeneralEnquiry = () => {
     setModalCourse(courseNameForForm);
@@ -54,7 +58,7 @@ export default function SeoLandingPage({
                 >
                   {primaryCtaLabel} <FaArrowRight />
                 </button>
-                <Link href="/courses-categories" className="slp-btn-secondary">
+                <Link href={allCoursesHref} className="slp-btn-secondary">
                   Browse All Courses
                 </Link>
               </div>
@@ -123,7 +127,7 @@ export default function SeoLandingPage({
                 <p className="slp-sec-eyebrow">Programs</p>
                 <h2 className="slp-sec-title">Recommended Training Programs</h2>
               </div>
-              <Link href="/courses-categories" className="slp-sec-link">
+              <Link href={allCoursesHref} className="slp-sec-link">
                 View all categories <FaArrowRight />
               </Link>
             </div>
@@ -138,7 +142,7 @@ export default function SeoLandingPage({
                     <p className="slp-card-desc">{course.desc}</p>
                   </div>
                   <div className="slp-course-actions">
-                    <Link href={course.href} className="slp-course-btn-link">
+                    <Link href={getCourseHref(course.href)} className="slp-course-btn-link">
                       View Course Details
                     </Link>
                     <button
@@ -213,6 +217,9 @@ export default function SeoLandingPage({
         isSelectMode={modalSelectMode}
         useCourseEnquiryApi={useCourseEnquiryApi}
         leadPlace={leadPlace}
+        thankYouUrl={
+          branchSlug ? `/thankyou/${branchSlug}` : "/thankyou"
+        }
       />
     </main>
   );

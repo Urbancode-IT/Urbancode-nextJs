@@ -1,7 +1,8 @@
 import NewHomePage from './components/Home/v2/NewHomePage';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/siteConfig';
+import { getBranchBySlug } from '@/lib/branchSeo.mjs';
 
-export const metadata = {
+const defaultMetadata = {
   title: "IT Training Institute & Study Abroad Consultancy in Chennai | Urbancode",
   description:
     "Explore IT and non-IT courses with 100% job guarantee pathways plus Study Abroad consultancy at Urbancode, Chennai. Classroom training in Velachery, Pallikaranai & Tirunelveli, live online batches, and overseas education guidance in Velachery.",
@@ -51,6 +52,40 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
-  return <NewHomePage />;
+export async function generateMetadata({ searchParams }) {
+  const { branchSlug } = await searchParams;
+  const branch = getBranchBySlug(branchSlug);
+  if (!branch) return defaultMetadata;
+
+  const title = `IT Training Institute & Study Abroad Consultancy in ${branch.fullName} | Urbancode`;
+  const description =
+    `Explore classroom IT training in ${branch.fullName}, online courses, ` +
+    "Tamil and English mentoring, placement assistance, and Study Abroad guidance in Velachery.";
+  const localizeBranchText = (text) =>
+    text.replace(/\bChennai\b/gi, branch.fullName);
+  const url = `${SITE_URL}/${branch.slug}`;
+
+  return {
+    ...defaultMetadata,
+    title,
+    description,
+    keywords: defaultMetadata.keywords.map(localizeBranchText),
+    openGraph: {
+      ...defaultMetadata.openGraph,
+      title,
+      description,
+      url,
+      images: defaultMetadata.openGraph.images.map((image) => ({
+        ...image,
+        alt: localizeBranchText(image.alt),
+      })),
+    },
+    twitter: { ...defaultMetadata.twitter, title, description },
+    alternates: { canonical: url },
+  };
+}
+
+export default async function HomePage({ searchParams }) {
+  const { branchSlug } = await searchParams;
+  return <NewHomePage branch={getBranchBySlug(branchSlug)} />;
 }

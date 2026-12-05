@@ -22,7 +22,7 @@ import "./NewHomePage.css";
  * Banner section hidden; hero uses portfolio project scroller.
  * Voice videos can be managed at /home-admin.
  */
-export default function NewHomePage() {
+export default function NewHomePage({ branch = null }) {
   const [voiceVideos, setVoiceVideos] = useState(null);
 
   useEffect(() => {
@@ -47,20 +47,20 @@ export default function NewHomePage() {
   return (
     <V2PageReveal className="home-v2-root">
       <div className="home-v2-above-fold">
-        <HomeV2Hero />
+        <HomeV2Hero branch={branch} />
       </div>
 
-      <HomeV2AiCourses />
+      <HomeV2AiCourses branch={branch} />
 
       <HomeV2MncSection />
 
-      <HomeV2GuaranteeSection />
+      <HomeV2GuaranteeSection branch={branch} />
 
-      <HomeV2StudyAbroad />
+      <HomeV2StudyAbroad branch={branch} />
 
       <HomeV2TrendingInsights />
 
-      <HomeV2InDemandTools />
+      <HomeV2InDemandTools branch={branch} />
 
       <HomeV2GetCertified />
 
@@ -68,9 +68,9 @@ export default function NewHomePage() {
 
       <HomeV2GoogleReviews />
 
-      <HomeV2Faq />
+      <HomeV2Faq branch={branch} />
 
-      <HomeV2TrendingCourses />
+      <HomeV2TrendingCourses branch={branch} />
 
       <HomeV2InterviewPrep />
     </V2PageReveal>

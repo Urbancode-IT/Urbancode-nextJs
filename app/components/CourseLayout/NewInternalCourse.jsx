@@ -15,12 +15,24 @@ import EnquiryFormModal from "@/app/components/common/EnquiryFormModal.jsx";
 import CourseAssistant from "@/app/components/CourseAssistant/CourseAssistant";
 import FaqRichText from "@/app/components/common/FaqRichText";
 import KidsMascot    from "./KidsMascot";
+import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 
-const NewInternalCourse = ({ data }) => {
+const NewInternalCourse = ({
+    data,
+    branch = null,
+    parentCourseHref = null,
+}) => {
     // Check if data exists
     if (!data) return <div style={{ padding: '100px', textAlign: 'center' }}>Course data not found.</div>;
 
     const { heroData, highlightsData, curriculumData, toolsData, faqData, interviewHref } = data;
+    const heroDisplayTitle =
+        branch &&
+        heroData.highlightText &&
+        !heroData.highlightText.includes(branch.fullName)
+            ? `${heroData.highlightText.replace(/\s+in\s+Chennai(?:,\s*Tamil Nadu)?$/i, "")} in ${branch.fullName}`
+            : heroData.highlightText;
+    const thankYouUrl = branch ? `/thankyou/${branch.slug}` : "/thankyou";
 
     // ===========================================================================
     // STATE MANAGEMENT
@@ -154,7 +166,7 @@ const NewInternalCourse = ({ data }) => {
                                     });
                                 }
 
-                                const title = heroData.highlightText || "";
+                                const title = heroDisplayTitle || "";
                                 const words = title.split(" ");
                                 if (words.length <= 2) {
                                     return <span className="nict-hero-title-shine">{title}</span>;
@@ -170,7 +182,24 @@ const NewInternalCourse = ({ data }) => {
                             })()}
                         </h1>
 
-                        <p className="nict-hero-subtitle">{heroData.subtitle}</p>
+                        <p className="nict-hero-subtitle">
+                            {heroData.subtitle}
+                            {branch && (
+                                <>
+                                    {" "}Classroom training is available at Urbancode {branch.fullName}.
+                                    {parentCourseHref && (
+                                        <>
+                                            {" "}
+                                            <Link href={parentCourseHref}>
+                                                {branch
+                                                    ? `View all ${branch.name} courses`
+                                                    : "View the course overview"}
+                                            </Link>.
+                                        </>
+                                    )}
+                                </>
+                            )}
+                        </p>
 
                         <div className="nict-hero-rating-pill">
                             <div className="nict-rating-stars">
@@ -188,7 +217,7 @@ const NewInternalCourse = ({ data }) => {
                                 Enroll now <FaArrowRight className="nict-btn-icon" />
                             </button>
                             {heroData.highlightText && heroData.highlightText.toLowerCase().includes('english') && (
-                                <Link href="/english-intake" className="nict-hero-btn secondary" style={{ marginLeft: '10px', backgroundColor: '#036c2d', borderColor: '#036c2d' }}>
+                                <Link href={getBranchAwarePath("/english-intake", branch?.slug)} className="nict-hero-btn secondary" style={{ marginLeft: '10px', backgroundColor: '#036c2d', borderColor: '#036c2d' }}>
                                     Fill Intake Form
                                 </Link>
                             )}
@@ -221,7 +250,7 @@ const NewInternalCourse = ({ data }) => {
                             <div className={heroData.isLegacyImage ? 'legacy-image-container' : ''}>
                                 <img
                                     src={heroData.image || "/mern.png"}
-                                    alt={heroData.highlightText}
+                                    alt={heroDisplayTitle}
                                     className={`nict-hero-image ${heroData.isLegacyImage ? 'legacy-image' : ''}`}
                                 />
                             </div>
@@ -553,15 +582,16 @@ const NewInternalCourse = ({ data }) => {
             <EnquiryFormModal
                 isOpen={isEnquiryOpen}
                 onClose={() => setIsEnquiryOpen(false)}
-                courseName={heroData.highlightText || "Course"}
+                courseName={heroDisplayTitle || "Course"}
                 useCourseEnquiryApi={true}
                 leadPlace="Course page hero — Enroll now"
+                thankYouUrl={thankYouUrl}
             />
 
             <EnquiryFormModal
                 isOpen={isBrochureOpen}
                 onClose={() => setIsBrochureOpen(false)}
-                courseName={heroData.highlightText || "Course"}
+                courseName={heroDisplayTitle || "Course"}
                 isBrochureMode={true}
                 downloadUrls={[heroData.brochure || "/brochure.jpg"]}
                 useCourseEnquiryApi={true}
@@ -570,11 +600,12 @@ const NewInternalCourse = ({ data }) => {
             <EnquiryFormModal
                 isOpen={isJoinOpen}
                 onClose={() => setIsJoinOpen(false)}
-                courseName={heroData.highlightText || "Course"}
+                courseName={heroDisplayTitle || "Course"}
                 isJoinMode={true}
                 batchInfo={selectedBatch}
                 useCourseEnquiryApi={true}
                 leadPlace="Course page batches — Join class"
+                thankYouUrl={thankYouUrl}
             />
 
             {/* Course Assistant - Active for all courses in this layout */}

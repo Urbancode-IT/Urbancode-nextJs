@@ -1,7 +1,8 @@
 import Courses from "./[categorySlug]/Courses";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
+import { getBranchBySlug, getBranchCourseRouteRecords } from "@/lib/branchSeo.mjs";
 
-export const metadata = {
+const defaultMetadata = {
  title: "IT & Coding Courses in Chennai, Tamil Nadu | Urbancode",
  description:
  "Browse Full Stack, AI, Data Engineering, Software Testing, Cloud and more at Urbancode - Velachery & Pallikaranai campuses, Tirunelveli and live online batches with placement assistance.",
@@ -34,6 +35,45 @@ export const metadata = {
  },
 };
 
-export default function Page() {
- return <Courses />;
+export async function generateMetadata({ searchParams }) {
+ const { branchSlug } = await searchParams;
+ const branch = getBranchBySlug(branchSlug);
+ if (!branch) return defaultMetadata;
+
+ const title = `IT & Coding Courses in ${branch.fullName} | Urbancode`;
+ const description =
+ `Browse job-oriented IT courses available at Urbancode ${branch.fullName}, ` +
+ "with live projects, mentoring, and placement assistance.";
+ const url = `${SITE_URL}/courses/${branch.slug}`;
+
+ return {
+ ...defaultMetadata,
+ title,
+ description,
+ alternates: { canonical: url },
+ openGraph: {
+  ...defaultMetadata.openGraph,
+  title,
+  description,
+  url,
+ },
+ twitter: { ...defaultMetadata.twitter, title },
+ };
+}
+
+export default async function Page({ searchParams }) {
+ const { branchSlug } = await searchParams;
+ const branch = getBranchBySlug(branchSlug);
+ const branchCourses = branch
+ ? getBranchCourseRouteRecords()
+    .filter((route) => route.branchSlug === branch.slug)
+    .map((route) => ({
+     categorySlug: route.params.categorySlug || null,
+     courseSlug: route.params.courseSlug || null,
+     displayName: route.course.displayName,
+     href: route.path,
+    }))
+ : [];
+
+ return <Courses branch={branch} branchCourses={branchCourses} />;
 }

@@ -17,7 +17,7 @@ import "./NewStudyAbroadPage.css";
  * Study Abroad V2 page shell.
  * Add sections here one by one (services, destinations, MBBS, etc.).
  */
-export default function NewStudyAbroadPage() {
+export default function NewStudyAbroadPage({ branch = null }) {
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
@@ -56,7 +56,7 @@ export default function NewStudyAbroadPage() {
       <StudyAbroadV2MbbsCountries />
       <StudyAbroadV2DreamCountry />
       <StudyAbroadV2Stories />
-      <StudyAbroadV2Consult />
+      <StudyAbroadV2Consult branch={branch} />
     </V2PageReveal>
   );
 }

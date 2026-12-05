@@ -23,11 +23,19 @@ import {
 import { fetchClientCourses } from "@/lib/api/fetchClientCourses";
 import { getLeadSource } from "@/app/utils/leadSource";
 
-const ContactUs = ({ redirectUrl = '/thankyou' }) => {
+const branchMapIndices = {
+  pallikaranai: 0,
+  velachery: 1,
+  tirunelveli: 2,
+};
+
+const ContactUs = ({ redirectUrl = '/thankyou', branch = null }) => {
  const searchParams = useSearchParams();
  const courseFromUrl = searchParams.get('course');
 
- const [activeMap, setActiveMap] = useState(0);
+ const [activeMap, setActiveMap] = useState(
+  branch ? branchMapIndices[branch.slug] || 0 : 0
+ );
  const [showLoader, setShowLoader] = useState(false);
  const [courseOptions, setCourseOptions] = useState([]);
  const [coursesReady, setCoursesReady] = useState(false);
@@ -39,11 +47,12 @@ const ContactUs = ({ redirectUrl = '/thankyou' }) => {
 
  // alternate maps every 2.5 sec
  useEffect(() => {
+ if (branch) return undefined;
  const interval = setInterval(() => {
  setActiveMap((prev) => (prev + 1) % 3);
  }, 2500);
  return () => clearInterval(interval);
- }, []);
+ }, [branch]);
 
  // Fetch courses dynamically from Zen CRM
  useEffect(() => {
@@ -164,10 +173,9 @@ const ContactUs = ({ redirectUrl = '/thankyou' }) => {
  <div className="contact-header">
  <h2>Contact Us</h2>
  <p>
- Reach Urbancode Edutech for IT training in Velachery, Pallikaranai and
- Tirunelveli, or for live online classes across Tamil Nadu. Ask about
- courses, hands-on projects, internships, placement assistance, or Study
- Abroad counselling at our Velachery desk.
+ {branch
+  ? `Reach Urbancode Edutech for IT training at our ${branch.fullName} branch. Ask about courses, hands-on projects, internships, and placement assistance.`
+  : "Reach Urbancode Edutech for IT training in Velachery, Pallikaranai and Tirunelveli, or for live online classes across Tamil Nadu. Ask about courses, hands-on projects, internships, placement assistance, or Study Abroad counselling at our Velachery desk."}
  </p>
  <Link href="/feedback" className="feedback-form-btn contact-btn-shine">
  Share Your Feedback <i className="fas fa-comment-dots"></i>
@@ -355,14 +363,20 @@ const ContactUs = ({ redirectUrl = '/thankyou' }) => {
 
  <div className="branches-container">
  <h3 className="contact-block-title">Our Branches</h3>
- <div className="branch-cards-grid">
- <div className="branch-card">
+ <div
+  className="branch-cards-grid"
+  style={branch ? { gridTemplateColumns: "minmax(0, 1fr)" } : undefined}
+ >
+ <div
+  className="branch-card"
+  style={branch && branch.slug !== "velachery" ? { display: "none" } : undefined}
+ >
  <div className="branch-card-inner">
  <div className="branch-icon-wrap">
  <i className="fas fa-map-marker-alt"></i>
  </div>
  <div className="branch-content">
- <h4>Velachery (Chennai)</h4>
+ <h4>Velachery</h4>
  <p className="branch-address">
  52/159, Velachery Rd, next to Guru Nanak College,<br />
  near Phoenix Marketcity, Anna Garden, Velachery,<br />
@@ -383,13 +397,16 @@ const ContactUs = ({ redirectUrl = '/thankyou' }) => {
  </div>
  </div>
 
- <div className="branch-card">
+ <div
+  className="branch-card"
+  style={branch && branch.slug !== "pallikaranai" ? { display: "none" } : undefined}
+ >
  <div className="branch-card-inner">
  <div className="branch-icon-wrap">
  <i className="fas fa-map-marker-alt"></i>
  </div>
  <div className="branch-content">
- <h4>Pallikaranai (Chennai)</h4>
+ <h4>Pallikaranai</h4>
  <p className="branch-address">
  9/29, 5th St, Kamakoti Nagar,<br />
  Pallikaranai, Chennai, Tamil Nadu 600100<br />
@@ -409,7 +426,10 @@ const ContactUs = ({ redirectUrl = '/thankyou' }) => {
  </div>
  </div>
 
- <div className="branch-card">
+ <div
+  className="branch-card"
+  style={branch && branch.slug !== "tirunelveli" ? { display: "none" } : undefined}
+ >
  <div className="branch-card-inner">
  <div className="branch-icon-wrap">
  <i className="fas fa-map-marker-alt"></i>

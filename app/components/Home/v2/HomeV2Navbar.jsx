@@ -10,6 +10,11 @@ import FloatingWidgets from "../../FloatingWidgets";
 import FlightTransition from "../../animations/FlightTransition";
 import EnquiryFormModal from "../../common/EnquiryFormModal";
 import { useStudyAbroadFlight } from "@/app/hooks/useStudyAbroadFlight";
+import {
+  getBranchBySlug,
+  getBranchAwarePath,
+  getBranchSlugFromPath,
+} from "@/lib/branchSeo.mjs";
 import "./HomeV2Navbar.css";
 
 const ChatbotWidget = dynamic(() => import("../../ChatbotWidget"), { ssr: false });
@@ -29,20 +34,27 @@ export default function HomeV2Navbar() {
   const navRef = useRef(null);
   const pathname = usePathname();
   const router = useRouter();
+  const branchSlug = getBranchSlugFromPath(pathname);
+  const branch = getBranchBySlug(branchSlug);
+  const phoneDisplay =
+    branch?.slug === "tirunelveli" ? branch.phoneDisplay : "+91 9878798797";
+  const phoneHref =
+    branch?.slug === "tirunelveli" ? branch.phoneHref : "+919878798797";
+  const branchHref = (href) => getBranchAwarePath(href, branchSlug);
   const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
 
   const closeMenu = () => setIsOpen(false);
 
   const handleStudyAbroadClick = (e) => {
     e.preventDefault();
-    navigateToStudyAbroad("/study-abroad");
+    navigateToStudyAbroad(branchHref("/study-abroad"));
     closeMenu();
   };
 
   const handleKidsSpaceClick = (e) => {
     e.preventDefault();
     closeMenu();
-    router.push("/kids-courses");
+    router.push(branchHref("/kids-courses"));
   };
 
   const syncScrollState = useCallback(() => {
@@ -89,7 +101,7 @@ export default function HomeV2Navbar() {
         className={`home-v2-nav${isOpen ? " is-menu-open" : ""}`}
       >
         <div className="home-v2-nav-inner">
-          <Link href="/" className="home-v2-nav-logo" onClick={closeMenu}>
+          <Link href={branchHref("/")} className="home-v2-nav-logo" onClick={closeMenu}>
             <Image
               src="/images/home/logo.png"
               alt="Urbancode"
@@ -113,20 +125,20 @@ export default function HomeV2Navbar() {
                 </a>
               ) : (
                 <a
-                  href="tel:+919878798797"
+                  href={`tel:${phoneHref}`}
                   className="home-v2-nav-link home-v2-nav-phone gtm-phone-call"
                   data-gtm-label="header_phone_click"
                   onClick={closeMenu}
                 >
                   <FiPhoneCall className="home-v2-nav-phone-icon" aria-hidden="true" />
-                  +91 9878798797
+                  {phoneDisplay}
                 </a>
               )}
-              <Link href="/courses-categories" className="home-v2-nav-link" onClick={closeMenu}>
+              <Link href={branchHref("/courses-categories")} className="home-v2-nav-link" onClick={closeMenu}>
                 Courses
               </Link>
               <Link
-                href="/study-abroad"
+                href={branchHref("/study-abroad")}
                 className={`home-v2-nav-study${isFlying ? " is-flying" : ""}`}
                 onClick={handleStudyAbroadClick}
               >
@@ -145,16 +157,16 @@ export default function HomeV2Navbar() {
                   />
                 </span>
               </Link>
-              <Link href="/kids-courses" className="home-v2-nav-link" onClick={handleKidsSpaceClick}>
+              <Link href={branchHref("/kids-courses")} className="home-v2-nav-link" onClick={handleKidsSpaceClick}>
                 Kids Space
               </Link>
-              <Link href="/compiler" className="home-v2-nav-link" onClick={closeMenu}>
+              <Link href={branchHref("/compiler")} className="home-v2-nav-link" onClick={closeMenu}>
                 Online Compiler
               </Link>
-              <Link href="/portfolio" className="home-v2-nav-link" onClick={closeMenu}>
+              <Link href={branchHref("/portfolio")} className="home-v2-nav-link" onClick={closeMenu}>
                 Portfolio
               </Link>
-              <Link href="/contact-us" className="home-v2-nav-link" onClick={closeMenu}>
+              <Link href={branchHref("/contact-us")} className="home-v2-nav-link" onClick={closeMenu}>
                 Contact Us
               </Link>
             </div>
@@ -211,6 +223,9 @@ export default function HomeV2Navbar() {
         isSelectMode={true}
         useCourseEnquiryApi={true}
         leadPlace="Home V2 navbar — Book a demo"
+        thankYouUrl={
+          branchSlug ? `/thankyou/${branchSlug}` : "/thankyou"
+        }
         extraOptions={[
           "Python with AI",
           "Full Stack Development",

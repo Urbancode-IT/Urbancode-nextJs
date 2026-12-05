@@ -6,14 +6,14 @@ export const homeFaqs = [
     question:
       "Why choose Urbancode as an IT training institute in Chennai with placement assistance?",
     answer:
-      "[Urbancode Edutech](/) offers industry-aligned curricula, working-professional mentors, live project learning, and career support from campuses in Velachery and Pallikaranai, Chennai, Tirunelveli, and live online across Tamil Nadu. Learners get placement assistance, technical mock interviews, and hiring guidance across Full Stack, AI, Data Engineering, Cloud DevOps, and Software Testing.",
+      "[Urbancode Edutech](/) offers industry-aligned curricula, working-professional mentors, practical project learning, and career support from campuses in Velachery and Pallikaranai, Chennai, Tirunelveli, and live online across Tamil Nadu. Learners can access placement assistance, technical mock interviews, hiring guidance, and Tamil and English mentoring based on batch availability.",
     highlight: true,
   },
   {
     question:
       "Does Urbancode offer both IT and non-IT courses in Chennai with online and classroom options?",
     answer:
-      "Yes. [Urbancode Edutech](/) offers IT programmes such as Full Stack, AI, Data Analytics, Data Engineering, Software Testing, and Cloud DevOps alongside non-IT options including UI/UX Design, Digital Marketing, Medical Coding, Spoken English, and [IELTS / PTE](/study-abroad#english-proficiency) coaching. Learn live online or in classrooms at Velachery, Pallikaranai, and Tirunelveli with Tamil and English mentoring based on batch availability. Explore [course categories](/courses-categories) or [book a demo](/book-demo).",
+      "Yes. [Urbancode Edutech](/) offers IT programmes such as Full Stack, AI, Data Analytics, Data Engineering, Software Testing, and Cloud DevOps alongside non-IT options including UI/UX Design, Digital Marketing, Medical Coding, Spoken English, and [IELTS / PTE](/study-abroad#english-proficiency) coaching. Courses include practical project work, and learners can access placement assistance and Tamil and English mentoring based on batch availability. Learn live online or in classrooms at Velachery, Pallikaranai, and Tirunelveli. Explore [course categories](/courses-categories) or [book a demo](/book-demo).",
     highlight: true,
   },
   {

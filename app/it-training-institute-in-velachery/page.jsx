@@ -1,10 +1,11 @@
 import SeoLandingPage from "@/app/components/common/SeoLandingPage";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
+import { getCourseBranchPath } from "@/lib/branchSeo.mjs";
 
 const URL = `${SITE_URL}/it-training-institute-in-velachery`;
 
 export const metadata = {
-  title: "IT Training Institute in Velachery, Chennai | Urbancode Edutech",
+  title: "IT Training Institute in Velachery | Urbancode Edutech",
   description:
     "Looking for a practical IT training institute in Velachery, Chennai? Join Urbancode near Phoenix Marketcity & Guru Nanak College for Full Stack, Generative AI, Data Analytics, AWS DevOps & Study Abroad counselling.",
   keywords: [
@@ -16,7 +17,7 @@ export const metadata = {
   ],
   alternates: { canonical: URL },
   openGraph: {
-    title: "IT Training Institute in Velachery, Chennai | Urbancode",
+    title: "IT Training Institute in Velachery | Urbancode",
     description:
       "Classroom IT & AI training + Study Abroad counselling at our Velachery, Chennai campus near Phoenix Marketcity.",
     url: URL,
@@ -47,8 +48,9 @@ export default function VelacheryTrainingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SeoLandingPage
-        eyebrow="Velachery Main Campus · Chennai"
-        h1="IT & Software Training Institute in Velachery, Chennai"
+        branchSlug="velachery"
+        eyebrow="Velachery Main Campus"
+        h1="IT & Software Training Institute in Velachery"
         subtitle="Master job-ready Full Stack Development, Generative AI, Data Analytics, Software Testing and Cloud DevOps with bilingual Tamil & English mentorship at our Velachery campus near Phoenix Marketcity and Guru Nanak College—plus dedicated Study Abroad & IELTS counselling under one roof."
         primaryCtaLabel="Book Free Velachery Demo Class"
         leadPlace="SEO Landing — Velachery Campus"
@@ -68,11 +70,11 @@ export default function VelacheryTrainingPage() {
           { title: "Real Project & GitHub Portfolio", desc: "Graduate with deployable industry projects, resume optimization and structured mock technical rounds." },
         ]}
         featuredCourses={[
-          { title: "Generative AI Training in Chennai", tag: "Trending AI", desc: "LLMs, Prompt Engineering, LangChain agents and RAG project deployment.", href: "/generative-ai-training-in-chennai", crmName: "GEN AI" },
-          { title: "MERN Stack Development Training in Chennai", tag: "Job Guarantee Track", desc: "MongoDB, Express, React and Node.js full stack apps with placement support.", href: "/mern-stack-training-in-chennai", crmName: "MERN" },
-          { title: "Data Analytics Training in Chennai", tag: "High Demand", desc: "Advanced Excel, SQL, Power BI, Tableau and Python business analytics.", href: "/data-analytics-training-in-chennai", crmName: "Data Analytics" },
-          { title: "Automation Testing Training in Chennai", tag: "QA Career", desc: "Selenium Java, Playwright TypeScript, Postman API and CI/CD pipelines.", href: "/automation-testing-training-in-chennai", crmName: "Playwright" },
-          { title: "AWS & DevOps Training in Chennai", tag: "Cloud Track", desc: "AWS cloud labs, Docker, Kubernetes, Jenkins and Terraform automation.", href: "/aws-devops-training-in-chennai", crmName: "AWS" },
+          { title: "Generative AI Training in Velachery", tag: "Trending AI", desc: "LLMs, Prompt Engineering, LangChain agents and RAG project deployment.", href: getCourseBranchPath("generative-ai-training-in-chennai", "velachery"), crmName: "GEN AI" },
+          { title: "MERN Stack Development Training in Velachery", tag: "Job Guarantee Track", desc: "MongoDB, Express, React and Node.js full stack apps with placement support.", href: getCourseBranchPath("mern-stack-training-in-chennai", "velachery"), crmName: "MERN" },
+          { title: "Data Analytics Training in Velachery", tag: "High Demand", desc: "Advanced Excel, SQL, Power BI, Tableau and Python business analytics.", href: getCourseBranchPath("data-analytics-training-in-chennai", "velachery"), crmName: "Data Analytics" },
+          { title: "Automation Testing Training in Velachery", tag: "QA Career", desc: "Selenium Java, Playwright TypeScript, Postman API and CI/CD pipelines.", href: getCourseBranchPath("automation-testing-training-in-chennai", "velachery"), crmName: "Playwright" },
+          { title: "AWS & DevOps Training in Velachery", tag: "Cloud Track", desc: "AWS cloud labs, Docker, Kubernetes, Jenkins and Terraform automation.", href: getCourseBranchPath("aws-devops-training-in-chennai", "velachery"), crmName: "AWS" },
           { title: "IELTS Coaching in Velachery", tag: "Study Abroad", desc: "Structured Listening, Reading, Writing and Speaking prep with overseas university guidance.", href: "/ielts-coaching-in-chennai", crmName: "IELTS" },
         ]}
         faqs={[
