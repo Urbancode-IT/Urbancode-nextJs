@@ -438,54 +438,70 @@ export default function CollegeProgramsClient() {
 
       {/* Training highlights — Figma Rectangle 4633 curve and folder cards */}
       <section className="cp-highlights" aria-label="Training highlights">
-        <div className="cp-hl-stage">
-          <svg className="cp-hl-shape" viewBox="0 0 1744 963" aria-hidden="true">
-            <path
-              d="M0 73.8894C678.567 -25.3552 1060.89 -23.9017 1744 73.8894L1744 963C1058.68 871.769 677.336 870.378 0 963L0 73.8894Z"
-              fill="rgba(221, 195, 249, 0.18)"
-            />
-          </svg>
-          <h2>Training highlights</h2>
-          {trainingHighlights.map((item) => (
-            <article key={item.step} className="cp-hl-item">
-              <div className="cp-hl-band" style={{ top: item.rowY }} />
-              <div
-                className="cp-hl-folder"
-                style={{
-                  left: item.folderX,
-                  top: item.folderY,
-                  "--cp-hl-color": item.color,
-                  "--cp-hl-color-end": item.colorEnd,
-                }}
-              >
-                <div className="cp-hl-tab" />
-                <div className="cp-hl-folder-body">
-                  <div className="cp-hl-folder-top">
-                    <span className="cp-hl-step-label">STEP</span>
-                    <span className="cp-hl-step-num">{item.step}</span>
-                  </div>
-                  <div className="cp-hl-progress">
-                    <span className="cp-hl-pct">{item.progress}%</span>
-                    <div className="cp-hl-bar" aria-hidden="true">
-                      <span style={{ width: item.fill }} />
+        <div className="cp-hl-fit">
+          <div className="cp-hl-stage">
+            <svg className="cp-hl-shape" viewBox="0 0 1744 963" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M0 73.8894C678.567 -25.3552 1060.89 -23.9017 1744 73.8894L1744 963C1058.68 871.769 677.336 870.378 0 963L0 73.8894Z"
+                fill="rgba(221, 195, 249, 0.18)"
+              />
+            </svg>
+            <h2>Training highlights</h2>
+            <div className="cp-hl-list">
+              {trainingHighlights.map((item) => (
+                <article
+                  key={item.step}
+                  className="cp-hl-item"
+                  style={{
+                    "--hl-row-y": `${item.rowY}px`,
+                    "--hl-folder-x": `${item.folderX}px`,
+                    "--hl-folder-y": `${item.folderY}px`,
+                    "--hl-icon-x": `${item.iconX}px`,
+                    "--hl-icon-y": `${item.iconY}px`,
+                    "--hl-title-x": `${item.titleX}px`,
+                    "--hl-title-y": `${item.titleY}px`,
+                    "--hl-title-w": `${item.titleW}px`,
+                    "--hl-desc-x": `${item.descX}px`,
+                    "--hl-desc-y": `${item.descY}px`,
+                    "--hl-desc-w": `${item.descW}px`,
+                    "--hl-title-color": item.titleColor,
+                    "--cp-hl-color": item.color,
+                    "--cp-hl-color-end": item.colorEnd,
+                  }}
+                >
+                  <div className="cp-hl-band" />
+                  <div className="cp-hl-folder-slot">
+                    <div className="cp-hl-folder">
+                      <div className="cp-hl-tab" />
+                      <div className="cp-hl-folder-body">
+                        <div className="cp-hl-folder-top">
+                          <span className="cp-hl-step-label">STEP</span>
+                          <span className="cp-hl-step-num">{item.step}</span>
+                        </div>
+                        <div className="cp-hl-progress">
+                          <span className="cp-hl-pct">{item.progress}%</span>
+                          <div className="cp-hl-bar" aria-hidden="true">
+                            <span style={{ width: item.fill }} />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <img
-                className="cp-hl-icon"
-                src={`/images/college-programs/highlights/${item.icon}.svg`}
-                alt=""
-                width={39}
-                height={39}
-                style={{ left: item.iconX, top: item.iconY }}
-              />
-              <h3 style={{ left: item.titleX, top: item.titleY, width: item.titleW, color: item.titleColor }}>
-                {item.title}
-              </h3>
-              <p style={{ left: item.descX, top: item.descY, width: item.descW }}>{item.description}</p>
-            </article>
-          ))}
+                  <div className="cp-hl-copy">
+                    <img
+                      className="cp-hl-icon"
+                      src={`/images/college-programs/highlights/${item.icon}.svg`}
+                      alt=""
+                      width={39}
+                      height={39}
+                    />
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
