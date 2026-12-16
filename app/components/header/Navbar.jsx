@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import './Navbar.css';
 import FloatingWidgets from '../FloatingWidgets';
 import { FiPhoneCall } from 'react-icons/fi';
@@ -30,7 +30,6 @@ export default function Navbar() {
   const navRef = useRef(null);
   const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
   const pathname = usePathname();
-  const router = useRouter();
 
   const handleLinkClick = () => {
     setIsOpen(false);
@@ -40,12 +39,6 @@ export default function Navbar() {
     e.preventDefault();
     navigateToStudyAbroad('/study-abroad');
     setIsOpen(false);
-  };
-
-  const handleKidsSpaceClick = (e) => {
-    e.preventDefault();
-    handleLinkClick();
-    router.push('/kids-courses');
   };
 
   // Toggle scrolled on the DOM node (not React state) so SSR/client className always match
@@ -144,7 +137,6 @@ export default function Navbar() {
                   data-flight-origin
                 />
               </Link>
-              <Link href="/kids-courses" onClick={handleKidsSpaceClick}>Kids space</Link>
               <Link
                 href="/compiler"
                 onClick={handleLinkClick}
@@ -165,6 +157,8 @@ export default function Navbar() {
                   />
                 </svg>
               </Link>
+              <Link href="/kids-courses" onClick={handleLinkClick}>Kids space</Link>
+              <Link href="/college-programs" onClick={handleLinkClick}>College Programs</Link>
               <Link href="/portfolio" onClick={handleLinkClick}>Portfolio</Link>
               <Link href="/contact-us" onClick={handleLinkClick}>Contact us</Link>
             </div>

@@ -44,6 +44,13 @@
   /* Do NOT use transform/isolation — they break backdrop-filter */
 }
 
+/* Homepage: transparent bar over campus hero until scroll */
+.home-v2-nav.is-home-hero:not(.is-scrolled):not(.is-menu-open) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .home-v2-nav.is-scrolled {
   background: rgba(244, 251, 248, 0.55);
   backdrop-filter: blur(12px) saturate(1.1);

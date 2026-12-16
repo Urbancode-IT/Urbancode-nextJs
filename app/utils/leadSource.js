@@ -22,6 +22,14 @@ export function pageSectionFromUrl(href) {
       '/english-proficiency': 'English proficiency page',
       '/study-abroad': 'Study abroad page',
       '/kids-courses': 'Kids courses page',
+      '/college-programs': 'College Programs page',
+      '/college-programs/1-day-bootcamp': '1-Day Bootcamp page',
+      '/college-programs/2-day-bootcamp': '2-Day Bootcamp page',
+      '/college-programs/1-week-workshop': '1-Week Workshop page',
+      '/college-programs/1-month-developer-program': '1-Month Developer Program page',
+      '/college-programs/3-month-full-stack': '3-Month Full Stack page',
+      '/college-programs/6-month-ai-product': '6-Month AI Product page',
+      '/college-programs/1-year-placement-program': '1-Year Placement Program page',
       '/portfolio': 'Portfolio page',
     };
     if (named[path]) return named[path];

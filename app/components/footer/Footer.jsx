@@ -78,10 +78,11 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Kids Courses */}
+          {/* Kidspace */}
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
-            <h4>Kids Courses</h4>
+            <h4>Kidspace</h4>
             <ul className="list-unstyled">
+              <li><Link href={branchHref("/kids-courses")}> All Courses</Link></li>
               <li><Link href={branchHref("/python-core-kids-training-in-chennai")}> Core Python</Link></li>
               <li><Link href={branchHref("/ai-and-ml-kids-training-in-chennai")}> AI & ML</Link></li>
               <li><Link href={branchHref("/junior-web-development-kids-training-in-chennai")}> Web Dev</Link></li>
@@ -90,7 +91,17 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Career + Study Abroad: stacked on mobile (right of Kids), side-by-side on desktop */}
+          {/* College Programs */}
+          <div className="col-6 col-md-6 col-lg-auto col-xl-auto">
+            <h4>College Programs</h4>
+            <ul className="list-unstyled">
+              <li><Link href={branchHref("/college-programs")}> All Programs</Link></li>
+              <li><Link href={branchHref("/college-programs/1-day-bootcamp")}> 1-Day Bootcamp</Link></li>
+              <li><Link href={branchHref("/college-programs#college-contact")}> Request a Call</Link></li>
+            </ul>
+          </div>
+
+          {/* Career + Study Abroad */}
           <div className="col-6 col-md-6 col-lg-auto col-xl-auto footer-career-study">
             <div className="footer-career-study-block">
               <h4>Career</h4>
