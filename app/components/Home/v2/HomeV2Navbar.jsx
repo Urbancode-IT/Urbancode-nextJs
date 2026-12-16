@@ -87,7 +87,7 @@ export default function HomeV2Navbar() {
     };
   }, [pathname, syncScrollState]);
 
-  const isCollegeProgramsPage = pathname === "/college-programs";
+  const isCollegeProgramsPage = Boolean(pathname?.startsWith("/college-programs"));
   /* Figma CLG PROGRAM uses a solid white nav — not the transparent home hero bar */
   const isHomeHero =
     pathname === "/" ||
@@ -159,15 +159,24 @@ export default function HomeV2Navbar() {
                   />
                 </span>
               </Link>
-              <Link href={branchHref("/kids-courses")} className="home-v2-nav-link" onClick={closeMenu}>
-                Kids Space
-              </Link>
+              {isCollegeProgramsPage && (
+                <Link href={branchHref("/kids-courses")} className="home-v2-nav-link" onClick={closeMenu}>
+                  Kids Space
+                </Link>
+              )}
+              {!isCollegeProgramsPage && (
+                <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
+                  College Programs
+                </Link>
+              )}
               <Link href={branchHref("/compiler")} className="home-v2-nav-link" onClick={closeMenu}>
                 Online Compiler
               </Link>
-              <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
-                College Programs
-              </Link>
+              {isCollegeProgramsPage && (
+                <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
+                  College Programs
+                </Link>
+              )}
               <Link href={branchHref("/portfolio")} className="home-v2-nav-link" onClick={closeMenu}>
                 Portfolio
               </Link>

@@ -17,6 +17,9 @@ import {
   trainers,
   trainingHighlights,
 } from "./data";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/space-grotesk/700.css";
 import "./college-programs.css";
 
 const collegeContactSchema = z.object({
@@ -90,50 +93,6 @@ function CheckIcon() {
   );
 }
 
-function HighlightIcon({ type }) {
-  if (type === "code") {
-    return <span className="cp-hl-glyph">&lt;/&gt;</span>;
-  }
-  if (type === "chip") {
-    return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.8" />
-        <path
-          d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-  if (type === "interview") {
-    return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M4 6h12a2 2 0 012 2v6a2 2 0 01-2 2H9l-5 4V8a2 2 0 012-2z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-        />
-        <path
-          d="M9 11l1.5 1.5L14 9"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-    </svg>
-  );
-}
-
 function ProgramCard({ program }) {
   const isLink = program.href?.startsWith("/");
   const isWide = program.size === "wide";
@@ -141,11 +100,20 @@ function ProgramCard({ program }) {
   const style = {
     "--cp-card-bg": program.color,
     "--cp-card-ink": program.ink || "#3b2766",
+    "--cp-card-from": program.from || program.color,
+    "--cp-card-to": program.to || program.color,
   };
   const durationParts = String(program.duration || "").match(/^(\d+)\s+(.+)$/);
 
   const inner = (
     <>
+      {!isWide ? (
+        <>
+          <span className="cp-card-ring cp-card-ring--outer" aria-hidden="true" />
+          <span className="cp-card-ring cp-card-ring--inner" aria-hidden="true" />
+          <span className="cp-card-blob" aria-hidden="true" />
+        </>
+      ) : null}
       <div className="cp-program-card-top">
         {program.tag ? <span className="cp-program-tag">{program.tag}</span> : <span />}
         <span className="cp-program-arrow" aria-hidden="true">
@@ -320,7 +288,8 @@ function CollegeContactForm() {
         id="cp-email"
         type="email"
         className="cp-contact-input"
-        placeholder=" "
+        placeholder="Email"
+        aria-label="Email"
         {...register("email")}
       />
       {errors.email && (
@@ -365,6 +334,7 @@ export default function CollegeProgramsClient() {
           priority
           className="cp-hero-img"
           sizes="100vw"
+          quality={90}
         />
         <div className="cp-hero-overlay" />
         <div className="cp-hero-content">
@@ -372,7 +342,14 @@ export default function CollegeProgramsClient() {
             <span className="cp-hero-line">Empowering students through</span>
             <span className="cp-hero-line">Industry-Ready skills</span>
           </h1>
-          <p className="cp-hero-sub">{collegeHero.subtitle}</p>
+          <p className="cp-hero-sub">
+            <span className="cp-hero-sub-line">
+              UrbanCode helps college students build practical skills through hands-on workshops, bootcamps, and
+            </span>
+            <span className="cp-hero-sub-line">
+              industry-focused training programs designed around real-world learning.
+            </span>
+          </p>
         </div>
       </section>
 
@@ -401,8 +378,13 @@ export default function CollegeProgramsClient() {
             style={{
               "--cp-card-bg": placementBanner.color,
               "--cp-card-ink": placementBanner.ink || "#164a5c",
+              "--cp-card-from": placementBanner.from || placementBanner.color,
+              "--cp-card-to": placementBanner.to || placementBanner.color,
             }}
           >
+            <span className="cp-program-arrow cp-placement-top-arrow" aria-hidden="true">
+              <ArrowIcon diagonal />
+            </span>
             <div className="cp-placement-left">
               <DurationText value={placementBanner.duration} />
               <h3 className="cp-program-title">{placementBanner.title}</h3>
@@ -410,9 +392,11 @@ export default function CollegeProgramsClient() {
                 <p className="cp-placement-sub">{placementBanner.subtitle}</p>
               ) : null}
             </div>
-            <span className="cp-placement-cta">
-              {placementBanner.cta}
-              <ArrowIcon diagonal />
+            <span className="cp-placement-actions">
+              <span className="cp-placement-cta">{placementBanner.cta}</span>
+              <span className="cp-placement-arrow" aria-hidden="true">
+                <ArrowIcon diagonal />
+              </span>
             </span>
           </a>
         </div>
@@ -434,17 +418,17 @@ export default function CollegeProgramsClient() {
                       alt={trainer.name}
                       fill
                       className="cp-trainer-photo"
-                      sizes="(max-width: 640px) 45vw, (max-width: 1100px) 30vw, 240px"
-                      priority={index < 2}
+                      style={{ objectPosition: trainer.position || "center 12%" }}
+                      sizes="(max-width: 640px) 580px, (max-width: 1100px) 720px, 640px"
+                      quality={90}
+                      priority
                     />
                   </div>
-                  <div className="cp-trainer-meta">
-                    <div className="cp-trainer-glass">
-                      <h3>{trainer.name}</h3>
-                      <p>{trainer.role}</p>
-                    </div>
-                    <span className="cp-trainer-exp">{trainer.exp}</span>
+                  <div className="cp-trainer-glass">
+                    <h3>{trainer.name}</h3>
+                    <p>{trainer.role}</p>
                   </div>
+                  {trainer.exp ? <span className="cp-trainer-exp">{trainer.exp}</span> : null}
                 </article>
               ))}
             </div>
@@ -452,118 +436,78 @@ export default function CollegeProgramsClient() {
         </div>
       </section>
 
-      {/* Training highlights — live HTML matching Figma frame */}
+      {/* Training highlights — Figma Rectangle 4633 curve and folder cards */}
       <section className="cp-highlights" aria-label="Training highlights">
-        <div className="cp-hl-curve cp-hl-curve--top" aria-hidden="true">
-          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <path d="M0 120 C360 10 1080 10 1440 120 L1440 120 L0 120 Z" fill="#f4eefb" />
+        <div className="cp-hl-stage">
+          <svg className="cp-hl-shape" viewBox="0 0 1744 963" aria-hidden="true">
+            <path
+              d="M0 73.8894C678.567 -25.3552 1060.89 -23.9017 1744 73.8894L1744 963C1058.68 871.769 677.336 870.378 0 963L0 73.8894Z"
+              fill="rgba(221, 195, 249, 0.18)"
+            />
           </svg>
-        </div>
-        <div className="cp-container">
-          <div className="cp-highlights-panel">
-            <h2>Training highlights</h2>
-            <div className="cp-highlights-stack">
-              {trainingHighlights.map((item) => (
-                <article
-                  key={item.step}
-                  className="cp-hl-row"
-                  style={{
-                    "--cp-hl-color": item.color,
-                    "--cp-hl-title": item.titleColor,
-                    "--cp-hl-shift": `${item.offset || 0}px`,
-                  }}
-                >
-                  <div className="cp-hl-folder">
-                    <svg
-                      className="cp-hl-folder-shape"
-                      viewBox="0 0 176 132"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient
-                          id={`cp-hl-grad-${item.step}`}
-                          x1="8%"
-                          y1="0%"
-                          x2="92%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style={{ stopColor: item.color, stopOpacity: 1 }} />
-                          <stop offset="52%" style={{ stopColor: item.color, stopOpacity: 1 }} />
-                          <stop offset="100%" style={{ stopColor: item.color, stopOpacity: 0.86 }} />
-                        </linearGradient>
-                      </defs>
-                      {/* Tab + concave fillet into body (Figma folder) */}
-                      <path
-                        fill={`url(#cp-hl-grad-${item.step})`}
-                        d="M16 28
-                           H52
-                           C58 28 61 30 63 34
-                           L71 48
-                           C73 52 77 54 83 54
-                           H160
-                           C168 54 172 58 172 66
-                           V118
-                           C172 126 168 130 160 130
-                           H16
-                           C8 130 4 126 4 118
-                           V36
-                           C4 30 8 28 16 28
-                           Z"
-                      />
-                    </svg>
-                    <div className="cp-hl-folder-body">
-                      <div className="cp-hl-folder-top">
-                        <span className="cp-hl-step-label">STEP</span>
-                        <span className="cp-hl-step-num">{item.step}</span>
-                      </div>
-                      <div className="cp-hl-progress">
-                        <span className="cp-hl-pct">{item.progress}%</span>
-                        <div className="cp-hl-bar" aria-hidden="true">
-                          <span style={{ width: `${item.progress}%` }} />
-                        </div>
-                      </div>
+          <h2>Training highlights</h2>
+          {trainingHighlights.map((item) => (
+            <article key={item.step} className="cp-hl-item">
+              <div className="cp-hl-band" style={{ top: item.rowY }} />
+              <div
+                className="cp-hl-folder"
+                style={{
+                  left: item.folderX,
+                  top: item.folderY,
+                  "--cp-hl-color": item.color,
+                  "--cp-hl-color-end": item.colorEnd,
+                }}
+              >
+                <div className="cp-hl-tab" />
+                <div className="cp-hl-folder-body">
+                  <div className="cp-hl-folder-top">
+                    <span className="cp-hl-step-label">STEP</span>
+                    <span className="cp-hl-step-num">{item.step}</span>
+                  </div>
+                  <div className="cp-hl-progress">
+                    <span className="cp-hl-pct">{item.progress}%</span>
+                    <div className="cp-hl-bar" aria-hidden="true">
+                      <span style={{ width: item.fill }} />
                     </div>
                   </div>
-                  <div className="cp-hl-copy">
-                    <div className="cp-hl-title-row">
-                      <span className="cp-hl-icon">
-                        <HighlightIcon type={item.icon} />
-                      </span>
-                      <h3>{item.title}</h3>
-                    </div>
-                    <p>{item.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="cp-hl-curve cp-hl-curve--bottom" aria-hidden="true">
-          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <path d="M0 0 C360 110 1080 110 1440 0 L1440 120 L0 120 Z" fill="#ffffff" />
-          </svg>
+                </div>
+              </div>
+              <img
+                className="cp-hl-icon"
+                src={`/images/college-programs/highlights/${item.icon}.svg`}
+                alt=""
+                width={39}
+                height={39}
+                style={{ left: item.iconX, top: item.iconY }}
+              />
+              <h3 style={{ left: item.titleX, top: item.titleY, width: item.titleW, color: item.titleColor }}>
+                {item.title}
+              </h3>
+              <p style={{ left: item.descX, top: item.descY, width: item.descW }}>{item.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="cp-contact" id="college-contact">
-        <div className="cp-container">
+        <div className="cp-contact-stage">
           <div className="cp-contact-panel">
             <div className="cp-contact-visual">
               <Image
-                src="/images/college-programs/contact-students.png"
+                src="/images/college-programs/figma-contact.jpg"
                 alt="Students in a classroom"
                 fill
                 className="cp-contact-photo"
-                sizes="(max-width: 900px) 100vw, 700px"
+                sizes="(max-width: 900px) 100vw, 513px"
+                quality={90}
+                priority
               />
               <div className="cp-contact-visual-fade" aria-hidden="true" />
-              <h2 className="cp-contact-headline">
-                <span>Let us train</span>
-                <br />
-                your students.
-              </h2>
             </div>
+            <h2 className="cp-contact-headline">
+              <span>Let us train</span>
+              your students .
+            </h2>
             <div className="cp-contact-right">
               <h2>Contact us now !</h2>
               <CollegeContactForm />
@@ -571,6 +515,57 @@ export default function CollegeProgramsClient() {
           </div>
         </div>
       </section>
+
+      <footer className="cp-footer">
+        <div className="cp-footer-top">
+          <div>
+            <Image
+              src="/images/home/logo.png"
+              alt="Urbancode"
+              width={172}
+              height={38}
+              className="cp-footer-logo"
+            />
+            <div className="cp-footer-socials">
+              <a href="https://x.com/urbancode_edutech" target="_blank" rel="noopener noreferrer" aria-label="Urbancode on X">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61563183054002" target="_blank" rel="noopener noreferrer" aria-label="Urbancode on Facebook">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/urbancode_edutech/" target="_blank" rel="noopener noreferrer" aria-label="Urbancode on Instagram">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+                  <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/company/urbanc0de" target="_blank" rel="noopener noreferrer" aria-label="Urbancode on LinkedIn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.5 9H4V20h2.5V9zM5.2 4C4.3 4 3.6 4.7 3.6 5.6S4.3 7.2 5.2 7.2 6.8 6.5 6.8 5.6 6.1 4 5.2 4zM20 20h-2.5v-5.6c0-1.6-.6-2.6-2-2.6-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V20H11V9h2.4v1.5c.4-.7 1.3-1.8 3.2-1.8 2.3 0 4 1.5 4 4.8V20z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p className="cp-footer-tagline">
+              We design powerful digital experiences. From responsive websites to intuitive mobile apps, we turn your ideas into products that grow your business.
+            </p>
+            <Link href="/courses-categories" className="cp-footer-cta">
+              Explore Our Services
+            </Link>
+          </div>
+        </div>
+        <div className="cp-footer-bottom">
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <p>© 2026 Urbancode. All rights reserved.</p>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -30,6 +30,11 @@ export function pageSectionFromUrl(href) {
       '/college-programs/3-month-full-stack': '3-Month Full Stack page',
       '/college-programs/6-month-ai-product': '6-Month AI Product page',
       '/college-programs/1-year-placement-program': '1-Year Placement Program page',
+      '/college-programs/1-month-placement-curriculum': '1-Month Placement Training Curriculum page',
+      '/college-programs/1-month-placement-curriculum/coding-problems': '100 Coding Problems page',
+      '/college-programs/1-month-placement-curriculum/aptitude': '100 Aptitude Questions page',
+      '/college-programs/1-month-placement-curriculum/technical-interview': '100 Technical Interview Questions page',
+      '/college-programs/1-month-placement-curriculum/student-outcomes': 'Student Outcomes page',
       '/portfolio': 'Portfolio page',
     };
     if (named[path]) return named[path];

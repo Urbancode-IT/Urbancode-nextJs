@@ -157,7 +157,6 @@ export default function Navbar() {
                   />
                 </svg>
               </Link>
-              <Link href="/kids-courses" onClick={handleLinkClick}>Kids space</Link>
               <Link href="/college-programs" onClick={handleLinkClick}>College Programs</Link>
               <Link href="/portfolio" onClick={handleLinkClick}>Portfolio</Link>
               <Link href="/contact-us" onClick={handleLinkClick}>Contact us</Link>

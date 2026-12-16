@@ -1,7 +1,31 @@
 /* ================================================================
    FONT — Inter is self-hosted via @fontsource-variable/inter
    (imported in layout.js; no Google Fonts fetch at build time)
+   Satoshi is self-hosted so page CSS @import rules cannot drop it.
    ================================================================ */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   /* Font stack */
   --font-inter: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;

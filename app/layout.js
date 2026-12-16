@@ -57,6 +57,20 @@ export default function RootLayout({ children }) {
       <head>
         {/* Viewport comes from `export const viewport` only — duplicate meta tags hurt Lighthouse */}
         <link rel="dns-prefetch" href="https://uc-chatbot.netlify.app" />
+        <link
+          rel="preload"
+          href="/fonts/satoshi/Satoshi-Medium.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/satoshi/Satoshi-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
 
         {/*
           Google Tag Manager — one plain script in <head> only.

@@ -15,7 +15,18 @@ function Footer() {
   const branchSlug = getBranchSlugFromPath(pathname);
   const branchHref = (href) => getBranchAwarePath(href, branchSlug);
 
-  if (isFeedbackPage) return null;
+  const hideCollegeCurriculumFooter =
+    pathname === "/college-programs/1-month-placement-curriculum" ||
+    Boolean(pathname?.startsWith("/college-programs/1-month-placement-curriculum/"));
+
+  if (
+    isFeedbackPage ||
+    pathname === "/college-programs" ||
+    hideCollegeCurriculumFooter ||
+    Boolean(pathname?.startsWith("/college-programs/"))
+  ) {
+    return null;
+  }
 
   return (
     <footer className="footer">
@@ -60,6 +71,7 @@ function Footer() {
               <li><Link href={branchHref("/about-us")}> About Us</Link></li>
               <li><Link href={branchHref("/contact-us")}> Contact Us</Link></li>
               <li><Link href={branchHref("/portfolio")}> Portfolio</Link></li>
+              <li><Link href={branchHref("/kids-courses")}> Kids Space</Link></li>
               <li><Link href={branchHref("/blogs")}>Blogs</Link></li>
             </ul>
           </div>
