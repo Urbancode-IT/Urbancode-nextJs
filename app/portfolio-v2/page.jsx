@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
 export default function PortfolioV2Page() {
-  redirect("/portfolio");
+  redirect("/software-solutions");
 }
 

@@ -71,6 +71,7 @@ const LABEL_MAP = {
   "sap-abap": "SAP ABAP",
   "microsoft-azure": "Microsoft Azure",
   "data-engineering-with-gcp": "GCP Data Engineering",
+  snowflake: "Snowflake",
   "core-python": "Python",
   "core-java": "Java",
   cybersecurity: "Cybersecurity",

@@ -87,7 +87,6 @@ export default function HomeV2Navbar() {
     };
   }, [pathname, syncScrollState]);
 
-  const isCollegeProgramsPage = Boolean(pathname?.startsWith("/college-programs"));
   /* Figma CLG PROGRAM uses a solid white nav — not the transparent home hero bar */
   const isHomeHero =
     pathname === "/" ||
@@ -113,29 +112,27 @@ export default function HomeV2Navbar() {
 
           <div className={`home-v2-nav-right${isOpen ? " is-open" : ""}`}>
             <div className="home-v2-nav-links">
-              {/* College Programs Figma bar has no phone link */}
-              {!isCollegeProgramsPage &&
-                (pathname?.startsWith("/study-abroad") ? (
-                  <a
-                    href="/study-abroad-redirect?type=call"
-                    className="home-v2-nav-link home-v2-nav-phone gtm-phone-call"
-                    data-gtm-label="header_phone_click"
-                    onClick={closeMenu}
-                  >
-                    <FiPhoneCall className="home-v2-nav-phone-icon" aria-hidden="true" />
-                    +91 8598095980
-                  </a>
-                ) : (
-                  <a
-                    href={`tel:${phoneHref}`}
-                    className="home-v2-nav-link home-v2-nav-phone gtm-phone-call"
-                    data-gtm-label="header_phone_click"
-                    onClick={closeMenu}
-                  >
-                    <FiPhoneCall className="home-v2-nav-phone-icon" aria-hidden="true" />
-                    {phoneDisplay}
-                  </a>
-                ))}
+              {pathname?.startsWith("/study-abroad") ? (
+                <a
+                  href="/study-abroad-redirect?type=call"
+                  className="home-v2-nav-link home-v2-nav-phone gtm-phone-call"
+                  data-gtm-label="header_phone_click"
+                  onClick={closeMenu}
+                >
+                  <FiPhoneCall className="home-v2-nav-phone-icon" aria-hidden="true" />
+                  +91 8598095980
+                </a>
+              ) : (
+                <a
+                  href={`tel:${phoneHref}`}
+                  className="home-v2-nav-link home-v2-nav-phone gtm-phone-call"
+                  data-gtm-label="header_phone_click"
+                  onClick={closeMenu}
+                >
+                  <FiPhoneCall className="home-v2-nav-phone-icon" aria-hidden="true" />
+                  {phoneDisplay}
+                </a>
+              )}
               <Link href={branchHref("/courses-categories")} className="home-v2-nav-link" onClick={closeMenu}>
                 Courses
               </Link>
@@ -159,26 +156,14 @@ export default function HomeV2Navbar() {
                   />
                 </span>
               </Link>
-              {isCollegeProgramsPage && (
-                <Link href={branchHref("/kids-courses")} className="home-v2-nav-link" onClick={closeMenu}>
-                  Kids Space
-                </Link>
-              )}
-              {!isCollegeProgramsPage && (
-                <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
-                  College Programs
-                </Link>
-              )}
+              <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
+                College Programs
+              </Link>
               <Link href={branchHref("/compiler")} className="home-v2-nav-link" onClick={closeMenu}>
                 Online Compiler
               </Link>
-              {isCollegeProgramsPage && (
-                <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
-                  College Programs
-                </Link>
-              )}
-              <Link href={branchHref("/portfolio")} className="home-v2-nav-link" onClick={closeMenu}>
-                Portfolio
+              <Link href={branchHref("/software-solutions")} className="home-v2-nav-link" onClick={closeMenu}>
+                Software solutions
               </Link>
               <Link href={branchHref("/contact-us")} className="home-v2-nav-link" onClick={closeMenu}>
                 Contact Us

@@ -6,7 +6,6 @@ import {
   Col,
   Card,
   Button,
-  Form,
   ListGroup
 } from "react-bootstrap";
 import { useRouter } from "next/navigation";
@@ -305,32 +304,28 @@ export default function Courses({
     : categories;
   const locationName = branch?.fullName || "Chennai";
 
+  const normalizedSearch = search.trim().toLowerCase();
   const filteredCourses =
-    search.trim() === ""
+    normalizedSearch === ""
       ? (coursesData[activeCategory]?.courses || []).filter((course) =>
           isAvailableAtBranch(course, activeCategory)
         )
       : allCourses.filter(
         (course) => {
-          const q = search.toLowerCase();
           const disp = getCourseDisplayName(course.title, course.parentCategoryName).toLowerCase();
+          const categoryName = getCategoryDisplayName(course.parentCategoryName).toLowerCase();
           return isAvailableAtBranch(course, course.parentCategoryName) &&
-            (course.title.toLowerCase().includes(q) ||
-              disp.includes(q) ||
-              course.desc.toLowerCase().includes(q));
+            (course.title.toLowerCase().includes(normalizedSearch) ||
+              disp.includes(normalizedSearch) ||
+              categoryName.includes(normalizedSearch) ||
+              course.desc.toLowerCase().includes(normalizedSearch));
         }
       );
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <div className="wrapper pb-5" style={{ paddingTop: 'var(--site-header-height, 72px)' }}>
-      {/* Top Section */}
+      {/* Top hero section — hidden on every course category page
       <div className="container-fluid overall-bg overall-green-bg px-3 px-md-5 course-hero-wrapper">
-        {/* Stars Background */}
         <div className="cosmic-stars">
           {isClient && [...Array(40)].map((_, i) => (
             <div
@@ -403,6 +398,7 @@ export default function Courses({
           </Row>
         </Container>
       </div>
+      */}
 
       {/* Course Section */}
       <div className="container-fluid overall-bg px-3 px-md-5">
@@ -441,21 +437,36 @@ export default function Courses({
 
             {/* Main Content */}
             <Col xs={12} md={9}>
-              {/* Search Bar */}
-              <Form className="mb-4 d-flex flex-column flex-sm-row align-items-center gap-2">
-                <Form.Control
-                  type="text"
-                  placeholder="Search Anything"
+              <form className="course-search mb-4" role="search" onSubmit={(event) => event.preventDefault()}>
+                <label className="course-search-label" htmlFor="internal-course-search">
+                  Search courses or categories
+                </label>
+                <svg className="course-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+                <input
+                  id="internal-course-search"
+                  type="search"
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="rounded-pill search-bar w-100"
+                  placeholder="Search courses or categories"
+                  autoComplete="off"
+                  onChange={(event) => setSearch(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setSearch("");
+                  }}
                 />
-                {search && (
-                  <Button variant="outline-secondary" onClick={() => setSearch("")}>
-                    ✕ Cancel search
-                  </Button>
-                )}
-              </Form>
+                {search ? (
+                  <button type="button" className="course-search-clear" onClick={() => setSearch("")}>
+                    Clear
+                  </button>
+                ) : null}
+              </form>
+              {normalizedSearch ? (
+                <p className="course-search-count" aria-live="polite">
+                  {filteredCourses.length} {filteredCourses.length === 1 ? "course" : "courses"}
+                </p>
+              ) : null}
 
               {/* Courses Grid */}
               <AnimatePresence mode="wait">
@@ -565,7 +576,11 @@ export default function Courses({
                         );
                       })
                     ) : (
-                      <p className="text-muted">No courses found.</p>
+                      <p className="course-search-empty">
+                        {normalizedSearch
+                          ? `No courses or categories match “${search.trim()}”.`
+                          : "No courses found."}
+                      </p>
                     )}
                   </Row>
                 </motion.div>

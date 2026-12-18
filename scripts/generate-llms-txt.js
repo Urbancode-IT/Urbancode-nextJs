@@ -78,7 +78,7 @@ Book a free demo: ${SITE}/book-demo
 - Blogs: ${SITE}/blogs
 - Kids courses: ${SITE}/kids-courses
 - Internship: ${SITE}/internship
-- Portfolio: ${SITE}/portfolio
+- Software solutions: ${SITE}/software-solutions
 - Jobs: ${SITE}/jobs
 - About us: ${SITE}/about-us
 - Contact us: ${SITE}/contact-us
@@ -130,7 +130,7 @@ Urbancode Edutech provides industry-aligned IT training with placement support a
 - ${SITE}/book-demo
 - ${SITE}/about-us
 - ${SITE}/contact-us
-- ${SITE}/portfolio
+- ${SITE}/software-solutions
 - ${SITE}/jobs
 
 ## Courses by category

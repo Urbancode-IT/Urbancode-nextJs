@@ -432,26 +432,32 @@
   }
 }
 
-/* Large laptop — keep Figma 32px gaps, tighten side padding */
-@media (max-width: 1280px) {
+/* Laptop — the Software solutions label needs a tighter row so Book a demo stays on screen */
+@media (max-width: 1400px) {
   .home-v2-nav-inner {
-    padding: 0 48px;
-    gap: 32px;
+    padding: 0 28px;
+    gap: 16px;
+  }
+
+  .home-v2-nav-right,
+  .home-v2-nav-links {
+    gap: 16px;
   }
 }
 
 /* Mid laptop — scale gaps slightly so the row still fits */
 @media (max-width: 1180px) {
   .home-v2-nav-inner {
-    padding: 0 32px;
+    padding: 0 20px;
+    gap: 12px;
   }
 
   .home-v2-nav-right {
-    gap: 24px;
+    gap: 12px;
   }
 
   .home-v2-nav-links {
-    gap: 22px;
+    gap: 12px;
   }
 
   .home-v2-nav-demo {

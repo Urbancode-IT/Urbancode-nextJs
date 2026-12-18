@@ -16,6 +16,13 @@ export const curriculumHero = {
   ],
 };
 
+export const curriculumFooter = {
+  tagline:
+    "A structured, practical, interview-oriented placement program across 30 days. It covers 100 coding problems, 100 aptitude questions, 100 technical questions, and a final mock placement round.",
+  cta: "Explore College Programs",
+  href: "/college-programs",
+};
+
 export const curriculumIntro = {
   lead: "The curriculum develops programming logic, quantitative aptitude and technical interview readiness through structured practice and placement-style assessments.",
   rest: "Coding problems are language-independent and may be practised in C, C++, Java, Python, JavaScript or another college-selected language.",
@@ -53,7 +60,7 @@ export const learnSlides = [
     id: "perform",
     tab: "Perform",
     title: "Perform",
-    body: "Timed tests, debugging drills, output prediction and a full mock placement drive ending with a HR interview round.",
+    body: "Timed tests, debugging drills, output prediction and a full mock placement drive ending with an HR interview round.",
     main: "/images/college-programs/curriculum/laptop.jpg",
     side: "/images/college-programs/curriculum/hero.jpg",
     mainAlt: "Student solving problems on a laptop",

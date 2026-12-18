@@ -73,7 +73,8 @@
 .cur-hero {
   position: relative;
   width: min(1368px, calc(100% - 72px));
-  height: 720px;
+  height: min(720px, calc(100dvh - 96px));
+  min-height: 460px;
   margin: 0 auto;
   border-radius: 28px;
   overflow: hidden;

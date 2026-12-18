@@ -1,8 +1,15 @@
 export { studentOutcomesPath } from "./practiceLibraryData";
 
+export const outcomesFooter = {
+  tagline:
+    "A student is placement-ready after meeting all six completion criteria. The model moves from concept and practice through timed tests, debugging, and the final interview.",
+  cta: "View the Curriculum",
+  href: "/college-programs/1-month-placement-curriculum",
+};
+
 export const outcomesHero = {
   title: "Student Outcomes & Completion Criteria",
-  lead: "Grouped by subtopic and numbered 1–100. Language-independent — practise in any college-selected language.",
+  lead: "Six completion criteria and the Concept to Improve model for students finishing the 1-month placement training curriculum.",
 };
 
 export const completionCriteria = {

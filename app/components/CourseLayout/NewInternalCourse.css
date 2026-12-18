@@ -186,13 +186,7 @@
     justify-content: center;
     gap: 10px;
     padding: 14px 32px;
-    background: linear-gradient(
-        90deg,
-        #036c2d,
-        #17944d,
-        #002a11,
-        #0b0703
-    ) !important;
+    background: linear-gradient(183.92deg, #26c482 3.2%, #0a6b45 139.72%) !important;
     color: #ffffff !important;
     font-family: 'Inter', sans-serif;
     font-size: 16px;
@@ -420,13 +414,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(
-        90deg,
-        #036c2d,
-        #17944d,
-        #002a11,
-        #0b0703
-    ) !important;
+    background: linear-gradient(183.92deg, #26c482 3.2%, #0a6b45 139.72%) !important;
     color: #ffffff;
     border-radius: 16px;
     font-size: 24px;
@@ -544,15 +532,7 @@
 }
 
 .nict-brochure-btn:hover {
-    background: linear-gradient(
-        90deg,
-        #036c2d,
-        #17944d,
-        #002a11,
-        #0b0703,
-        #17944d,
-        #036c2d
-    ) !important;
+    background: linear-gradient(183.92deg, #26c482 3.2%, #0a6b45 139.72%) !important;
     border-color: transparent !important;
     color: #ffffff !important;
     transform: translateY(-2px);

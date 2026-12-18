@@ -1202,70 +1202,6 @@
 }
 .new-portfolio-root .np-contact-submit-btn:hover { background: #4a3518; }
 
-/* ── New Footer ─────────────────────────────────────────────────── */
-.np-footer { background: #f0eeeb; padding: 52px 0 0; }
-.np-footer-top {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px 48px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 40px;
-}
-.np-footer-brand { display: flex; flex-direction: column; gap: 22px; }
-.np-footer-logo  { height: 38px; width: auto; object-fit: contain; }
-.np-footer-socials { display: flex; gap: 8px; }
-.np-footer-soc-btn {
-  width: 36px; height: 36px;
-  border-radius: 9999px;
-  border: 1.5px solid #cbd5e1;
-  background: transparent;
-  color: #334155;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s ease;
-  text-decoration: none;
-}
-.np-footer-soc-btn:hover { background: #334155; color: #fff; border-color: #334155; }
-.np-footer-tagline-col {
-  max-width: 500px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-.np-footer-tagline {
-  font-size: 17px;
-  line-height: 1.6;
-  color: #334155;
-  font-weight: 400;
-}
-.np-footer-tagline-highlight { color: #7C7C7C; }
-.np-footer-cta-btn {
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: 9999px;
-  border: 1.5px solid #334155;
-  color: #334155;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-.np-footer-cta-btn:hover { background: #334155; color: #fff; }
-.np-footer-bottom {
-  border-top: 1px solid #cbd5e1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 24px;
-  background: #f0eeeb;
-}
-.np-footer-copy { font-size: 12px; color: #7C7C7C; margin: 0; text-align: center; }
-.np-footer-bottom-link { font-size: 12px; color: #7C7C7C; text-decoration: none; transition: color 0.2s ease; }
-.np-footer-bottom-link:hover { color: #0f172a; }
-
-
 /* ── Responsive ─────────────────────────────────────────────────── */
 /* Always let grid tracks shrink instead of blowing out their parents */
 .new-portfolio-root .np-works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1364,9 +1300,6 @@
   .new-portfolio-root .np-contact-left-card h2 { font-size: 38px; }
   .new-portfolio-root .np-contact-form-card { padding: 40px 32px 26px; }
 
-  /* Footer */
-  .np-footer-top { flex-direction: column; gap: 28px; }
-  .np-footer-tagline-col { max-width: none; }
 }
 
 /* ── Phones & small tablets ── */
@@ -1489,10 +1422,6 @@
   .new-portfolio-root .np-contact-form-card { padding: 28px 20px 20px; border-radius: 20px; }
   .new-portfolio-root .np-form-group { margin-bottom: 16px; }
 
-  .np-footer { padding-top: 36px; }
-  .np-footer-top { padding: 0 18px 32px; }
-  .np-footer-bottom { flex-direction: column; gap: 8px; padding: 16px 18px; }
-  .np-footer-tagline { font-size: 15px; }
 }
 
 /* ── Small phones ── */

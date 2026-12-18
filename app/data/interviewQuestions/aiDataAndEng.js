@@ -467,6 +467,40 @@ export const AI_DATA_AND_ENG_INTERVIEW_QA = {
       a: "`QUALIFY` filters window function results directly (`QUALIFY ROW_NUMBER() OVER (...) = 1`) in a single readable query block without wrapping an extra subquery around `WHERE rn = 1`.",
     },
   ],
+  snowflake: [
+    {
+      q: "Why does Snowflake separate storage from compute, and what does that change when two teams query the same tables?",
+      a: "Storage holds compressed micro-partitions in cloud object storage, while each virtual warehouse is an independent compute cluster. Two teams can query the same data on separate warehouses without contending for the same CPU, and you can suspend a warehouse without unloading the data.",
+    },
+    {
+      q: "When should you use `COPY INTO` versus Snowpipe?",
+      a: "Use `COPY INTO` for scheduled or operator-run bulk loads from a stage. Use Snowpipe when files arrive continuously and should load automatically after they land in cloud storage, without waiting for the next batch window.",
+    },
+    {
+      q: "What is a micro-partition, and why can a clustering key help a date-filtered dashboard query?",
+      a: "Snowflake stores table data in immutable micro-partitions with min/max metadata. A clustering key organizes values so pruning can skip partitions that cannot match a filter such as `order_date`. That reduces bytes scanned on large analytics tables.",
+    },
+    {
+      q: "Why store IoT JSON in a `VARIANT` column instead of flattening every field on ingest?",
+      a: "`VARIANT` keeps the original semi-structured payload queryable with Snowflake JSON functions while the schema is still changing. You can flatten stable fields into relational columns later, without blocking ingestion of new attributes.",
+    },
+    {
+      q: "What is the difference between scaling a virtual warehouse up and scaling it out?",
+      a: "Scaling up increases the size of a single warehouse (more nodes per cluster) for a heavier query. Scaling out, on multi-cluster warehouses, adds clusters to run more concurrent queries. Size helps one large query; extra clusters help many users at once.",
+    },
+    {
+      q: "How do roles, masking policies, and row access policies differ?",
+      a: "Roles grant privileges on objects such as databases, schemas, and tables. A masking policy changes or hides column values based on the querying role. A row access policy filters which rows a role can see. They stack: a user can have table access and still see masked or filtered data.",
+    },
+    {
+      q: "What can Time Travel recover that Fail-safe is not meant for day-to-day use?",
+      a: "Time Travel lets you query or restore data as of a point within the retention window after an update, delete, or drop. Fail-safe is a further Snowflake-managed recovery period for disaster recovery, not a feature you query yourself for routine undos.",
+    },
+    {
+      q: "How do Streams and Tasks support change data capture and automation?",
+      a: "A stream tracks DML changes on a table since it was last consumed. A task runs SQL on a schedule or after another task. Together they can read the stream on a cadence and merge only new or changed rows into a downstream reporting table.",
+    },
+  ],
   "mongodb-database": [
     {
       q: "Why does `db.orders.find().sort({ createdAt: -1 }).skip(50000).limit(20)` fail with memory errors on large unindexed collections?",

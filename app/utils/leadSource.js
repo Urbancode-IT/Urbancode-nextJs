@@ -35,7 +35,9 @@ export function pageSectionFromUrl(href) {
       '/college-programs/1-month-placement-curriculum/aptitude': '100 Aptitude Questions page',
       '/college-programs/1-month-placement-curriculum/technical-interview': '100 Technical Interview Questions page',
       '/college-programs/1-month-placement-curriculum/student-outcomes': 'Student Outcomes page',
-      '/portfolio': 'Portfolio page',
+      '/software-solutions': 'Software solutions page',
+      '/software': 'Software solutions page',
+      '/portfolio': 'Software solutions page',
     };
     if (named[path]) return named[path];
     const parts = path.split('/').filter(Boolean);

@@ -218,11 +218,29 @@
 
 @media (min-width: 1101px) {
   .cp-programs .cp-container {
-    width: 1217px;
-    margin-left: max(24px, calc((100% - 1216px) / 2));
+    width: min(1217px, calc(100% - 48px));
+    margin-left: auto;
     margin-right: auto;
   }
+}
 
+@media (max-width: 1400px) {
+  .cp-programs-head {
+    gap: clamp(24px, 4vw, 80px);
+  }
+
+  .cp-programs-head h2 {
+    max-width: none;
+    flex: 1 1 320px;
+    font-size: clamp(36px, 3.6vw, 48px);
+    line-height: 1.15;
+  }
+
+  .cp-programs-head p {
+    flex: 1 1 280px;
+    max-width: 420px;
+    padding-top: 8px;
+  }
 }
 
 .cp-programs-head {
@@ -265,18 +283,20 @@
 
 .cp-programs-tall {
   display: grid;
-  grid-template-columns: repeat(4, 286px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
-  width: 1216px;
+  width: 100%;
+  max-width: 1216px;
   margin-bottom: 33px;
   align-items: end;
 }
 
 .cp-programs-wide {
   display: grid;
-  grid-template-columns: repeat(3, 385px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 31px;
-  width: 1217px;
+  width: 100%;
+  max-width: 1217px;
   margin-bottom: 33px;
 }
 
@@ -355,29 +375,32 @@
   color: var(--cp-card-ink);
 }
 
-/* Staggered tall cards — shortest → tallest (Figma 478 / 505 / 564 / 624) */
+/* Staggered tall cards — shortest → tallest (Figma 478 / 505 / 564 / 624).
+   min-height keeps the stagger, and extra lines stay visible on smaller laptops. */
 .cp-program-card--tall {
-  height: 478px;
+  height: auto;
+  min-height: 478px;
 }
 
 .cp-programs-tall .cp-program-card--tall:nth-child(1) {
-  height: 478px;
+  min-height: 478px;
 }
 
 .cp-programs-tall .cp-program-card--tall:nth-child(2) {
-  height: 505px;
+  min-height: 505px;
 }
 
 .cp-programs-tall .cp-program-card--tall:nth-child(3) {
-  height: 564px;
+  min-height: 564px;
 }
 
 .cp-programs-tall .cp-program-card--tall:nth-child(4) {
-  height: 624px;
+  min-height: 624px;
 }
 
 .cp-program-card--wide {
-  height: 256px;
+  height: auto;
+  min-height: 256px;
   padding: 30px 28px 24px;
   border-radius: 19px;
   background: linear-gradient(124.66deg, var(--cp-card-from) 0%, var(--cp-card-to) 100%);
@@ -466,10 +489,10 @@
 .cp-program-duration-num {
   font-family: "Satoshi", sans-serif;
   font-weight: 900;
-  font-size: 112px;
-  letter-spacing: -5.6px;
+  font-size: clamp(72px, 7.2vw, 112px);
+  letter-spacing: -0.05em;
   line-height: 0.8;
-  margin-right: 5.6px;
+  margin-right: 0.05em;
 }
 
 .cp-program-duration-unit {
@@ -578,7 +601,8 @@
   background: linear-gradient(156.04deg, var(--cp-card-from) 0%, var(--cp-card-to) 100%);
   text-decoration: none;
   color: var(--cp-card-ink);
-  height: 256px;
+  height: auto;
+  min-height: 256px;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
   position: relative;
   overflow: hidden;
@@ -686,8 +710,8 @@
 .cp-trainers-panel {
   background: var(--cp-trainer-panel);
   border-radius: 43px;
-  padding: 54px 61px 51px;
-  min-height: 558px;
+  padding: clamp(28px, 3.6vw, 54px) clamp(20px, 4.2vw, 61px) clamp(24px, 3.4vw, 51px);
+  min-height: 0;
   box-sizing: border-box;
 }
 
@@ -703,18 +727,20 @@
 
 .cp-trainers-grid {
   display: grid;
-  grid-template-columns: repeat(4, 290px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
 .cp-trainer-card {
   position: relative;
-  width: 290px;
-  height: 370px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 290 / 370;
   border-radius: 24px;
   overflow: hidden;
   background: #2a2d33;
   isolation: isolate;
+  container-type: inline-size;
 }
 
 .cp-trainer-photo-wrap {
@@ -731,10 +757,12 @@
 .cp-trainer-glass {
   position: absolute;
   z-index: 2;
-  left: 16px;
-  bottom: 14px;
+  left: calc(16 / 290 * 100%);
+  bottom: calc(14 / 370 * 100%);
   width: 257px;
   height: 87px;
+  transform: scale(min(1, 100cqw / 290px));
+  transform-origin: left bottom;
   border-radius: 0;
   background: rgba(219, 219, 219, 0.21);
   backdrop-filter: blur(15.3px);
@@ -776,10 +804,12 @@
 .cp-trainer-exp {
   position: absolute;
   z-index: 3;
-  left: 187px;
-  top: 329px;
+  left: calc(187 / 290 * 100%);
+  top: calc(329 / 370 * 100%);
   width: 82px;
   height: 20px;
+  transform: scale(min(1, 100cqw / 290px));
+  transform-origin: left center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -790,10 +820,6 @@
   line-height: 20px;
   color: #38f0a9;
   white-space: nowrap;
-}
-
-.cp-trainer-card.is-accent .cp-trainer-exp {
-  color: #e6ff57;
 }
 
 /* ── Training highlights (Figma frame 2937–3940, Rectangle 4633) ── */
@@ -1521,7 +1547,7 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 1439px) and (min-width: 1101px) {
+@media (max-width: 1439px) and (min-width: 901px) {
   .cp-contact-stage {
     width: 100%;
     height: calc(672px * (100vw - 48px) / 1377px);
@@ -1550,10 +1576,11 @@
   .cp-programs-tall,
   .cp-programs-wide {
     width: 100%;
+    max-width: none;
   }
 
   .cp-programs-tall {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
 

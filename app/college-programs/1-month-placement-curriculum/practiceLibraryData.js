@@ -123,6 +123,10 @@ export const codingLibrary = {
   shownLabel: "Showing 20 of 100 questions",
   remainingTitle: "Want to see the remaining 80 questions?",
   remainingCta: "For more →",
+  footerTagline:
+    "One hundred coding problems, grouped by subtopic and numbered 1 to 100. Practise them in any college-selected language, from basics through advanced problem solving.",
+  footerCta: "View the Curriculum",
+  footerHref: curriculumPath,
 };
 
 export const aptitudeLibrary = {
@@ -198,7 +202,7 @@ export const aptitudeLibrary = {
       n: 9,
       title: "Logical Reasoning & Verbal",
       range: "Questions 81–100",
-      body: "Series, coding-decoding, directions, blood relations, ordering, grammar, vocabulary and DI.",
+      body: "Series, coding-decoding, directions, blood relations, ordering, grammar, vocabulary and data interpretation.",
       action: "view",
       categoryId: "logical",
     },
@@ -209,7 +213,7 @@ export const aptitudeLibrary = {
     {
       id: "number-system",
       label: "Number System",
-      range: "1–3",
+      range: "1–10",
       badge: "Questions 1–3",
       start: 1,
       questions: [
@@ -221,9 +225,9 @@ export const aptitudeLibrary = {
     {
       id: "profit",
       label: "Profit, Loss & Discount",
-      range: "4–5",
-      badge: "Questions 4–5",
-      start: 4,
+      range: "21–30",
+      badge: "Sample from 21–30",
+      start: 21,
       questions: [
         "An item costs ₹500 and is sold for ₹600. Find the profit percentage.",
         "Find the effective discount for successive discounts of 10% and 20%.",
@@ -232,9 +236,9 @@ export const aptitudeLibrary = {
     {
       id: "ratio",
       label: "Ratio & Average",
-      range: "6–7",
-      badge: "Questions 6–7",
-      start: 6,
+      range: "31–40",
+      badge: "Sample from 31–40",
+      start: 31,
       questions: [
         "Find the average of 10, 20, 30, 40 and 50.",
         "The average of 8 numbers is 15. If each number is increased by 3, find the new average.",
@@ -243,9 +247,9 @@ export const aptitudeLibrary = {
     {
       id: "speed",
       label: "Time, Speed & Distance",
-      range: "8–9",
-      badge: "Questions 8–9",
-      start: 8,
+      range: "51–60",
+      badge: "Sample from 51–60",
+      start: 51,
       questions: [
         "A person walks at 5 km/h for 36 minutes. Find the distance covered.",
         "Two vehicles start 200 km apart and travel toward each other at 40 km/h and 60 km/h. When do they meet?",
@@ -254,9 +258,9 @@ export const aptitudeLibrary = {
     {
       id: "interest",
       label: "Simple & Compound Interest",
-      range: "10–13",
-      badge: "Questions 10–13",
-      start: 10,
+      range: "61–70",
+      badge: "Sample from 61–70",
+      start: 61,
       questions: [
         "Find the simple interest on ₹5,000 at 10% per annum for 2 years.",
         "The simple interest on ₹5,000 for 2 years is ₹1,000. Find the rate.",
@@ -267,9 +271,9 @@ export const aptitudeLibrary = {
     {
       id: "probability",
       label: "Probability & Permutation",
-      range: "14–16",
-      badge: "Questions 14–16",
-      start: 14,
+      range: "71–80",
+      badge: "Sample from 71–80",
+      start: 71,
       questions: [
         "What is the probability of getting heads when a fair coin is tossed?",
         "How many arrangements can be made from the letters of CAT?",
@@ -279,9 +283,9 @@ export const aptitudeLibrary = {
     {
       id: "logical",
       label: "Logical Reasoning & Verbal",
-      range: "17–20",
-      badge: "Questions 17–20",
-      start: 17,
+      range: "81–100",
+      badge: "Sample from 81–100",
+      start: 81,
       questions: [
         "Find the next two numbers: 2, 4, 8, 16, ...",
         "A is the brother of B. B is the sister of C. What is A's relation to C?",
@@ -290,9 +294,13 @@ export const aptitudeLibrary = {
       ],
     },
   ],
-  shownLabel: "Showing 20 of 100 questions",
-  remainingTitle: "Want to see the remaining 80 questions?",
+  shownLabel: "Showing 20 sample questions from the full set of 100.",
+  remainingTitle: "Want to see the remaining questions?",
   remainingCta: "For more →",
+  footerTagline:
+    "One hundred aptitude questions for timed, placement-style practice. They cover quantitative, reasoning, and verbal topics used in campus interviews.",
+  footerCta: "View the Curriculum",
+  footerHref: curriculumPath,
 };
 
 export const technicalLibrary = {
@@ -357,7 +365,7 @@ export const technicalLibrary = {
     {
       id: "fundamentals",
       label: "Programming Fundamentals",
-      range: "1–5",
+      range: "1–25",
       badge: "Questions 1–5",
       start: 1,
       questions: [
@@ -371,9 +379,9 @@ export const technicalLibrary = {
     {
       id: "arrays",
       label: "Arrays & Strings",
-      range: "6–7",
-      badge: "Questions 6–7",
-      start: 6,
+      range: "26–45",
+      badge: "Sample from 26–45",
+      start: 26,
       questions: [
         "How do you find duplicate characters?",
         "How do you find the longest word in a sentence?",
@@ -382,9 +390,9 @@ export const technicalLibrary = {
     {
       id: "oop",
       label: "OOP Concepts",
-      range: "8–11",
-      badge: "Questions 8–11",
-      start: 8,
+      range: "46–65",
+      badge: "Sample from 46–65",
+      start: 46,
       questions: [
         "What is the difference between a class and an object?",
         "What is method / function overriding?",
@@ -395,9 +403,9 @@ export const technicalLibrary = {
     {
       id: "coding",
       label: "Coding & Problem Solving",
-      range: "12–14",
-      badge: "Questions 12–14",
-      start: 12,
+      range: "66–80",
+      badge: "Sample from 66–80",
+      start: 66,
       questions: [
         "How should invalid input be handled?",
         "Explain a standard approach to a palindrome problem.",
@@ -407,9 +415,9 @@ export const technicalLibrary = {
     {
       id: "concepts",
       label: "Language-Independent Concepts",
-      range: "15–17",
-      badge: "Questions 15–17",
-      start: 15,
+      range: "81–90",
+      badge: "Sample from 81–90",
+      start: 81,
       questions: [
         "What is time complexity?",
         "What is input validation?",
@@ -419,9 +427,9 @@ export const technicalLibrary = {
     {
       id: "project",
       label: "Practical & Project Interview",
-      range: "18–20",
-      badge: "Questions 18–20",
-      start: 18,
+      range: "91–100",
+      badge: "Sample from 91–100",
+      start: 91,
       questions: [
         "What was your role in the project?",
         "How did you test the project?",
@@ -429,7 +437,11 @@ export const technicalLibrary = {
       ],
     },
   ],
-  shownLabel: "Showing 20 of 100 questions",
-  remainingTitle: "Want to see the remaining 80 questions?",
+  shownLabel: "Showing 20 sample questions from the full set of 100.",
+  remainingTitle: "Want to see the remaining questions?",
   remainingCta: "For more →",
+  footerTagline:
+    "One hundred technical interview questions, grouped by subtopic and numbered 1 to 100. Practise concise spoken answers before coding tests and technical rounds.",
+  footerCta: "View the Curriculum",
+  footerHref: curriculumPath,
 };

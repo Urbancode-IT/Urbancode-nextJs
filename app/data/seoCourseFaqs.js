@@ -145,7 +145,7 @@ export const categoryFaqs = {
   "data-engineering": [
     {
       question: `Where can I learn Data Engineering with Microsoft Azure in ${chennai}, ${tn}?`,
-      answer: `[Urbancode Edutech](/) offers a practical [Data Engineering with Microsoft Azure](/data-engineering-with-microsoft-azure-training-in-chennai) programme covering SQL, Python, data modelling, Star/Snowflake schema, Azure Data Factory, Azure Synapse Analytics, Apache Spark, PySpark and Databricks - with live projects and placement assistance for learners across ${tn}.`,
+      answer: `[Urbancode Edutech](/) offers a practical [Data Engineering with Microsoft Azure](/data-engineering-with-microsoft-azure-training-in-chennai) programme covering SQL, Python, data modelling, Star/Snowflake schema, Azure Data Factory, Azure Synapse Analytics, Apache Spark, PySpark and Databricks, plus a focused [Snowflake](/snowflake-training-in-chennai) course for cloud warehousing, Snowpipe and Snowpark - with live projects and placement assistance for learners across ${tn}.`,
       highlight: true,
     },
     {
@@ -1106,6 +1106,24 @@ const COURSE_SPECIFIC_FAQS = {
   ],
 
   // ── Data Engineering ─────────────────────────────────────────────────────
+  snowflake: [
+    {
+      question: "What does the Snowflake course in Chennai cover?",
+      answer:
+        "[Snowflake](/snowflake-training-in-chennai) covers Snowflake architecture, SQL, database objects, COPY INTO and Snowpipe loading, semi-structured data, warehouse performance, security, Time Travel, Streams and Tasks, BI and ETL integrations, and Snowpark.",
+      highlight: true,
+    },
+    {
+      question: "How long is Snowflake training, and is it hands-on?",
+      answer:
+        "The Snowflake program runs for 3–4 weeks with hands-on practical training, individual mentor support, and real-world data warehouse projects.",
+    },
+    {
+      question: "Who should take the Snowflake course?",
+      answer:
+        "Analysts, SQL developers, and aspiring data engineers who want practical skills in cloud data warehousing, continuous ingestion, BI integration, and modern analytics workloads.",
+    },
+  ],
   "data-engineering-with-microsoft-azure": [
     {
       question: "What tools are covered in Data Engineering with Microsoft Azure?",

@@ -73,7 +73,7 @@ export default function sitemap() {
     entry("/blogs", 0.8, "daily"),
     entry("/book-demo", 0.7),
     entry("/compiler", 0.5),
-    entry("/portfolio", 0.6),
+    entry("/software-solutions", 0.6),
     entry("/jobs", 0.6),
     entry("/privacy-policy", 0.3, "yearly"),
     entry("/terms-and-conditions", 0.3, "yearly"),

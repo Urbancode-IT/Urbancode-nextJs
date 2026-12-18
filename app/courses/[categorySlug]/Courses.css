@@ -99,26 +99,89 @@
 }
 
 .list-group-item.active {
-  background: linear-gradient(90deg, #036c2d, #17944d, #002a11, #0b0703) !important;
+  background: linear-gradient(183.92deg, #26c482 3.2%, #0a6b45 139.72%) !important;
   border-color: #036c2d !important;
   color: #fff !important;
   font-weight: 600;
 }
 
-.search-bar {
-  background: #ececec !important;
-  color: hsla(0, 0%, 55%, 1);
-  border: 1px solid hsla(0, 0%, 83%, 1);
-  max-width: 300px;
-  margin-left: auto;
-  letter-spacing: -2%;
-  font-size: 0.8rem !important;
-  font-weight: 400;
+.course-search {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
-.search-bar:focus {
-  box-shadow: 0 0 0 .25rem rgba(23, 148, 77, 0.2) !important;
-  border: 1px solid #17944d !important;
+.course-search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.course-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+}
+
+.course-search input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 16px;
+  padding: 0 88px 0 48px;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+  box-sizing: border-box;
+}
+
+.course-search input:focus {
+  outline: none;
+  border-color: #198754;
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.16);
+}
+
+.course-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.course-search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #198754;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.course-search-count {
+  margin: -8px 0 16px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.course-search-empty {
+  color: #475569;
+  margin: 12px 0 24px;
+  font-size: 16px;
 }
 
 .course-rating-pill, .course-students-pill, .course-duration-pill {
@@ -166,7 +229,7 @@
 }
 
 .enroll-btn {
-  background: linear-gradient(90deg, #036c2d, #17944d, #002a11, #0b0703) !important;
+  background: linear-gradient(183.92deg, #26c482 3.2%, #0a6b45 139.72%) !important;
   border: none !important;
   color: #ffffff !important;
   font-weight: 700 !important;
@@ -328,11 +391,6 @@
 @media (max-width: 768px) {
   .overall-bg {
     padding: 0 1rem !important;
-  }
-
-  .search-bar {
-    max-width: 100% !important;
-    font-size: 0.9rem !important;
   }
 
   .cust-bg {

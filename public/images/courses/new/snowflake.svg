@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" rx="36" fill="#F4FBFE"/>
+  <rect x="40" y="40" width="1120" height="720" rx="28" fill="#FFFFFF" stroke="#D6F0FA" stroke-width="2"/>
+  <circle cx="860" cy="400" r="210" fill="#E8F7FC"/>
+  <g stroke="#29B5E8" stroke-width="14" stroke-linecap="round" transform="translate(860 400)">
+    <path d="M0-150v300M-130-75l260 150M-130 75l260-150"/>
+    <path d="M0-118l-22-28M0-118l22-28M0 118l-22 28M0 118l22 28"/>
+    <path d="M-96-58l-30-8M-96-58l-8-30M96 58l30 8M96 58l8 30"/>
+    <path d="M-96 58l-30 8M-96 58l-8 30M96-58l30-8M96-58l8-30"/>
+  </g>
+  <text x="110" y="340" fill="#115E78" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="700">Snowflake</text>
+  <text x="110" y="420" fill="#3D6B7A" font-family="Segoe UI, Arial, sans-serif" font-size="36">Cloud Data Warehouse</text>
+  <text x="110" y="480" fill="#5C8794" font-family="Segoe UI, Arial, sans-serif" font-size="28">SQL · Snowpipe · Snowpark · BI</text>
+</svg>

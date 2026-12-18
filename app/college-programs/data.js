@@ -10,7 +10,14 @@ export const collegeHero = {
 export const programsIntro = {
   title: "Explore Our College Programs",
   subtitle:
-    "Four formats, one standard of practical, industry-focused learning. Choose the length that fits your campus.",
+    "From one day to one year, one standard of practical, industry-focused learning. Choose the length that fits your campus.",
+};
+
+export const collegeFooter = {
+  tagline:
+    "UrbanCode helps college students build practical skills through hands-on workshops and bootcamps. Choose a format from a one-day intensive to a year-long placement program, all built around real-world learning.",
+  cta: "Explore Our Programs",
+  href: "#programs",
 };
 
 export const programs = [
@@ -65,9 +72,9 @@ export const programs = [
   {
     id: "1-month-dev",
     slug: "1-month-developer-program",
-    tag: "WORKSHOP 04",
+    tag: "PROGRAM 04",
     duration: "1 MONTH",
-    title: "1-Month Workshop",
+    title: "1-Month Developer Program",
     description:
       "Build and deploy a MERN application on the cloud, with a GitHub portfolio and certificate.",
     bullets: ["Real-world projects", "Industry-led"],
@@ -82,8 +89,8 @@ export const programs = [
     id: "3-month-fsd",
     slug: "3-month-full-stack",
     tag: "",
-    duration: "3 MONTH",
-    title: "3-Month Workshop",
+    duration: "3 MONTHS",
+    title: "3-Month Full Stack Developer",
     description:
       "Job-ready full-stack skills with DevOps and cloud included. Graduate with a Dockerized project.",
     bullets: [],
@@ -98,8 +105,8 @@ export const programs = [
     id: "6-month-ai",
     slug: "6-month-ai-product",
     tag: "",
-    duration: "6 MONTH",
-    title: "6-Month Workshop",
+    duration: "6 MONTHS",
+    title: "6-Month AI Product Engineering",
     description:
       "Build, deploy and scale AI-powered products on AWS and Azure, including Kubernetes.",
     bullets: [],
@@ -115,7 +122,7 @@ export const programs = [
     slug: "1-year-placement-program",
     tag: "",
     duration: "1 YEAR",
-    title: "1-Year Workshop",
+    title: "1-Year Placement Program",
     description:
       "From fundamentals to a job, with real project experience, cloud certification, and placement support.",
     bullets: [],
@@ -285,6 +292,8 @@ export const programDetails = {
     imageAlt: "Students collaborating during a bootcamp",
     seoDescription:
       "Build something real in a single day. Choose one module — Vibe Coding, Bootstrap, HTML & CSS, AI + Figma, or AI Bot Builder — and publish a live project.",
+    footer:
+      "Build something real in a single day. Choose one module — Vibe Coding, Bootstrap, HTML & CSS, AI + Figma, or AI Bot Builder — and publish a live project.",
     stats: [
       { label: "Duration", value: "6 hours", note: "Choose one module" },
       {
@@ -398,6 +407,8 @@ export const programDetails = {
     imageAlt: "Students collaborating during a two-day bootcamp",
     seoDescription:
       "From design to a deployed website in 48 hours. Design, code, and host a site on AWS or Azure.",
+    footer:
+      "From design to a deployed website in 48 hours. Design, code, and host the site on AWS or Azure, with cloud basics included.",
     stats: [
       { label: "Duration", value: "2 days", note: "12 hours of hands-on sessions" },
       {
@@ -471,6 +482,8 @@ export const programDetails = {
     imageAlt: "Students in a week-long bootcamp",
     seoDescription:
       "Your first full-stack project, running on the cloud. Five days covering web foundations, JavaScript, backend, and AWS or Azure deploy.",
+    footer:
+      "Your first full-stack project, running on the cloud. Five days from web foundations and JavaScript through backend basics to an AWS or Azure deploy.",
     stats: [
       { label: "Duration", value: "5 days", note: "About 30 hours" },
       {
@@ -581,6 +594,8 @@ export const programDetails = {
     imageAlt: "Students in a one-month developer program",
     seoDescription:
       "Build and deploy a MERN application on the cloud in 4 weeks, with a GitHub portfolio and certificate.",
+    footer:
+      "Build and deploy a MERN application on the cloud in four weeks. Leave with a GitHub portfolio and a certificate.",
     stats: [
       { label: "Duration", value: "4 weeks", note: "About 20 sessions, 3 hours each" },
       {
@@ -684,6 +699,8 @@ export const programDetails = {
     imageAlt: "Students building full stack projects",
     seoDescription:
       "Job-ready full-stack skills with DevOps and cloud included. Graduate with a Dockerized, cloud-deployed capstone.",
+    footer:
+      "Job-ready full-stack skills, with DevOps and cloud included. Graduate with a Dockerized capstone deployed on AWS or Azure.",
     stats: [
       { label: "Duration", value: "3 months", note: "About 60 sessions, 3 hours each" },
       {
@@ -778,6 +795,8 @@ export const programDetails = {
     imageAlt: "Students working on AI product engineering",
     seoDescription:
       "Build, deploy and scale AI-powered products. Six months covering full stack, cloud, Kubernetes, and AI engineering.",
+    footer:
+      "Build, deploy, and scale AI-powered products on AWS and Azure. Six months covering full stack, Kubernetes, and AI engineering.",
     stats: [
       { label: "Duration", value: "6 months", note: "About 120 sessions, 3 hours each" },
       {
@@ -900,6 +919,8 @@ export const programDetails = {
     imageAlt: "Students in a year-long placement program",
     seoDescription:
       "From fundamentals to a job, with real project experience, cloud certification preparation, and placement support.",
+    footer:
+      "From fundamentals to a job, with real project experience. Cloud certification preparation and placement support run across the full year.",
     stats: [
       { label: "Duration", value: "12 months", note: "4 quarters" },
       {

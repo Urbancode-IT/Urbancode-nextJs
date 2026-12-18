@@ -70,7 +70,7 @@ function Footer() {
               <li><Link href={branchHref("/")}> Home</Link></li>
               <li><Link href={branchHref("/about-us")}> About Us</Link></li>
               <li><Link href={branchHref("/contact-us")}> Contact Us</Link></li>
-              <li><Link href={branchHref("/portfolio")}> Portfolio</Link></li>
+              <li><Link href={branchHref("/software-solutions")}>Software solutions</Link></li>
               <li><Link href={branchHref("/kids-courses")}> Kids Space</Link></li>
               <li><Link href={branchHref("/blogs")}>Blogs</Link></li>
             </ul>

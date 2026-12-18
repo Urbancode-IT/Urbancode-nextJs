@@ -4,7 +4,7 @@ import HomeV2Navbar from "@/app/components/Home/v2/HomeV2Navbar";
 import Footer from "@/app/components/footer/Footer";
 
 const HIDE_NAV_AND_FOOTER = ["/english-intake", "/english-proficiency"];
-const HIDE_FOOTER_ONLY = ["/portfolio", "/portfolio-v2"];
+const HIDE_FOOTER_ONLY = ["/software-solutions"];
 
 export default function ConditionalLayout({ children }) {
   const pathname = usePathname();

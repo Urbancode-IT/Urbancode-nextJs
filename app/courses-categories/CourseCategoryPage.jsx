@@ -1,6 +1,8 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Image from "next/image";
+import Link from "next/link";
+import { CATEGORY_SEO_ROUTES, COURSE_SEO_ROUTES } from "@/lib/seoRoutesData.mjs";
 import "./CoursesCategoryPage.css";
 
 import expertImg from "@/public/images/courses-images/courses-hero.jpg";
@@ -112,10 +114,10 @@ const courses = [
   },
   {
     title: "Data Engineering",
-    desc: "Architect scalable data pipelines with Azure Data Factory, Synapse, Spark, PySpark, Databricks, and Google Cloud.",
+    desc: "Architect scalable data pipelines with Snowflake, Azure Data Factory, Synapse, Spark, PySpark, Databricks, and Google Cloud.",
     img: dataengineeringImg,
     link: "/data-engineering-course-in-chennai",
-    badge: "2 Courses",
+    badge: "3 Courses",
   },
   {
     title: "Database Management",
@@ -175,12 +177,43 @@ const courses = [
   },
 ];
 
+const categoryNameBySlug = Object.fromEntries(
+  CATEGORY_SEO_ROUTES.map((category) => [category.oldSlug, category.displayName])
+);
+
+const searchableCourses = COURSE_SEO_ROUTES.map((course) => ({
+  name: course.displayName,
+  category: categoryNameBySlug[course.oldCategorySlug] || "Course",
+  href: `/${course.seoSlug}`,
+}));
+
+function matchesQuery(query, ...fields) {
+  return fields.some((field) => String(field || "").toLowerCase().includes(query));
+}
+
 const CourseCategoryPage = () => {
-  const [selectedTool, setSelectedTool] = React.useState(null);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const categoryResults = useMemo(() => {
+    if (!normalizedQuery) return courses;
+    return courses.filter((course) =>
+      matchesQuery(normalizedQuery, course.title, course.desc)
+    );
+  }, [normalizedQuery]);
+
+  const courseResults = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return searchableCourses.filter((course) =>
+      matchesQuery(normalizedQuery, course.name, course.category)
+    );
+  }, [normalizedQuery]);
+
+  const isSearching = normalizedQuery.length > 0;
 
   return (
     <div className="courses-wrapper1 ">
-      {/* Expert-Led Courses Section */}
+      {/* Expert-Led Courses Section
       <section className="expert-section">
         <div className="expert-container">
           <div className="expert-text">
@@ -189,7 +222,6 @@ const CourseCategoryPage = () => {
               <span className="text-success text-shine">Expert-Led Courses</span>
             </h1>
             
-            {/* Conditional Info Display */}
             {selectedTool ? (
               <div className="tool-info-card shadow-sm">
                 <h3 className="text-success mb-2 d-flex align-items-center gap-2">
@@ -207,7 +239,6 @@ const CourseCategoryPage = () => {
           </div>
           <div className="expert-interactive">
              <div className="saturn-scene">
-                {/* Central Planet Core */}
                 <div className="saturn-planet" onClick={() => setSelectedTool(null)}>
                    <div className="planet-surface">
                      <Image
@@ -221,9 +252,7 @@ const CourseCategoryPage = () => {
                    <div className="planet-glow"></div>
                 </div>
                 
-                {/* Orbital Rings */}
                 <div className="rings-container">
-                   {/* Ring 1 - Inner */}
                    <div className="saturn-ring ring-1">
                       {toolLogos.slice(0, 8).map((tool, i) => (
                         <div key={i} className={`ring-item ${selectedTool?.name === tool.name ? 'active' : ''}`} style={{ '--index': i, '--total': 8 }} onClick={() => setSelectedTool(tool)}>
@@ -232,7 +261,6 @@ const CourseCategoryPage = () => {
                       ))}
                    </div>
                    
-                   {/* Ring 2 - Outer */}
                    <div className="saturn-ring ring-2">
                       {toolLogos.slice(8, 18).map((tool, i) => (
                         <div key={i} className={`ring-item ${selectedTool?.name === tool.name ? 'active' : ''}`} style={{ '--index': i, '--total': 10 }} onClick={() => setSelectedTool(tool)}>
@@ -242,7 +270,6 @@ const CourseCategoryPage = () => {
                    </div>
                 </div>
 
-                {/* Stars/Dust particles — fixed seeds so SSR/client HTML matches */}
                 <div className="cosmic-stars">
                   {COSMIC_STARS.map((star, i) => (
                     <div
@@ -262,6 +289,7 @@ const CourseCategoryPage = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* Courses Header */}
       <div className="courses-header text-center">
@@ -269,11 +297,65 @@ const CourseCategoryPage = () => {
         <p className="courses-subtitle">
           Explore our comprehensive IT training courses. Master the industry-relevant software skills that drive today's digital world and securely launch your tech career with Urbancode.
         </p>
+        <form className="course-search" role="search" onSubmit={(event) => event.preventDefault()}>
+          <label className="course-search-label" htmlFor="course-category-search">
+            Search courses or categories
+          </label>
+          <svg className="course-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          <input
+            id="course-category-search"
+            type="search"
+            value={query}
+            placeholder="Search courses or categories"
+            autoComplete="off"
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setQuery("");
+            }}
+          />
+          {query ? (
+            <button type="button" className="course-search-clear" onClick={() => setQuery("")}>
+              Clear
+            </button>
+          ) : null}
+        </form>
+        {isSearching ? (
+          <p className="course-search-count" aria-live="polite">
+            {categoryResults.length} {categoryResults.length === 1 ? "category" : "categories"}
+            {" · "}
+            {courseResults.length} {courseResults.length === 1 ? "course" : "courses"}
+          </p>
+        ) : null}
       </div>
+
+      {isSearching && courseResults.length > 0 ? (
+        <div className="course-search-results">
+          <h3>Courses</h3>
+          <ul>
+            {courseResults.map((course) => (
+              <li key={course.href}>
+                <Link href={course.href}>
+                  <span>{course.name}</span>
+                  <em>{course.category}</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {isSearching && categoryResults.length === 0 && courseResults.length === 0 ? (
+        <p className="course-search-empty">
+          No courses or categories match “{query.trim()}”.
+        </p>
+      ) : null}
 
       {/* Courses Grid */}
       <div className="grid-container">
-        {courses.map((course, index) => (
+        {categoryResults.map((course, index) => (
           <div key={index} className="card-perspective-wrapper">
             <div
               className="card"

@@ -158,7 +158,7 @@ export default function Navbar() {
                 </svg>
               </Link>
               <Link href="/college-programs" onClick={handleLinkClick}>College Programs</Link>
-              <Link href="/portfolio" onClick={handleLinkClick}>Portfolio</Link>
+              <Link href="/software-solutions" onClick={handleLinkClick}>Software solutions</Link>
               <Link href="/contact-us" onClick={handleLinkClick}>Contact us</Link>
             </div>
           </div>
@@ -176,8 +176,8 @@ export default function Navbar() {
       {!isFeedbackPage && (
         <>
           <FloatingWidgets />
-          {!pathname.startsWith('/portfolio') && <ChatbotWidget />}
-          {!pathname.startsWith('/portfolio') && <BookDemoWidget />}
+          {!pathname.startsWith('/software-solutions') && <ChatbotWidget />}
+          {!pathname.startsWith('/software-solutions') && <BookDemoWidget />}
         </>
       )}
       <FlightTransition isAnimating={isFlying} origin={flightOrigin} />

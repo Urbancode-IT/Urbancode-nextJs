@@ -1339,6 +1339,134 @@ const coursesData = {
  icon: "bi bi-diagram-3",
  },
  ],
+ toolsData: [
+ { id: 1, name: "HTML5", icon: "/images/home/tools/html5.svg" },
+ { id: 2, name: "CSS3", icon: "/images/home/tools/css3.svg" },
+ { id: 3, name: "JavaScript", icon: "/images/home/tools/javascript.svg" },
+ { id: 4, name: "Bootstrap", icon: "/images/home/tools/bootstrap.svg" },
+ { id: 5, name: "React", icon: "/images/home/tools/react.svg" },
+ { id: 6, name: "Node.js", icon: "/images/home/tools/nodejs.svg" },
+ { id: 7, name: "Express", icon: "/images/home/tools/express.svg" },
+ { id: 8, name: "MongoDB", icon: "/images/home/tools/mongodb.svg" },
+ { id: 9, name: "JWT", icon: "/images/home/tools/jwt.svg" },
+ { id: 10, name: "Postman", icon: "/images/home/tools/postman.svg" },
+ { id: 11, name: "Swagger", icon: "/images/home/tools/swagger.svg" },
+ { id: 12, name: "AWS", icon: "/images/home/tools/aws.svg" },
+ { id: 13, name: "GitHub", icon: "/images/home/tools/github.svg" },
+ ],
+ courseContentData: [
+ {
+ id: 1,
+ title: "Web Foundations with HTML5, CSS3 and Bootstrap",
+ icon: "bi bi-code-slash",
+ defaultOpen: true,
+ items: [
+ "HTML5 semantic structure, forms, media, accessibility, and SEO-friendly markup",
+ "CSS3 selectors, box model, Flexbox, Grid, typography, animations, and transitions",
+ "Bootstrap grid, components, utilities, and responsive landing-page layouts",
+ "Mobile-first design, media queries, and cross-browser compatibility",
+ ],
+ },
+ {
+ id: 2,
+ title: "JavaScript and ES6+ for Modern UIs",
+ icon: "bi bi-braces",
+ items: [
+ "Variables, data types, functions, arrays, objects, loops, and control flow",
+ "ES6+ features: let/const, arrow functions, destructuring, spread/rest, and modules",
+ "DOM manipulation, events, delegation, and browser storage APIs",
+ "Promises, async/await, Fetch API, and error handling patterns",
+ ],
+ },
+ {
+ id: 3,
+ title: "React.js Frontend Engineering",
+ icon: "bi bi-window-stack",
+ items: [
+ "JSX, functional components, props, state, conditional rendering, lists, and keys",
+ "Hooks: useState, useEffect, useMemo, useCallback, and custom hooks",
+ "React Router, form handling, controlled inputs, and component composition",
+ "Context API or Redux patterns, Axios integration, and reusable UI architecture",
+ ],
+ },
+ {
+ id: 4,
+ title: "Node.js and Express Backend Development",
+ icon: "bi bi-server",
+ items: [
+ "Node.js runtime, NPM, modules, file system, and environment configuration",
+ "Express routing, middleware, error handling, and REST API design principles",
+ "Request validation, CRUD endpoints, status codes, and structured JSON responses",
+ "Connecting services, logging, and API versioning for production readiness",
+ ],
+ },
+ {
+ id: 5,
+ title: "MongoDB and Mongoose Data Modeling",
+ icon: "bi bi-database",
+ items: [
+ "MongoDB collections, documents, queries, indexes, and aggregation basics",
+ "Mongoose schemas, models, validation, defaults, and middleware hooks",
+ "One-to-many and reference patterns, embedded documents, and data integrity",
+ "Seeding data, query optimization, and backup considerations",
+ ],
+ },
+ {
+ id: 6,
+ title: "JWT Authentication and Role-Based Access Control",
+ icon: "bi bi-shield-lock",
+ items: [
+ "Password hashing with bcrypt, salting, and secure credential storage",
+ "JWT sign/verify flows, refresh strategies, and protected route middleware",
+ "Role-based access control (RBAC) for admin, user, and custom roles",
+ "CORS, rate limiting basics, input sanitization, and common API security pitfalls",
+ ],
+ },
+ {
+ id: 7,
+ title: "API Tooling, Documentation and Payments",
+ icon: "bi bi-credit-card",
+ items: [
+ "Postman collections, environments, automated tests, and team collaboration",
+ "OpenAPI/Swagger specs, interactive docs, and contract-first API design",
+ "Stripe and Razorpay checkout flows, webhooks, and test-mode integration",
+ "End-to-end payment status handling, receipts, and failure recovery patterns",
+ ],
+ },
+ {
+ id: 8,
+ title: "AWS Deployment and Cloud Operations",
+ icon: "bi bi-cloud-upload",
+ items: [
+ "Amazon EC2 instance setup, security groups, SSH, and process managers",
+ "Amazon S3 static hosting, bucket policies, and asset delivery for frontends",
+ "Environment variables, secrets management, and production configuration",
+ "Health checks, logs, monitoring basics, and rollout troubleshooting",
+ ],
+ },
+ {
+ id: 9,
+ title: "React Native Mobile Applications",
+ icon: "bi bi-phone",
+ items: [
+ "React Native project structure, components, styling, and platform differences",
+ "Stack and tab navigation, deep linking, and screen lifecycle patterns",
+ "Secure token storage, offline-friendly state, and API integration with backend",
+ "Debug builds, release builds, store submission checklist, and performance tips",
+ ],
+ },
+ {
+ id: 10,
+ title: "Software Architecture, Mini Projects and Career Prep",
+ icon: "bi bi-diagram-3",
+ items: [
+ "Monolith vs modular design, layered architecture, and end-to-end request flows",
+ "Git/GitHub workflows, branching, pull requests, and code review habits",
+ "13 guided mini projects across frontend, backend, payments, AWS, and mobile",
+ "Portfolio packaging, mock interviews, system design introductions, and deployment demos",
+ ],
+ },
+ ],
  batches: [
  {
  id: 1,
@@ -6588,12 +6716,196 @@ const coursesData = {
  "Data Engineering": {
  mainCategoryDesc: "Build the Data Pipelines of Tomorrow",
  subDesc:
- "Master data pipeline design, ETL workflows, and cloud warehousing with Azure Data Factory, Synapse Analytics, Spark, Databricks, Google Cloud, Apache Airflow, SQL, and Python.",
+ "Master data pipeline design, ETL workflows, and cloud warehousing with Snowflake, Azure Data Factory, Synapse Analytics, Spark, Databricks, Google Cloud, Apache Airflow, SQL, and Python.",
  subHeading:
  "Become a Data Engineer who powers the data infrastructure behind modern applications and analytics.",
  mainImage: "/images/courses/DataEngineering.jpg",
 
  courses: [
+ {
+ title: "Snowflake",
+ isNew: true,
+ desc: "Learn Snowflake for cloud data warehousing. Practise SQL, Snowpipe, performance, security, and BI integration on real warehouse projects.",
+ shortDesc: "Snowflake course in Chennai covering cloud data warehouse architecture, SQL, Snowpipe, performance, security, ETL/ELT, BI tools and Snowpark with hands-on projects at Urbancode.",
+ rating: 4.9,
+ duration: "3–4 Weeks",
+ students: "12",
+ img: "/images/courses/new/snowflake-thumb.jpg",
+ curriculumUrls: ["/curriculum/UC_Snowflake_V1.0.pdf"],
+ tags: ["Snowflake", "SQL", "Snowpipe", "Snowpark", "ETL", "BI"],
+ locked: false,
+ aboutData: {
+ topic: "Snowflake - Cloud Data Warehouse, Analytics and Modern Data Workloads",
+ content1:
+ "Learn Snowflake for cloud data warehousing. Practise SQL, data loading, Snowpipe, performance, security, and BI integration on real warehouse projects.",
+ content2: "",
+ },
+ courseContentData: [
+ {
+ id: 1,
+ title: "Introduction to Snowflake",
+ icon: "bi bi-cloud",
+ defaultOpen: true,
+ items: [
+ "What is Snowflake?",
+ "Cloud data warehouse basics",
+ "Snowflake architecture (storage, compute, services layers)",
+ "Key features: scalability, elasticity, separation of compute and storage",
+ ],
+ },
+ {
+ id: 2,
+ title: "Getting Started",
+ icon: "bi bi-laptop",
+ items: [
+ "Creating a Snowflake account",
+ "Understanding editions and pricing models",
+ "Snowflake UI overview (Web interface, Worksheets)",
+ "Connecting via SnowSQL and third-party tools",
+ ],
+ },
+ {
+ id: 3,
+ title: "Database Objects",
+ icon: "bi bi-database",
+ items: [
+ "Databases, Schemas, Tables, Views",
+ "Temporary and transient tables",
+ "Stages (internal and external)",
+ "File formats (CSV, JSON, Parquet, Avro)",
+ ],
+ },
+ {
+ id: 4,
+ title: "Data Loading & Unloading",
+ icon: "bi bi-arrow-left-right",
+ items: [
+ "Bulk loading with COPY INTO",
+ "Using Snowpipe for continuous ingestion",
+ "External tables",
+ "Data unloading to cloud storage",
+ ],
+ },
+ {
+ id: 5,
+ title: "Querying & SQL Features",
+ icon: "bi bi-code-slash",
+ items: [
+ "Basic SELECT queries",
+ "Joins, aggregations, window functions",
+ "Common Table Expressions (CTEs)",
+ "Semi-structured data handling (VARIANT, JSON functions)",
+ ],
+ },
+ {
+ id: 6,
+ title: "Performance & Optimization",
+ icon: "bi bi-speedometer2",
+ items: [
+ "Virtual warehouses (scaling up vs scaling out)",
+ "Query profiling and optimization",
+ "Clustering keys and micro-partitioning",
+ "Result caching",
+ ],
+ },
+ {
+ id: 7,
+ title: "Security & Access Control",
+ icon: "bi bi-shield-lock",
+ items: [
+ "Roles and privileges",
+ "User management",
+ "Data masking and row access policies",
+ "Secure data sharing",
+ ],
+ },
+ {
+ id: 8,
+ title: "Advanced Features",
+ icon: "bi bi-lightning-charge",
+ items: [
+ "Time Travel and Fail-safe",
+ "Streams and Tasks (for CDC and automation)",
+ "Materialized views",
+ "Stored procedures and UDFs",
+ ],
+ },
+ {
+ id: 9,
+ title: "Integrations",
+ icon: "bi bi-diagram-3",
+ items: [
+ "BI tools (Power BI, Tableau, Looker)",
+ "ETL/ELT tools (Informatica, dbt, Talend)",
+ "API and Python connector",
+ "Snowpark (for advanced programming)",
+ ],
+ },
+ {
+ id: 10,
+ title: "Real-World Use Cases & Projects",
+ icon: "bi bi-briefcase",
+ items: [
+ "Building a reporting data warehouse",
+ "Handling semi-structured IoT/JSON data",
+ "Setting up continuous ingestion pipelines",
+ "Optimizing queries for analytics dashboards",
+ ],
+ },
+ ],
+ whatYouLearnData: [
+ {
+ title: "Understand Snowflake Architecture",
+ desc: "Learn storage, compute and services layers, and how elasticity separates compute from storage.",
+ icon: "bi bi-cloud",
+ },
+ {
+ title: "Load Data with COPY and Snowpipe",
+ desc: "Bulk load files, set up continuous ingestion, and work with stages, external tables and cloud storage.",
+ icon: "bi bi-arrow-left-right",
+ },
+ {
+ title: "Query SQL and Semi-Structured Data",
+ desc: "Write joins, aggregations, window functions, CTEs, and VARIANT/JSON queries.",
+ icon: "bi bi-code-slash",
+ },
+ {
+ title: "Tune Warehouses and Queries",
+ desc: "Scale warehouses, profile queries, apply clustering keys and use result caching.",
+ icon: "bi bi-speedometer2",
+ },
+ {
+ title: "Secure Access and Share Data",
+ desc: "Manage roles, users, masking, row access policies and secure data sharing.",
+ icon: "bi bi-shield-lock",
+ },
+ {
+ title: "Connect BI, ETL and Snowpark",
+ desc: "Integrate Power BI, Tableau, Looker, ETL/ELT tools and Snowpark, then build warehouse projects.",
+ icon: "bi bi-diagram-3",
+ },
+ ],
+ batches: [
+ {
+ id: 1,
+ name: "Regular Classes",
+ time: "10:00 AM IST",
+ batchType: "Weekday (Mon-Fri)",
+ },
+ {
+ id: 2,
+ name: "Fast Track",
+ time: "07:00 PM IST",
+ batchType: "Weekday (Mon-Fri)",
+ },
+ {
+ id: 3,
+ name: "Placement Classes",
+ time: "11:00 AM IST",
+ batchType: "Weekend (Sat-Sun)",
+ },
+ ],
+ },
  {
  title: "Data Engineering with Microsoft Azure",
  shortDesc: "Data Engineering with Microsoft Azure in Chennai - SQL, Python, data modelling, Azure Data Factory, Synapse, Spark and Databricks with placement assistance at Urbancode.",

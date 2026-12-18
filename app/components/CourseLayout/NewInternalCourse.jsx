@@ -200,6 +200,9 @@ const NewInternalCourse = ({
                                 </>
                             )}
                         </p>
+                        {heroData.marketNote ? (
+                            <p className="nict-hero-subtitle">{heroData.marketNote}</p>
+                        ) : null}
 
                         <div className="nict-hero-rating-pill">
                             <div className="nict-rating-stars">
