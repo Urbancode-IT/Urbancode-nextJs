@@ -86,9 +86,22 @@ export default async function BlogDetailPage({ params }) {
         notFound();
     }
 
-    // Get 3 random/related blogs for "More blogs" section (exclude current blog)
-    const moreBlogs = blogsData
-        .filter(b => b.id !== blog.id)
+    // "More blogs": always include the next post in list order (so every post
+    // is linked from at least one other post), then posts from the same
+    // category, then the following posts. Deterministic, so no hydration drift.
+    const blogIndex = blogsData.findIndex(b => b.id === blog.id);
+    const otherBlogs = [
+        ...blogsData.slice(blogIndex + 1),
+        ...blogsData.slice(0, blogIndex),
+    ];
+    const moreBlogs = [
+        ...new Set([
+            otherBlogs[0],
+            ...otherBlogs.filter(b => b.category === blog.category),
+            ...otherBlogs,
+        ]),
+    ]
+        .filter(Boolean)
         .slice(0, 3);
 
     const DE_COURSE =

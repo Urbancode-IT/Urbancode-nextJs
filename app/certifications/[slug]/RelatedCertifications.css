@@ -1,0 +1,52 @@
+.related-certs {
+  background-color: #f8fafc;
+  padding: 0 0 64px;
+}
+
+.related-certs-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.related-certs-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.related-certs-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.related-certs-group-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+.related-certs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.related-certs-list li {
+  margin-bottom: 8px;
+}
+
+.related-certs-list a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.related-certs-list a:hover,
+.related-certs-list a:focus-visible {
+  text-decoration: underline;
+}
