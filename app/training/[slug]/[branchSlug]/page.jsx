@@ -63,6 +63,7 @@ export default async function BranchTrainingPage({ params }) {
   const localizedData = localizeBranchCourseData(
     {
       ...courseData,
+      seoSlug: route.course.seoSlug,
       interviewHref: `/interview-questions/${route.course.seoSlug.replace(
         /-training-in-chennai$/,
         ""
