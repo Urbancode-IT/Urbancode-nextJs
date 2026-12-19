@@ -5,12 +5,34 @@ import "./MinimalSiteFooter.css";
 
 const defaultTagline = (
   <>
-    We design powerful digital experiences. From responsive websites to intuitive mobile apps,{" "}
+    We design powerful digital experiences. From{" "}
+    <br />
+    responsive websites to intuitive mobile apps,{" "}
+    <br />
+    <span className="np-footer-tagline-strong">we turn</span>{" "}
     <span className="np-footer-tagline-highlight">
-      we turn your ideas into products that grow your business.
-    </span>
+      your ideas into products that grow
+    </span>{" "}
+    <br />
+    <span className="np-footer-tagline-highlight">your business.</span>
   </>
 );
+
+function renderTagline(tagline) {
+  if (tagline == null || tagline === "") return defaultTagline;
+  if (typeof tagline !== "string") return tagline;
+  const splitAt = tagline.indexOf(". ");
+  if (splitAt === -1) return tagline;
+  const head = tagline.slice(0, splitAt + 1);
+  const rest = tagline.slice(splitAt + 2).trim();
+  if (!rest) return tagline;
+  return (
+    <>
+      {head}{" "}
+      <span className="np-footer-tagline-highlight">{rest}</span>
+    </>
+  );
+}
 
 export default function MinimalSiteFooter({
   exploreHref = "/software-solutions#services",
@@ -59,14 +81,14 @@ export default function MinimalSiteFooter({
         </div>
 
         <div className="np-footer-tagline-col">
-          <p className="np-footer-tagline">{tagline || defaultTagline}</p>
+          <p className="np-footer-tagline">{renderTagline(tagline)}</p>
           {explore}
         </div>
       </div>
 
       <div className="np-footer-bottom">
         <Link href="/terms-and-conditions" className="np-footer-bottom-link">Terms &amp; Conditions</Link>
-        <p className="np-footer-copy">© 2026 Urbancode Pvt. Ltd. All rights reserved.</p>
+        <p className="np-footer-copy">© 2026 Urbancode Edutech Solutions Pvt. Ltd. All rights reserved.</p>
         <Link href="/privacy-policy" className="np-footer-bottom-link">Privacy Policy</Link>
       </div>
     </footer>

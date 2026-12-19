@@ -535,7 +535,24 @@ export default function CollegeProgramsClient() {
       </section>
 
       <MinimalSiteFooter
-        tagline={collegeFooter.tagline}
+        tagline={
+          <>
+            Urbancode helps college students build practical{" "}
+            <br />
+            skills through hands-on workshops and bootcamps.{" "}
+            <br />
+            <span className="np-footer-tagline-strong">Choose</span>{" "}
+            <span className="np-footer-tagline-highlight">
+              a format from a one-day intensive to a
+            </span>{" "}
+            <br />
+            <span className="np-footer-tagline-highlight">
+              year-long placement program, all built around
+            </span>{" "}
+            <br />
+            <span className="np-footer-tagline-highlight">real-world learning.</span>
+          </>
+        }
         cta={collegeFooter.cta}
         exploreHref={collegeFooter.href}
       />

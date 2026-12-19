@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useStudyAbroadFlight } from "@/app/hooks/useStudyAbroadFlight";
 import FlightTransition from "../../animations/FlightTransition";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
+import PyramidText from "./PyramidText";
 
 const BANNER_BASE = "/images/home/homepage-v2/small-banners";
 
@@ -92,21 +93,24 @@ export default function HomeV2Hero({ branch = null }) {
  <div className="home-v2-hero-inner">
         <h1 className="home-v2-hero-title">
           <span className="home-v2-hero-line">
-            IT training institute and study
+            IT Training Institute and Study
           </span>
           <span className="home-v2-hero-line">
-            abroad consultancy in{" "}
+            Abroad Consultancy in{" "}
             <span className="home-v2-hero-title-accent">
               {branch?.fullName || "Chennai"}
             </span>
           </span>
         </h1>
 
-        <p className="home-v2-hero-desc">
-          {branch
-            ? `Urbancode offers online and offline IT courses in ${branch.fullName} with practical projects, Tamil and English mentoring, and placement assistance. Study Abroad counselling and English proficiency support are available through our Velachery team.`
-            : "Urbancode offers online and offline IT courses in Chennai and Tirunelveli with practical projects, Tamil and English mentoring, and placement assistance. Study Abroad counselling and English proficiency support are available through our Velachery team."}
-        </p>
+        <PyramidText
+          className="home-v2-hero-desc"
+          text={
+            branch
+              ? `Urbancode offers online and offline IT courses in ${branch.fullName} with practical projects, Tamil and English mentoring, and placement support. Study Abroad counselling and English proficiency support are available through our Velachery team.`
+              : "Urbancode offers online and offline IT courses in Chennai and Tirunelveli with practical projects, Tamil and English mentoring, and placement support. Study Abroad counselling and English proficiency support are available through our Velachery team."
+          }
+        />
 
  <div className="home-v2-hero-actions">
  <Link href={branchHref("/courses-categories")} className="home-v2-hero-btn-primary">

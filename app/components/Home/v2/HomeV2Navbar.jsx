@@ -19,17 +19,30 @@ import "./HomeV2Navbar.css";
 
 const ChatbotWidget = dynamic(() => import("../../ChatbotWidget"), { ssr: false });
 
+const NAV_FROST = "blur(15.3px)";
+
+function applyScrolledFrost(el) {
+  if (!el) return;
+  const useFrost =
+    el.classList.contains("is-scrolled") && !el.classList.contains("is-menu-open");
+  const value = useFrost ? NAV_FROST : "none";
+  el.style.setProperty("backdrop-filter", value);
+  el.style.setProperty("-webkit-backdrop-filter", value);
+}
+
 function rearmBackdropBlur(el) {
-  if (!el || !el.classList.contains("is-scrolled")) return;
+  if (!el) return;
+  applyScrolledFrost(el);
+  if (!el.classList.contains("is-scrolled") || el.classList.contains("is-menu-open")) return;
   el.style.setProperty("backdrop-filter", "none");
   el.style.setProperty("-webkit-backdrop-filter", "none");
   void el.offsetHeight;
-  el.style.removeProperty("backdrop-filter");
-  el.style.removeProperty("-webkit-backdrop-filter");
+  applyScrolledFrost(el);
 }
 
 export default function HomeV2Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
   const navRef = useRef(null);
   const pathname = usePathname();
@@ -61,6 +74,8 @@ export default function HomeV2Navbar() {
     const shouldScroll = scrollTop > 10;
     const hadScroll = nav.classList.contains("is-scrolled");
     nav.classList.toggle("is-scrolled", shouldScroll);
+    setIsScrolled((prev) => (prev === shouldScroll ? prev : shouldScroll));
+    applyScrolledFrost(nav);
     if (shouldScroll && !hadScroll) rearmBackdropBlur(nav);
   }, []);
 
@@ -69,6 +84,13 @@ export default function HomeV2Navbar() {
     document.addEventListener("scroll", syncScrollState, { passive: true, capture: true });
     return () => document.removeEventListener("scroll", syncScrollState, { capture: true });
   }, [syncScrollState]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    nav.classList.toggle("is-scrolled", isScrolled);
+    applyScrolledFrost(nav);
+  }, [isOpen, isScrolled]);
 
   useEffect(() => {
     setIsOpen(false);
@@ -95,9 +117,16 @@ export default function HomeV2Navbar() {
 
   return (
     <>
+      {/* LightningCSS drops backdrop-filter from the stylesheet; keep the trainer-card frost here. */}
+      <style>{`
+        .home-v2-nav.is-scrolled:not(.is-menu-open) {
+          -webkit-backdrop-filter: blur(15.3px);
+          backdrop-filter: blur(15.3px);
+        }
+      `}</style>
       <nav
         ref={navRef}
-        className={`home-v2-nav${isOpen ? " is-menu-open" : ""}${isHomeHero ? " is-home-hero" : ""}`}
+        className={`home-v2-nav${isScrolled ? " is-scrolled" : ""}${isOpen ? " is-menu-open" : ""}${isHomeHero ? " is-home-hero" : ""}`}
       >
         <div className="home-v2-nav-inner">
           <Link href={branchHref("/")} className="home-v2-nav-logo" onClick={closeMenu}>
@@ -163,7 +192,7 @@ export default function HomeV2Navbar() {
                 Online Compiler
               </Link>
               <Link href={branchHref("/software-solutions")} className="home-v2-nav-link" onClick={closeMenu}>
-                Software solutions
+                Software Solutions
               </Link>
               <Link href={branchHref("/contact-us")} className="home-v2-nav-link" onClick={closeMenu}>
                 Contact Us

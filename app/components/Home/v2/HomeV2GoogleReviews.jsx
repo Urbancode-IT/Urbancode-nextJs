@@ -202,15 +202,18 @@ export default function HomeV2GoogleReviews() {
 
   return (
     <section id="google-reviews" className="home-v2-gr" aria-labelledby="home-v2-gr-title">
-      {/* Background Watermark Logo - positioned high up behind header & cards */}
-      <div className="home-v2-gr-watermark" aria-hidden="true">
-        <img
-          src="/images/home/homepage-v2/google-reviews/google_background.webp"
-          alt=""
-          className="home-v2-gr-watermark-img"
-        />
-      </div>
-
+      {/* LightningCSS drops backdrop-filter from the stylesheet; keep the Figma frost here. */}
+      <style>{`
+        .home-v2-gr-card {
+          -webkit-backdrop-filter: blur(28px);
+          backdrop-filter: blur(28px);
+        }
+        .home-v2-gr-rating-card,
+        .home-v2-gr-tabs-pill {
+          -webkit-backdrop-filter: blur(34px);
+          backdrop-filter: blur(34px);
+        }
+      `}</style>
       <div className="home-v2-gr-container">
         {/* Header Section */}
         <div className="home-v2-gr-header">
@@ -218,7 +221,7 @@ export default function HomeV2GoogleReviews() {
           <div className="home-v2-gr-titles">
             <span className="home-v2-gr-eyebrow">GOOGLE REVIEWS</span>
             <h2 id="home-v2-gr-title" className="home-v2-gr-title">
-              What learners say on Google
+              What learners say on Google.
             </h2>
           </div>
 
@@ -301,78 +304,88 @@ export default function HomeV2GoogleReviews() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {loading ? (
-            <div className="home-v2-gr-loading">Loading reviews…</div>
-          ) : filteredReviews.length === 0 ? (
-            <div className="home-v2-gr-empty">
-              No reviews for {activeBranch} yet.
+          {/* Google word sits behind the card row. Cards cover the letters so only small peeks show. */}
+          <div className="home-v2-gr-stage">
+            <div className="home-v2-gr-watermark" aria-hidden="true">
+              <img
+                src="/images/home/homepage-v2/google-reviews/google_background.webp"
+                alt=""
+                className="home-v2-gr-watermark-img"
+              />
             </div>
-          ) : (
-            <div className="home-v2-gr-track" ref={trackRef}>
-              {filteredReviews.map((review, idx) => {
-                const author = review.authorName || "Reviewer";
-                const initial = author.trim().charAt(0).toUpperCase() || "R";
-                const branch = review.branchName || "Velachery";
-                const course = getReviewCourse(review);
+            {loading ? (
+              <div className="home-v2-gr-loading">Loading reviews…</div>
+            ) : filteredReviews.length === 0 ? (
+              <div className="home-v2-gr-empty">
+                No reviews for {activeBranch} yet.
+              </div>
+            ) : (
+              <div className="home-v2-gr-track" ref={trackRef}>
+                {filteredReviews.map((review, idx) => {
+                  const author = review.authorName || "Reviewer";
+                  const initial = author.trim().charAt(0).toUpperCase() || "R";
+                  const branch = review.branchName || "Velachery";
+                  const course = getReviewCourse(review);
 
-                return (
-                  <article
-                    key={`${review._id || review.googleReviewId || "r"}-${idx}`}
-                    className="home-v2-gr-card"
-                  >
-                    {/* Card Top: Avatar, Name, Source & G Logo */}
-                    <div className="home-v2-gr-card-head">
-                      <div className="home-v2-gr-card-profile">
-                        <div className="home-v2-gr-avatar" aria-hidden="true">
-                          {initial}
+                  return (
+                    <article
+                      key={`${review._id || review.googleReviewId || "r"}-${idx}`}
+                      className="home-v2-gr-card"
+                    >
+                      {/* Card Top: Avatar, Name, Source & G Logo */}
+                      <div className="home-v2-gr-card-head">
+                        <div className="home-v2-gr-card-profile">
+                          <div className="home-v2-gr-avatar" aria-hidden="true">
+                            {initial}
+                          </div>
+                          <div className="home-v2-gr-user-info">
+                            <h3 className="home-v2-gr-author-name">{author}</h3>
+                            <span className="home-v2-gr-source-label">
+                              Posted on Google
+                            </span>
+                          </div>
                         </div>
-                        <div className="home-v2-gr-user-info">
-                          <h3 className="home-v2-gr-author-name">{author}</h3>
-                          <span className="home-v2-gr-source-label">
-                            Posted on Google
-                          </span>
-                        </div>
+
+                        <img
+                          src="/images/home/homepage-v2/google-reviews/google_logo.webp"
+                          alt="Google"
+                          className="home-v2-gr-card-gicon"
+                          width={20}
+                          height={20}
+                        />
                       </div>
 
-                      <img
-                        src="/images/home/homepage-v2/google-reviews/google_logo.webp"
-                        alt="Google"
-                        className="home-v2-gr-card-gicon"
-                        width={20}
-                        height={20}
-                      />
-                    </div>
+                      {/* Card Rating Stars */}
+                      <Stars rating={Number(review.rating) || 5} />
 
-                    {/* Card Rating Stars */}
-                    <Stars rating={Number(review.rating) || 5} />
+                      {/* Card Review Content with Invisible Mini Scroller */}
+                      <div className="home-v2-gr-card-body">
+                        <ScrollHintText className="home-v2-gr-card-quote">
+                          “{review.text}”
+                        </ScrollHintText>
+                      </div>
 
-                    {/* Card Review Content with Invisible Mini Scroller */}
-                    <div className="home-v2-gr-card-body">
-                      <ScrollHintText className="home-v2-gr-card-quote">
-                        “{review.text}”
-                      </ScrollHintText>
-                    </div>
-
-                    {/* Card Footer Badges: Branch Pin + Course */}
-                    <div className="home-v2-gr-card-footer">
-                      <span className="home-v2-gr-branch-pill">
-                        <img
-                          src="/images/home/homepage-v2/google-reviews/location_icon.webp"
-                          alt=""
-                          className="home-v2-gr-pin-icon"
-                          width={12}
-                          height={12}
-                          aria-hidden="true"
-                        />
-                        {branch}
-                      </span>
-                      <span className="home-v2-gr-course-pill">{course}</span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
+                      {/* Card Footer Badges: Branch Pin + Course */}
+                      <div className="home-v2-gr-card-footer">
+                        <span className="home-v2-gr-branch-pill">
+                          <img
+                            src="/images/home/homepage-v2/google-reviews/location_icon.webp"
+                            alt=""
+                            className="home-v2-gr-pin-icon"
+                            width={12}
+                            height={12}
+                            aria-hidden="true"
+                          />
+                          {branch}
+                        </span>
+                        <span className="home-v2-gr-course-pill">{course}</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {/* Navigation Controls */}
           {filteredReviews.length > 4 && (

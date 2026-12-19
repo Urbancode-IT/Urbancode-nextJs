@@ -215,14 +215,32 @@
 }
 
 .home-v2-hero-desc {
+  position: relative;
   margin: 0 auto 22px;
-  max-width: 600px;
-  font-family: "Satoshi", sans-serif;
+  max-width: 742px;
+  font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 400;
-  font-size: clamp(14px, 1.12vw, 16px);
-  line-height: 1.58;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.6;
   text-align: center;
   color: #7c7c7c;
+}
+
+.home-v2-hero-desc-line {
+  display: block;
+  text-align: center;
+}
+
+.home-v2-hero-desc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .home-v2-hero-actions {
@@ -679,10 +697,11 @@
   }
 
   .home-v2-hero-desc {
-    padding: 0;
-    margin: 0 auto 20px;
-    max-width: 94%;
+    padding: 0 10px;
+    margin: 0 auto 24px;
+    max-width: 742px;
     font-size: 14px;
+    line-height: 1.6;
   }
 
   .home-v2-hero-actions {
@@ -787,7 +806,8 @@
 
   .home-v2-hero-desc {
     max-width: 100%;
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .home-v2-hero-actions {

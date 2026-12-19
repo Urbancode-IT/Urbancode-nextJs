@@ -89,8 +89,8 @@ export const programs = [
     id: "3-month-fsd",
     slug: "3-month-full-stack",
     tag: "",
-    duration: "3 MONTHS",
-    title: "3-Month Full Stack Developer",
+    duration: "3 MONTH",
+    title: "3 Month Development Program",
     description:
       "Job-ready full-stack skills with DevOps and cloud included. Graduate with a Dockerized project.",
     bullets: [],
@@ -105,7 +105,7 @@ export const programs = [
     id: "6-month-ai",
     slug: "6-month-ai-product",
     tag: "",
-    duration: "6 MONTHS",
+    duration: "6 MONTH",
     title: "6-Month AI Product Engineering",
     description:
       "Build, deploy and scale AI-powered products on AWS and Azure, including Kubernetes.",
@@ -687,8 +687,8 @@ export const programDetails = {
   },
 
   "3-month-full-stack": {
-    breadcrumbLabel: "3-Month Full Stack",
-    title: "3-Month Full Stack Developer",
+    breadcrumbLabel: "3 Month Development Program",
+    title: "3 Month Development Program",
     subtitle: "Job-ready full-stack skills with DevOps and cloud included.",
     bookLabel: "Book this program",
     heroTint: "#f3e8d8",

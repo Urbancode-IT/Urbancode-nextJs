@@ -52,9 +52,10 @@
 }
 
 .home-v2-nav.is-scrolled {
-  background: rgba(244, 251, 248, 0.55);
-  backdrop-filter: blur(12px) saturate(1.1);
-  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  /* Trainer-card frost: light plate + blur so page content cannot read through the bar */
+  background: rgba(244, 251, 248, 0.72);
+  backdrop-filter: blur(15.3px);
+  -webkit-backdrop-filter: blur(15.3px);
 }
 
 .home-v2-nav.is-menu-open.is-scrolled {

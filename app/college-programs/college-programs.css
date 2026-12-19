@@ -862,6 +862,18 @@
   z-index: 0;
 }
 
+/* Wide screens: keep the 1440 composition centered, but let the curve fill the viewport. */
+@media (min-width: 1440px) {
+  .cp-hl-fit {
+    overflow: visible;
+  }
+
+  .cp-hl-shape {
+    left: calc(50% - 50vw);
+    width: 100vw;
+  }
+}
+
 .cp-highlights h2 {
   position: absolute;
   left: 104px;
