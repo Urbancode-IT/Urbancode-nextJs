@@ -405,7 +405,7 @@ export default function Courses({
         <Container fluid className="min-vh-100 p-3 p-md-4">
           <Row>
             <Col xs={12}>
-              <h2 className="text-center course-title mb-2">{getCategoryDisplayName(activeCategory)} Courses in {locationName}</h2>
+              <h1 className="text-center course-title mb-2">{getCategoryDisplayName(activeCategory)} Courses in {locationName}</h1>
               <p className="text-center mb-4">
                 {branch
                   ? localizeBranchCourseText(activeCategoryData.subHeading, branch)

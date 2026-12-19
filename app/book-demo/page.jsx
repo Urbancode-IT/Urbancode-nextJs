@@ -246,7 +246,9 @@ const BookDemoContent = () => {
 export default function BookDemoPage() {
   return (
     <Suspense fallback={
-      <div className="book-demo-page-wrapper" style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div className="book-demo-page-wrapper" style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+        {/* Same heading as the loaded form, so the prerendered HTML has an H1. */}
+        <h1 className="h3 fw-bold mt-3 mb-2 text-dark">Book a Demo Session</h1>
         <div className="demo-status-alert loading">Loading Demo Form...</div>
       </div>
     }>

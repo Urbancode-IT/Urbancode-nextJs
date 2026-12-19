@@ -171,7 +171,7 @@ const ContactUs = ({ redirectUrl = '/thankyou', branch = null }) => {
  className={`contact-section contact-us-page${showLoader ? ' contact-hidden' : ' contact-revealed'}`}
  >
  <div className="contact-header">
- <h2>Contact Us</h2>
+ <h1>Contact Us</h1>
  <p>
  {branch
   ? `Reach Urbancode Edutech for IT training at our ${branch.fullName} branch. Ask about courses, hands-on projects, internships, and placement assistance.`

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -16,7 +16,7 @@ const getCourseLink = (data) => {
     if (data.courseLink) return data.courseLink;
     
     const brandLower = data.brand?.toLowerCase() || '';
-    const idLower = data.id?.toLowerCase() || '';
+    const idLower = String(data.id ?? '').toLowerCase();
     
     if (brandLower === 'aws' || idLower.startsWith('aws-')) {
         return '/aws-training-in-chennai';
@@ -31,15 +31,11 @@ const CertificationDetailPage = () => {
     const params = useParams();
     const slug = params.slug;
     const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-    const [data, setData] = useState(null);
-
-    useEffect(() => {
-        if (slug && certificationData[slug]) {
-            setData(certificationData[slug]);
-        } else {
-            setData(certificationData['aws-certified-cloud-practitioner']);
-        }
-    }, [slug]);
+    // Resolve during render (not in an effect) so the server HTML carries the
+    // full certification content and H1 instead of a loading spinner.
+    const data =
+        (slug && certificationData[slug]) ||
+        certificationData['aws-certified-cloud-practitioner'];
 
     if (!data) return (
         <div className="cert-loading">
