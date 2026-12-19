@@ -1,10 +1,12 @@
 import React from 'react';
 import PolicyLayout from '../components/policies/PolicyLayout';
 import PolicySection from '../components/policies/PolicySection';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata = {
   title: 'Terms & Conditions | Urbancode Edutech Solutions',
   description: 'Read the terms and conditions for using Urbancode Edutech Solutions services, courses, and platform.',
+  alternates: { canonical: `${SITE_URL}/terms-and-conditions` },
   openGraph: {
     title: 'Terms & Conditions | Urbancode Edutech Solutions',
     description: 'Guidelines and rules for using our services.',

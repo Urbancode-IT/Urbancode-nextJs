@@ -5,9 +5,9 @@ import { getCourseBranchPath } from "@/lib/branchSeo.mjs";
 const URL = `${SITE_URL}/it-training-institute-in-tirunelveli`;
 
 export const metadata = {
-  title: "IT Training Institute in Tirunelveli | Software Courses | Urbancode",
+  title: "IT Training Institute in Tirunelveli | Urbancode",
   description:
-    "Job-oriented IT training institute in Tirunelveli (South Bye Pass Road). Learn Full Stack, Python, Java, Data Analytics, AWS & Testing with Tamil/English mentorship & placement assistance.",
+    "IT training institute in Tirunelveli (South Bye Pass Road). Full Stack, Python, Java, Data Analytics, AWS and Testing with Tamil and English mentoring.",
   keywords: [
     "IT training institute in Tirunelveli",
     "Software training in Tirunelveli",

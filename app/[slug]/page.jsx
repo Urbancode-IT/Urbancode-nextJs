@@ -6,6 +6,7 @@ import categoryMetaData from "../courses/categoryMetaData";
 import NewInternalCourse from "../components/CourseLayout/NewInternalCourse";
 import { newCourseData } from "../data/newCourseData";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
+import { fitDescription, fitTitle } from "@/lib/seoText.mjs";
 import {
   getBranchBySlug,
   getBranchCourseRouteByPathSlug,
@@ -30,19 +31,19 @@ export const dynamicParams = false;
 
 const TRAINING_DESCRIPTIONS = {
   "dotnet-angular":
-    "Learn C#, ASP.NET Core Web API, Entity Framework, SQL Server and Angular in Chennai. Live online or classroom training at Velachery, Pallikaranai and Tirunelveli with projects and career support.",
+    "Learn C#, ASP.NET Core Web API, Entity Framework, SQL Server and Angular in Chennai, in class or live online, with projects and career support.",
   "automation-testing":
-    "Learn Automation Testing in Chennai with Selenium Java, Playwright TypeScript, Postman API testing and CI/CD pipelines. Online and classroom batches with interview prep and job guarantee pathways.",
+    "Automation Testing course in Chennai: Selenium Java, Playwright TypeScript, Postman API testing and CI/CD pipelines, with interview preparation.",
   "mean-stack":
-    "Build full-stack web apps with MongoDB, Express.js, Angular and Node.js at Urbancode in Chennai and Tirunelveli or live online. Hands-on projects, interview prep and career support.",
+    "MEAN Stack course in Chennai: build full-stack web apps with MongoDB, Express.js, Angular and Node.js. Classroom or live online, with hands-on projects.",
   "aws-devops":
-    "Learn AWS Cloud, Docker, Kubernetes, Jenkins, Terraform and CI/CD pipelines with hands-on labs in Chennai and Tirunelveli or online. Interview preparation and career support included.",
+    "AWS DevOps course in Chennai: AWS Cloud, Docker, Kubernetes, Jenkins, Terraform and CI/CD pipelines with hands-on labs and interview preparation.",
   "data-analytics":
-    "Practical Data Analytics training in Chennai covering Advanced Excel, SQL, Power BI, Tableau and Python analysis with live business case studies and career support.",
+    "Data Analytics course in Chennai covering Advanced Excel, SQL, Power BI, Tableau and Python, with live business case studies and career support.",
   "ai-ml":
-    "Learn Artificial Intelligence and Machine Learning in Chennai with Python, statistics, Scikit-learn, TensorFlow, PyTorch and NLP projects. Online and classroom options with job guarantee support.",
+    "AI and Machine Learning course in Chennai: Python, statistics, Scikit-learn, TensorFlow, PyTorch and NLP projects, in class or live online.",
   "mern-stack":
-    "Learn MERN Stack (MongoDB, Express.js, React, Node.js) with live projects and AI developer workflows in Chennai and online with job guarantee support.",
+    "MERN Stack course in Chennai: MongoDB, Express.js, React and Node.js with live projects and AI developer workflows, in class or live online.",
 };
 
 export async function generateStaticParams() {
@@ -80,10 +81,19 @@ export async function generateMetadata({ params }) {
   const catInfo = getCategoryRouteInfo(slug);
   if (catInfo && catInfo.seoSlug === slug) {
     const meta = categoryMetaData[catInfo.oldSlug];
-    const title = `${catInfo.displayName} Course in Chennai, Tamil Nadu | Urbancode`;
-    const description =
+    // Some category names already end in "Courses" ("Kids Coding Courses").
+    const catLabel = /\bcourses?$/i.test(catInfo.displayName)
+      ? catInfo.displayName
+      : `${catInfo.displayName} Course`;
+    const title = fitTitle([
+      `${catLabel} in Chennai, Tamil Nadu | Urbancode`,
+      `${catLabel} in Chennai | Urbancode`,
+      `${catLabel} in Chennai`,
+    ]);
+    const description = fitDescription(
       meta?.description ||
-      `Explore ${catInfo.displayName} courses in Chennai at Urbancode Edutech. Hands-on training in Velachery, Pallikaranai, Tirunelveli and live online with project mentoring and career support.`;
+        `Explore ${catInfo.displayName} courses in Chennai at Urbancode Edutech. Hands-on training in Velachery, Pallikaranai, Tirunelveli and live online.`
+    );
     const keywords = [
       ...(meta?.keywords || []),
       `${catInfo.displayName} courses in Chennai`,
@@ -136,22 +146,33 @@ export async function generateMetadata({ params }) {
   const catDisplay =
     getCategoryRouteInfo(courseInfo.oldCategorySlug)?.displayName || "IT Training";
 
-  let title = `${displayName} Training in Chennai | Course & Certification | Urbancode`;
+  let title = fitTitle([
+    `${displayName} Training in Chennai | Course & Certification | Urbancode`,
+    `${displayName} Training in Chennai | Urbancode`,
+    `${displayName} Course in Chennai | Urbancode`,
+    `${displayName} Training in Chennai`,
+    `${displayName} Course in Chennai`,
+  ]);
   if (courseInfo.oldCategorySlug === "kidz-space") {
-    title = `${displayName} in Chennai | Urbancode Kids Coding`;
+    title = fitTitle([
+      `${displayName} in Chennai | Urbancode Kids Coding`,
+      `${displayName} in Chennai | Urbancode`,
+      `${displayName} in Chennai`,
+    ]);
   } else if (courseInfo.oldCategorySlug === "app-development") {
     title = "React Native App Development Training in Chennai | Urbancode";
   } else if (courseInfo.oldCategorySlug === "software-testing" && oldCourseSlug === "java") {
-    title = "Core Java for Software Testing Training in Chennai | Urbancode";
+    title = "Core Java for Software Testing in Chennai | Urbancode";
   }
 
   const trainingDesc = courseInfo.trainingSlug
     ? TRAINING_DESCRIPTIONS[courseInfo.trainingSlug]
     : null;
-  const description =
+  const description = fitDescription(
     trainingDesc ||
-    course?.shortDesc ||
-    `${displayName} training in Chennai at Urbancode Edutech — practical ${catDisplay} curriculum, live projects and career support at Velachery, Pallikaranai, Tirunelveli and live online.`;
+      course?.shortDesc ||
+      `${displayName} training in Chennai at Urbancode Edutech: practical ${catDisplay} curriculum and live projects. Classroom and live online batches.`
+  );
 
   const newCourseEntry = courseInfo.trainingSlug
     ? newCourseData[courseInfo.trainingSlug]

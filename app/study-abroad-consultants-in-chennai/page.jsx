@@ -4,9 +4,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 const URL = `${SITE_URL}/study-abroad-consultants-in-chennai`;
 
 export const metadata = {
-  title: "Study Abroad Consultants in Chennai | Velachery Overseas Desk | Urbancode",
+  title: "Overseas Education Consultants in Chennai | Urbancode",
   description:
-    "Trusted Study Abroad consultants in Velachery, Chennai. Get honest university shortlisting, SOP reviews, scholarship research, IELTS/PTE/Duolingo prep and student visa guidance for UK, USA, Canada, Australia, Germany & Ireland.",
+    "Study Abroad consultants in Velachery, Chennai: university shortlisting, SOP reviews, scholarships, IELTS/PTE/Duolingo prep and student visa guidance.",
   keywords: [
     "Study abroad consultants in Chennai",
     "Overseas education consultants in Velachery",

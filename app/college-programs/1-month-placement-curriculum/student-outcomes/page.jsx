@@ -1,7 +1,7 @@
 import StudentOutcomesClient from "../StudentOutcomesClient";
 
 export const metadata = {
-  title: "Student Outcomes & Completion Criteria | College Programs | Urbancode",
+  title: "Student Outcomes & Completion Criteria | Urbancode",
   description:
     "Placement-ready completion criteria and the Concept to Improve model for the 1-month placement training curriculum.",
   alternates: {

@@ -91,7 +91,7 @@ export default async function BranchStudyAbroadPage({ params }) {
           __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
         }}
       />
-      <NewStudyAbroadPage />
+      <NewStudyAbroadPage locationName={branch.fullName} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import CurriculumClient from "./CurriculumClient";
 
 export const metadata = {
-  title: "1-Month Placement Training Curriculum | College Programs | Urbancode",
+  title: "1-Month Placement Training Curriculum | Urbancode",
   description:
     "Structured, practical and interview-oriented 30-day placement curriculum covering 100 coding problems, 100 aptitude questions and 100 technical questions.",
   alternates: {

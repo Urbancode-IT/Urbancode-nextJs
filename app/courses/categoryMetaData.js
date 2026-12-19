@@ -70,7 +70,7 @@ const categoryMetaData = {
  "data-engineering": {
  title: "Data Engineering Courses in Chennai, Tamil Nadu | Urbancode",
  description:
- "Data Engineering with Microsoft Azure in Chennai - SQL, Python, data modelling, Azure Data Factory, Synapse, Spark and Databricks, with placement assistance across Tamil Nadu.",
+ "Data Engineering courses in Chennai: Microsoft Azure and Google Cloud tracks covering SQL, Python, data modelling, pipelines, Spark and Databricks.",
  keywords: [
  "Data engineering course Chennai",
  "Data Engineering with Azure",

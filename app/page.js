@@ -3,9 +3,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/siteConfig';
 import { getBranchBySlug } from '@/lib/branchSeo.mjs';
 
 const defaultMetadata = {
-  title: "IT Training Institute & Study Abroad Consultancy in Chennai | Urbancode",
+  title: "IT Training Institute in Chennai & Study Abroad | Urbancode",
   description:
-    "Explore IT and non-IT courses with 100% job guarantee pathways plus Study Abroad consultancy at Urbancode, Chennai. Classroom training in Velachery, Pallikaranai & Tirunelveli, live online batches, and overseas education guidance in Velachery.",
+    "Job-oriented IT and non-IT courses in Chennai: classroom batches in Velachery, Pallikaranai and Tirunelveli, live online classes and Study Abroad help.",
   verification: {
     google: "WEXErXa5JBg5hZPCEKFY_g1UVf9R3AxHCZYgQWjQspY",
   },
@@ -24,7 +24,7 @@ const defaultMetadata = {
     "Study Abroad Velachery",
   ],
   openGraph: {
-    title: "IT Training Institute & Study Abroad Consultancy in Chennai | Urbancode",
+    title: "IT Training Institute in Chennai & Study Abroad | Urbancode",
     description:
       "Job-ready IT courses in Chennai and Tirunelveli with Tamil/English mentorship, live projects and 100% job guarantee tracks, plus Study Abroad consultancy in Velachery.",
     url: `${SITE_URL}/`,
@@ -42,7 +42,7 @@ const defaultMetadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IT Training Institute & Study Abroad Consultancy in Chennai | Urbancode",
+    title: "IT Training Institute in Chennai & Study Abroad | Urbancode",
     description:
       "Online and classroom IT courses with career guarantee tracks in Chennai, plus Study Abroad consultancy in Velachery.",
     images: [DEFAULT_OG_IMAGE],
@@ -57,7 +57,9 @@ export async function generateMetadata({ searchParams }) {
   const branch = getBranchBySlug(branchSlug);
   if (!branch) return defaultMetadata;
 
-  const title = `IT Training Institute & Study Abroad Consultancy in ${branch.fullName} | Urbancode`;
+  const title = branch.services.studyAbroad
+    ? `IT Courses & Study Abroad in ${branch.fullName} | Urbancode`
+    : `IT Courses in ${branch.fullName} | Classroom & Online | Urbancode`;
   const description =
     `Explore classroom IT training in ${branch.fullName}, online courses, ` +
     "Tamil and English mentoring, placement assistance, and Study Abroad guidance in Velachery.";

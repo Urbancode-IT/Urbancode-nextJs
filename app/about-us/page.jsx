@@ -8,9 +8,9 @@ import EventsSection from "./components/EventsSection";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 
 export const metadata = {
-  title: "About Urbancode | IT & Non-IT Training Institute in Chennai, Tamil Nadu",
+  title: "About Urbancode | IT Training Institute in Chennai",
   description:
-    "Urbancode Edutech is a practical IT & non-IT training institute in Chennai and Tirunelveli offering Full Stack, AI, Data Science, Testing, Cloud, Medical Coding, kids coding and Study Abroad guidance (Velachery desk).",
+    "Urbancode Edutech is a practical IT and non-IT training institute in Chennai and Tirunelveli: Full Stack, AI, Data Science, Testing, Cloud, Medical Coding.",
   keywords: [
     "About Urbancode",
     "IT training institute Chennai",
