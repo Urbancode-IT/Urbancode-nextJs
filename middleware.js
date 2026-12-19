@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  getBranchAwarePath,
   getBranchBySlug,
   getCourseBranchRoute,
   getBranchCourseRouteRecords,
@@ -65,6 +66,26 @@ export function middleware(request) {
     return NextResponse.next();
   }
 
+  // Branch thank-you pages are form redirect targets (noindexed); keep them.
+  if (basePath === "/thankyou") {
+    return rewriteWithBranch(request, basePath, branchSlug);
+  }
+
+  // Only pages with a real branch version (home, course catalog, contact,
+  // branch course pages) may carry a branch suffix. Any other
+  // /<page>/<branch> URL is a duplicate of /<page>: send it permanently to
+  // the page it copies so it drops out of Google's index.
+  const branchVariantPath = getBranchAwarePath(basePath, branchSlug);
+  if (branchVariantPath !== pathname.replace(/\/+$/, "")) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.pathname = branchVariantPath;
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
+  return rewriteWithBranch(request, basePath, branchSlug);
+}
+
+function rewriteWithBranch(request, basePath, branchSlug) {
   const rewrittenUrl = request.nextUrl.clone();
   rewrittenUrl.pathname = basePath;
   rewrittenUrl.searchParams.set("branchSlug", branchSlug);

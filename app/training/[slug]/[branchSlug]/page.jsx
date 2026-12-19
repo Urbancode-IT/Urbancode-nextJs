@@ -66,7 +66,7 @@ export default async function BranchTrainingPage({ params }) {
       interviewHref: `/interview-questions/${route.course.seoSlug.replace(
         /-training-in-chennai$/,
         ""
-      )}/${branch.slug}`,
+      )}`,
     },
     branch
   );
