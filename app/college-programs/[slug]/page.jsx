@@ -5,6 +5,7 @@ import {
   getProgramDetail,
   programSlugs,
 } from "../data";
+import { fitTitle } from "@/lib/seoText.mjs";
 
 export function generateStaticParams() {
   return programSlugs.map((slug) => ({ slug }));
@@ -20,7 +21,11 @@ export async function generateMetadata({ params }) {
   const url = `https://www.urbancode.in/college-programs/${slug}`;
 
   return {
-    title: `${detail.title} | College Programs | Urbancode`,
+    title: fitTitle([
+      `${detail.title} | College Programs | Urbancode`,
+      `${detail.title} | Urbancode College Programs`,
+      `${detail.title} | Urbancode`,
+    ]),
     description: detail.seoDescription || detail.subtitle,
     alternates: { canonical: url },
     openGraph: {

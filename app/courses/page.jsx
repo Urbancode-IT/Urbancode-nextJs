@@ -5,7 +5,7 @@ import { getBranchBySlug, getBranchCourseRouteRecords } from "@/lib/branchSeo.mj
 const defaultMetadata = {
  title: "IT & Coding Courses in Chennai, Tamil Nadu | Urbancode",
  description:
- "Browse Full Stack, AI, Data Engineering, Software Testing, Cloud and more at Urbancode - Velachery & Pallikaranai campuses, Tirunelveli and live online batches with placement assistance.",
+ "Browse Full Stack, AI, Data Engineering, Software Testing, Cloud and more at Urbancode. Classroom batches in Chennai and Tirunelveli, or live online.",
  keywords: [
  "IT courses Chennai",
  "coding courses Tamil Nadu",

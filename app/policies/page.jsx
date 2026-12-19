@@ -1,10 +1,12 @@
 import React from 'react';
 import PolicyLayout from '../components/policies/PolicyLayout';
 import PolicySection from '../components/policies/PolicySection';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata = {
   title: 'Institute Policies | Urbancode Edutech Solutions',
   description: 'Comprehensive institute policies including enrollment, fees, refunds, and training guidelines.',
+  alternates: { canonical: `${SITE_URL}/policies` },
 };
 
 const InstitutePoliciesPage = () => {

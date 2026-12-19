@@ -4,9 +4,9 @@ import Kidz from "./Kidspace";
 
 export const metadata = {
   title:
-    "Coding Courses for Kids | Urbancode Edutech Chennai (Velachery & Pallikaranai)",
+    "Coding Courses for Kids in Chennai | Urbancode",
   description:
-    "Join Urbancode Edutech’s Kids Coding Program in Chennai! Fun and interactive courses in Scratch, Python, Web Development, and Robotics designed for school students aged 8–16.",
+    "Kids coding classes in Chennai: Scratch, Python, web development and robotics for school students aged 8–16, at Urbancode Velachery and Pallikaranai.",
   keywords: [
     "coding courses for kids Chennai",
     "kids programming classes Velachery",

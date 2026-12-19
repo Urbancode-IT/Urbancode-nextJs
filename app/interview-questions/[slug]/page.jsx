@@ -5,6 +5,7 @@ import {
 } from "@/app/data/interviewQuestions";
 import InterviewDetailClient from "../InterviewDetailClient";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
+import { fitDescription, fitTitle } from "@/lib/seoText.mjs";
 
 export const dynamicParams = false;
 
@@ -24,8 +25,15 @@ export async function generateMetadata({ params }) {
   }
 
   const url = `${SITE_URL}${entry.href}`;
-  const title = `${entry.title} Interview Questions & Answers | Practical Prep | Urbancode`;
-  const description = `Master ${entry.questions.length} uncommon, scenario-based ${entry.title} interview questions with detailed practical answers. Train hands-on for real interviews at Urbancode Chennai & Tirunelveli.`;
+  const title = fitTitle([
+    `${entry.title} Interview Questions & Answers | Urbancode`,
+    `${entry.title} Interview Questions & Answers`,
+    `${entry.title} Interview Questions | Urbancode`,
+    `${entry.title} Interview Questions`,
+  ]);
+  const description = fitDescription(
+    `${entry.questions.length} scenario-based ${entry.title} interview questions with detailed, practical answers. Prepare for real interviews with Urbancode, Chennai.`
+  );
 
   return {
     title,

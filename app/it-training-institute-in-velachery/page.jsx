@@ -7,7 +7,7 @@ const URL = `${SITE_URL}/it-training-institute-in-velachery`;
 export const metadata = {
   title: "IT Training Institute in Velachery | Urbancode Edutech",
   description:
-    "Looking for a practical IT training institute in Velachery, Chennai? Join Urbancode near Phoenix Marketcity & Guru Nanak College for Full Stack, Generative AI, Data Analytics, AWS DevOps & Study Abroad counselling.",
+    "IT training institute in Velachery, Chennai, near Phoenix Marketcity. Full Stack, Generative AI, Data Analytics and AWS DevOps, plus Study Abroad help.",
   keywords: [
     "IT training institute in Velachery",
     "Software training institute in Velachery",

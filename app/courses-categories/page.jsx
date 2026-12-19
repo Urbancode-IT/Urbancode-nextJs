@@ -3,9 +3,9 @@
 import CourseCategoryPage from "./CourseCategoryPage";
 
 export const metadata = {
-  title: "IT Course Categories in Chennai | Full Stack, AI, Testing, Cloud",
+  title: "IT Course Categories in Chennai | Full Stack, AI, Testing",
   description:
-    "Browse Urbancode training domains: Full Stack, AI and Data Science, Data Engineering, Software Testing, Cloud and DevOps, Programming, Automation and more. Classroom in Chennai and Tirunelveli plus online batches.",
+    "Browse Urbancode training domains: Full Stack, AI and Data Science, Data Engineering, Software Testing, Cloud and DevOps. Classroom and online batches.",
   keywords: [
     "IT course categories Chennai",
     "Software training in Chennai",

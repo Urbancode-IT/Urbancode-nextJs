@@ -3,9 +3,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 const URL = `${SITE_URL}/pte-coaching-in-chennai`;
 
 export const metadata = {
-  title: "PTE Coaching in Chennai (Velachery) | PTE Academic Prep | Urbancode",
+  title: "PTE Academic Coaching in Chennai (Velachery) | Urbancode",
   description:
-    "Structured PTE Academic coaching in Velachery, Chennai & live online. Practise Speaking & Writing, Reading and Listening item tasks across the 10–90 score scale with Study Abroad consultancy support.",
+    "PTE Academic coaching in Velachery, Chennai and live online. Practise Speaking, Writing, Reading and Listening tasks across the 10–90 score scale.",
   keywords: [
     "PTE coaching in Chennai",
     "PTE training in Velachery",

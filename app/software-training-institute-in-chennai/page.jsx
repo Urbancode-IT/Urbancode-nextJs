@@ -4,9 +4,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 const URL = `${SITE_URL}/software-training-institute-in-chennai`;
 
 export const metadata = {
-  title: "Software Training Institute in Chennai | 75+ IT Courses | Urbancode",
+  title: "Software Training Institute in Chennai | Urbancode",
   description:
-    "Explore practical software training courses in Chennai at Urbancode Edutech. Generative AI, Full Stack Development, Data Engineering, Cloud DevOps, Software Testing & Medical Coding in Velachery, Pallikaranai, Tirunelveli and live online.",
+    "Practical software training in Chennai: Generative AI, Full Stack, Data Engineering, Cloud DevOps, Testing and Medical Coding, in class or online.",
   keywords: [
     "Software training institute in Chennai",
     "IT coaching centre in Chennai",

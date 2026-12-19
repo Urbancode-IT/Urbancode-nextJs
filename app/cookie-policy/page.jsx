@@ -1,10 +1,12 @@
 import React from 'react';
 import PolicyLayout from '../components/policies/PolicyLayout';
 import PolicySection from '../components/policies/PolicySection';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata = {
   title: 'Cookie Policy | Urbancode Edutech Solutions',
   description: 'Learn how Urbancode Edutech Solutions uses cookies and similar technologies to enhance your experience.',
+  alternates: { canonical: `${SITE_URL}/cookie-policy` },
 };
 
 const CookiePolicyPage = () => {

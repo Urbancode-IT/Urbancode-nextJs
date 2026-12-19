@@ -1,10 +1,12 @@
 import React from 'react';
 import PolicyLayout from '../components/policies/PolicyLayout';
 import PolicySection from '../components/policies/PolicySection';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata = {
   title: 'Disclaimer | Urbancode Edutech Solutions',
   description: 'General information, educational, and technical disclaimers for Urbancode Edutech Solutions.',
+  alternates: { canonical: `${SITE_URL}/disclaimer` },
 };
 
 const DisclaimerPage = () => {

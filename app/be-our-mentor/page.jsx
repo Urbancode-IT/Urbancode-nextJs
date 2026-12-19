@@ -3,9 +3,9 @@
 import Mentor from "./Mentor";
 
 export const metadata = {
-  title: "Become a Mentor, Trainer & Educator at Urbancode | Inspire Future Developers",
+  title: "Become a Mentor or Trainer at Urbancode | Teach IT Skills",
   description:
-    "Join Urbancode Edutech as a mentor, trainer, or educator to guide aspiring developers. Teach, inspire, and shape the next generation of IT professionals with Urbancode.",
+    "Join Urbancode Edutech as a mentor, trainer or educator. Teach practical IT skills and help aspiring developers in Chennai start their careers.",
   keywords: [
     "Urbancode mentor",
     "Become a mentor Urbancode",

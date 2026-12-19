@@ -4,9 +4,9 @@ import App from "./internship";
 
 export const metadata = {
   title:
-    "Internship Offers with Urbancode | IT & Software Internship in Chennai (Velachery & Pallikaranai)",
+    "IT & Software Internships in Chennai | Urbancode",
   description:
-    "Apply for IT internships at Urbancode Edutech in Chennai. Gain real-world experience in MERN Stack, Web Development, Python, Data Science, and Software Testing with placement assistance.",
+    "Apply for IT internships at Urbancode Edutech, Chennai. Get hands-on experience in MERN Stack, web development, Python, Data Science and Software Testing.",
   keywords: [
     "IT internship Chennai",
     "MERN stack internship",

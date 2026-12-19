@@ -16,6 +16,7 @@ export const certifications = {
         featured: true,
         featuredByBrand: true,
         description: 'Master the art of designing distributed systems on AWS. One of the most valued certifications in the cloud industry.',
+        seoDescription: 'AWS Solutions Architect Associate training in Chennai: designing resilient, high-performing, secure and cost-optimised architectures. 40 hours, 14 modules.',
         learningPoints: [
             'Designing resilient architectures on AWS',
             'Designing high-performing architectures',
@@ -205,6 +206,7 @@ export const certifications = {
         courseCount: '14 modules',
         description: 'Master the art of designing distributed systems on AWS. One of the most valued certifications in the cloud industry.',
         fullDescription: 'This track focuses on the design of cost-efficient, fault-tolerant, and scalable distributed systems on AWS. It covers all key areas of the SAA-C03 exam including compute, storage, database, networking, and security.',
+        seoDescription: 'AWS Certified Solutions Architect Associate (SAA-C03) exam prep in Chennai: compute, storage, databases, networking and security on AWS. 35-hour track.',
         slug: 'aws-solution-architect',
         featured: true,
         certificateSample: '/images/certifications/aws-sample.png',

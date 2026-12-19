@@ -93,7 +93,7 @@ export default function HomeV2Hero({ branch = null }) {
  <div className="home-v2-hero-inner">
         <h1 className="home-v2-hero-title">
           <span className="home-v2-hero-line">
-            IT Training Institute and Study
+            IT Training Institute and Study{" "}
           </span>
           <span className="home-v2-hero-line">
             Abroad Consultancy in{" "}

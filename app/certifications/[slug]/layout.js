@@ -1,14 +1,24 @@
 import { certifications } from "@/app/data/certificationData";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../../lib/siteConfig";
+import { fitDescription, fitTitle } from "../../../lib/seoText.mjs";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const data = certifications?.[slug];
   const name = data?.title || data?.name || slug?.replace(/-/g, " ");
-  const title = `${name} Certification Training in Chennai | Urbancode`;
-  const description =
-    data?.description ||
-    `${name} certification training at Urbancode Edutech Chennai, Tamil Nadu — expert mentors and placement-focused prep.`;
+  const title = fitTitle([
+    `${name} Certification Training in Chennai | Urbancode`,
+    `${name} Certification Training in Chennai`,
+    `${name} Training in Chennai | Urbancode`,
+    `${name} Training in Chennai`,
+    `${name} Certification | Urbancode`,
+    `${name} | Urbancode`,
+  ]);
+  const description = fitDescription(
+    data?.seoDescription ||
+      data?.description ||
+      `${name} certification training at Urbancode Edutech, Chennai, with mentor-led exam preparation.`
+  );
   const url = `${SITE_URL}/certifications/${slug}`;
 
   return {

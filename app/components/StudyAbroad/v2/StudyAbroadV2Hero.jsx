@@ -19,7 +19,7 @@ const DESTINATIONS = [
   { name: "Uzbekistan", flag: `${HERO_ASSETS}/Uzbekistan-flag.webp` },
 ];
 
-export default function StudyAbroadV2Hero() {
+export default function StudyAbroadV2Hero({ locationName = null }) {
   const tickerItems = [...DESTINATIONS, ...DESTINATIONS];
 
   const handleStudyIeltsClick = (e) => {
@@ -47,10 +47,18 @@ export default function StudyAbroadV2Hero() {
 
         <div className="sa-v2-hero-content">
           <h1 id="sa-v2-hero-title" className="sa-v2-hero-title">
-            Study Abroad Consultants
+            Study Abroad Consultants{" "}
             <br />
-            in Velachery,{" "}
-            <span className="sa-v2-hero-title-accent">Chennai</span>
+            {locationName ? (
+              <>
+                in {locationName},{" "}
+                <span className="sa-v2-hero-title-accent">Chennai</span>
+              </>
+            ) : (
+              <>
+                in <span className="sa-v2-hero-title-accent">Chennai</span>
+              </>
+            )}
           </h1>
 
           <p className="sa-v2-hero-desc">
