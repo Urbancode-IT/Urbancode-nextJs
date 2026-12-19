@@ -4,9 +4,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 const URL = `${SITE_URL}/100-percent-job-guaranteed-courses-in-chennai`;
 
 export const metadata = {
-  title: "100% Job Guaranteed Courses in Chennai | IT Career Tracks | Urbancode",
+  title: "100% Job Guaranteed Courses in Chennai | Urbancode",
   description:
-    "Explore career-focused 100% Job Guaranteed IT courses in Chennai at Urbancode. MERN Stack, MEAN Stack, .NET Angular, Data Analytics, AI & ML, Automation Testing & AWS DevOps with eligibility terms, projects & interview drives.",
+    "Job guarantee IT career tracks in Chennai: MERN, MEAN, .NET Angular, Data Analytics, AI & ML, Automation Testing and AWS DevOps. Eligibility terms apply.",
   keywords: [
     "100% job guaranteed courses in Chennai",
     "Job guaranteed IT courses in Chennai",

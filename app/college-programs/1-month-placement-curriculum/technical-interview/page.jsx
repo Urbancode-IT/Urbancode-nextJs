@@ -2,7 +2,7 @@ import PracticeLibraryClient from "../PracticeLibraryClient";
 import { technicalLibrary } from "../practiceLibraryData";
 
 export const metadata = {
-  title: "100 Technical Interview Questions | College Programs | Urbancode",
+  title: "100 Technical Interview Questions for Placements | Urbancode",
   description:
     "Grouped by subtopic and numbered 1–100. Practise concise spoken answers for technical interview preparation.",
   alternates: {

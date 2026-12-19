@@ -3,7 +3,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 export const metadata = {
   title: "Study Abroad Consultants in Chennai | Velachery | Urbancode",
   description:
-    "Explore overseas education with Study Abroad counselling at Urbancode, Velachery, Chennai. Get guidance on USA, UK, Canada, Australia, Germany, Ireland, New Zealand, Singapore, MBBS options, scholarships and visa documentation.",
+    "Study Abroad counselling at Urbancode Velachery, Chennai: USA, UK, Canada, Australia, Germany, Ireland, MBBS abroad, scholarships and visa documentation.",
   keywords: [
     "Study Abroad Consultants in Chennai",
     "study abroad consultants Velachery",

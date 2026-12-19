@@ -10,6 +10,7 @@ import {
 import { FiPlus, FiMinus, FiDownload } from "react-icons/fi";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import ProgramCohorts from "./ProgramCohorts";
+import CourseEnquiryPanel from "./CourseEnquiryPanel";
 
 import EnquiryFormModal from "@/app/components/common/EnquiryFormModal.jsx";
 import CourseAssistant from "@/app/components/CourseAssistant/CourseAssistant";
@@ -277,6 +278,18 @@ const NewInternalCourse = ({
                 </div>
             </section>
 
+
+            {/* 2.5. FEES, BATCHES & INLINE ENQUIRY */}
+            <CourseEnquiryPanel
+                courseName={heroDisplayTitle || "Course"}
+                seoSlug={data.seoSlug}
+                duration={
+                    data.duration ||
+                    highlightsData.find((h) => h.label === "Duration")?.value
+                }
+                branch={branch}
+                thankYouUrl={thankYouUrl}
+            />
 
             {/* 3. TOOLS COVERED */}
             {!data.isKidsSpace && toolsData && toolsData.length > 0 && (

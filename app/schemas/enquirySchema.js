@@ -166,3 +166,9 @@ export const portfolioProjectFormSchema = baseEnquirySchema.extend({
 
 
 
+
+// Inline "fees & batch dates" form on course pages
+export const courseCallbackSchema = baseEnquirySchema.extend({
+  message: z.string().optional(),
+  mode: z.string().min(1, "Please choose a mode"),
+});

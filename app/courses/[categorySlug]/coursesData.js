@@ -2277,7 +2277,7 @@ const coursesData = {
 
  {
  title: "Microsoft SharePoint",
- shortDesc: "Microsoft SharePoint course in Chennai - modern sites, metadata, SPFx web parts and Power Automate workflows for enterprise collaboration roles at Urbancode.",
+ shortDesc: "Microsoft SharePoint course in Chennai - modern sites, metadata, SPFx web parts and Power Automate workflows for enterprise collaboration roles.",
  desc: "Master enterprise content management with Microsoft SharePoint. Learn to build modern sites, manage metadata, develop custom SPFx web parts, and automate workflows with Power Automate.",
  rating: 4.8,
  duration: "1.5 months",

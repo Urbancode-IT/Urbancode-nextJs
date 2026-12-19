@@ -3,9 +3,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 const URL = `${SITE_URL}/duolingo-coaching-in-chennai`;
 
 export const metadata = {
-  title: "Duolingo Coaching in Chennai (DET Prep) | Velachery | Urbancode",
+  title: "Duolingo English Test Coaching in Chennai | Urbancode",
   description:
-    "Duolingo English Test (DET) coaching in Velachery, Chennai & live online. Train across adaptive Literacy, Comprehension, Conversation & Production (10–160 scale) with Study Abroad consultancy support.",
+    "Duolingo English Test (DET) coaching in Velachery, Chennai and live online. Practise Literacy, Comprehension, Conversation and Production skills.",
   keywords: [
     "Duolingo coaching in Chennai",
     "Duolingo English Test preparation Chennai",

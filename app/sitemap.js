@@ -7,6 +7,12 @@ import {
 } from "../lib/seoRoutesData.mjs";
 import { ALL_INTERVIEW_ENTRIES } from "./data/interviewQuestions";
 import { BRANCHES } from "../lib/branchSeo.mjs";
+import lastmodManifest from "../lib/data/sitemapLastmod.json";
+import {
+  SITEMAP_SOURCES,
+  newestDate,
+  staticRouteSources,
+} from "../lib/sitemapSources.mjs";
 
 const STUDY_ABROAD_COUNTRIES = [
   "usa",
@@ -34,13 +40,31 @@ const SEO_LANDING_PAGES = [
   "/software-training-institute-in-chennai",
 ];
 
-function entry(path, priority = 0.7, changeFrequency = "weekly") {
+/**
+ * One sitemap URL. `lastModified` is the real last-edited date of the page's
+ * sources (see lib/sitemapSources.mjs), or a date passed in directly (blog
+ * posts). When no date is known it is left out rather than faked.
+ */
+function entry(path, priority = 0.7, changeFrequency = "weekly", sources) {
+  const lastModified =
+    sources instanceof Date
+      ? sources
+      : newestDate(
+          lastmodManifest,
+          sources || staticRouteSources(lastmodManifest, path)
+        );
   return {
     url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency,
     priority,
   };
+}
+
+/** Blog dates are stored as "26 Nov 2026". */
+function blogDate(blog) {
+  const date = blog?.date ? new Date(`${blog.date} 00:00:00 UTC`) : null;
+  return date && !Number.isNaN(date.getTime()) ? date : undefined;
 }
 
 export default function sitemap() {
@@ -50,7 +74,7 @@ export default function sitemap() {
     entry("/contact-us", 0.8),
     entry("/courses", 0.9, "daily"),
     entry("/courses-categories", 0.85),
-    entry("/study-abroad", 0.9),
+    entry("/study-abroad", 0.9, "weekly", SITEMAP_SOURCES.studyAbroadHub),
     entry("/kids-courses", 0.8),
     entry("/college-programs", 0.85),
     entry("/college-programs/1-day-bootcamp", 0.8),
@@ -80,36 +104,41 @@ export default function sitemap() {
   ];
 
   const categoryRoutes = CATEGORY_SEO_ROUTES.map((cat) =>
-    entry(`/${cat.seoSlug}`, 0.85, "weekly")
+    entry(`/${cat.seoSlug}`, 0.85, "weekly", SITEMAP_SOURCES.category)
   );
 
   const courseRoutes = COURSE_SEO_ROUTES.map((course) =>
-    entry(`/${course.seoSlug}`, 0.9, "weekly")
+    entry(`/${course.seoSlug}`, 0.9, "weekly", SITEMAP_SOURCES.course)
   );
 
   // Branch course pages (/<course>-training-in-<branch>) are left out on
   // purpose: they canonicalise to the Chennai course page, and a sitemap
   // should only list canonical URLs. Branch hubs below stay listed.
   const branchHomeRoutes = Object.values(BRANCHES).flatMap((branch) => [
-    entry(`/${branch.slug}`, 0.85, "weekly"),
-    entry(`/courses/${branch.slug}`, 0.85, "weekly"),
-    entry(`/contact-us/${branch.slug}`, 0.85, "weekly"),
+    entry(`/${branch.slug}`, 0.85, "weekly", SITEMAP_SOURCES.branchHome),
+    entry(`/courses/${branch.slug}`, 0.85, "weekly", SITEMAP_SOURCES.branchCourses),
+    entry(`/contact-us/${branch.slug}`, 0.85, "weekly", SITEMAP_SOURCES.branchContact),
   ]);
 
   const blogRoutes = (Array.isArray(blogsData) ? blogsData : [])
     .filter((blog) => blog?.slug)
-    .map((blog) => entry(`/blogs/${blog.slug}`, 0.7, "monthly"));
+    .map((blog) =>
+      entry(`/blogs/${blog.slug}`, 0.7, "monthly", blogDate(blog) || [])
+    );
 
   const studyAbroadRoutes = [
     ...STUDY_ABROAD_COUNTRIES.map((country) =>
-      entry(`/study-abroad/${country}`, 0.8)
+      entry(`/study-abroad/${country}`, 0.8, "weekly", [
+        `app/study-abroad/${country}`,
+        ...SITEMAP_SOURCES.studyAbroadCountry,
+      ])
     ),
-    entry("/study-abroad/velachery", 0.85),
+    entry("/study-abroad/velachery", 0.85, "weekly", SITEMAP_SOURCES.studyAbroadBranch),
     ...ENGLISH_PROFICIENCY_PAGES.map((ep) => entry(ep, 0.85)),
   ];
 
   const certificationRoutes = Object.keys(certifications || {}).map((slug) =>
-    entry(`/certifications/${slug}`, 0.7)
+    entry(`/certifications/${slug}`, 0.7, "weekly", SITEMAP_SOURCES.certification)
   );
 
   const seoLandingRoutes = SEO_LANDING_PAGES.map((path) =>
@@ -117,8 +146,10 @@ export default function sitemap() {
   );
 
   const interviewRoutes = [
-    entry("/interview-questions", 0.85, "weekly"),
-    ...ALL_INTERVIEW_ENTRIES.map((item) => entry(item.href, 0.8, "weekly")),
+    entry("/interview-questions", 0.85, "weekly", SITEMAP_SOURCES.interviewHub),
+    ...ALL_INTERVIEW_ENTRIES.map((item) =>
+      entry(item.href, 0.8, "weekly", SITEMAP_SOURCES.interview)
+    ),
   ];
 
   return [

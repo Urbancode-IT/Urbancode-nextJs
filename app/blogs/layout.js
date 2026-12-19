@@ -1,7 +1,7 @@
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 
 export const metadata = {
-  title: "IT Career Blogs & Learning Guides | Urbancode Edutech Chennai",
+  title: "IT Career Blogs & Learning Guides | Urbancode Chennai",
   description:
     "Practical guides on Full Stack, AI, testing, cloud, IELTS, and careers from Urbancode Edutech — Chennai & Tamil Nadu’s job-oriented training institute.",
   keywords: [

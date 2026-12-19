@@ -3,49 +3,49 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 const COUNTRIES = {
   usa: {
     name: "USA",
-    title: "Study in USA from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in the USA from Chennai | Urbancode Study Abroad",
     description:
-      "Study in the USA with Urbancode Study Abroad in Velachery, Chennai. Get university shortlisting, SOP guidance, IELTS prep support and visa documentation counselling for Tamil Nadu students.",
+      "Study in the USA with Urbancode Study Abroad, Velachery, Chennai: university shortlisting, SOP guidance, IELTS prep and visa documentation counselling.",
   },
   uk: {
     name: "UK",
-    title: "Study in UK from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in the UK from Chennai | Urbancode Study Abroad",
     description:
-      "UK admissions support from Urbancode Study Abroad in Velachery, Chennai. Course selection, IELTS prep guidance, applications and visa documentation support for Tamil Nadu students.",
+      "UK admissions support from Urbancode Study Abroad in Velachery, Chennai: course selection, IELTS guidance, applications and visa documentation.",
   },
   canada: {
     name: "Canada",
-    title: "Study in Canada from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in Canada from Chennai | Urbancode Study Abroad",
     description:
-      "Canada study abroad consultants in Velachery, Chennai helping Tamil Nadu students with college shortlisting, applications, IELTS/PTE prep guidance and visa documentation support.",
+      "Canada study abroad consultants in Velachery, Chennai: college shortlisting, applications, IELTS/PTE prep guidance and visa documentation support.",
   },
   australia: {
     name: "Australia",
-    title: "Study in Australia from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in Australia from Chennai | Urbancode Study Abroad",
     description:
       "Australia university admissions and visa documentation guidance from Urbancode Study Abroad in Velachery, Chennai for Tamil Nadu students.",
   },
   germany: {
     name: "Germany",
-    title: "Study in Germany from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in Germany from Chennai | Urbancode Study Abroad",
     description:
       "Germany study abroad counselling in Velachery, Chennai for public universities, applications, language/IELTS guidance and visa documentation support.",
   },
   ireland: {
     name: "Ireland",
-    title: "Study in Ireland from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in Ireland from Chennai | Urbancode Study Abroad",
     description:
-      "Ireland education consultants in Velachery, Chennai offering admissions guidance, IELTS support and visa documentation counselling for Tamil Nadu applicants.",
+      "Ireland education consultants in Velachery, Chennai offering admissions guidance, IELTS support and visa documentation counselling for Tamil Nadu students.",
   },
   "new-zealand": {
     name: "New Zealand",
-    title: "Study in New Zealand from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in New Zealand from Chennai | Urbancode Study Abroad",
     description:
       "New Zealand study abroad guidance from Velachery, Chennai covering universities, applications, IELTS coaching support and visa documentation counselling.",
   },
   singapore: {
     name: "Singapore",
-    title: "Study in Singapore from Chennai (Velachery) | Urbancode Study Abroad",
+    title: "Study in Singapore from Chennai | Urbancode Study Abroad",
     description:
       "Singapore education consultants in Velachery, Chennai helping with institute shortlisting, applications and visa documentation guidance.",
   },

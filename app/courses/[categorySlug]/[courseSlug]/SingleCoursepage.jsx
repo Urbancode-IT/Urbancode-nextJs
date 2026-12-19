@@ -90,6 +90,7 @@ export default function SingleCoursepage({
       ...newCourseData[newCourseKey],
       batches: course.batches || newCourseData[newCourseKey].batches,
       interviewHref,
+      seoSlug: routeInfo?.seoSlug,
     };
     return (
       <NewInternalCourse
@@ -213,6 +214,8 @@ export default function SingleCoursepage({
     batches: course.batches,
     subCourses: course.subCourses,
     interviewHref,
+    seoSlug: routeInfo?.seoSlug,
+    duration: categorySlug === "kidz-space" ? course.duration : undefined,
   };
 
   return (

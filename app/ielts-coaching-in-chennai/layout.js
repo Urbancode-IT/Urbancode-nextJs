@@ -3,9 +3,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "../../lib/siteConfig";
 const URL = `${SITE_URL}/ielts-coaching-in-chennai`;
 
 export const metadata = {
-  title: "IELTS Coaching in Chennai (Velachery) | Academic & General | Urbancode",
+  title: "IELTS Coaching in Chennai (Velachery) | Urbancode",
   description:
-    "Structured IELTS coaching in Velachery, Chennai & live online. Master Listening, Reading, Writing and Speaking (Band 0–9) with 30h/20h/12h tracks, mock tests and Study Abroad consultancy support.",
+    "IELTS coaching in Velachery, Chennai and live online. Listening, Reading, Writing and Speaking practice with 30h, 20h and 12h tracks and mock tests.",
   keywords: [
     "IELTS coaching in Chennai",
     "IELTS training in Velachery",

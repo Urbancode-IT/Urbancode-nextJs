@@ -4,6 +4,7 @@ import Link from 'next/link';
 import '../../components/blog/blog.css';
 import BlogFaq from '../../components/blog/BlogFaq';
 import blogsData from '../../../lib/data/blogsData.json';
+import { fitDescription, fitTitle } from '../../../lib/seoText.mjs';
 
 // Generate static params for dynamic routes (required for output: export)
 export async function generateStaticParams() {
@@ -23,8 +24,12 @@ export async function generateMetadata({ params }) {
         };
     }
 
-    const title = blog.metaTitle || `${blog.title} | UrbanCode Blogs`;
-    const description = blog.metaDescription || blog.excerpt;
+    const title = fitTitle([
+        blog.metaTitle,
+        `${blog.title} | Urbancode Blog`,
+        blog.title,
+    ]);
+    const description = fitDescription(blog.metaDescription || blog.excerpt);
     const image = blog.image
         ? `https://www.urbancode.in${blog.image}`
         : 'https://www.urbancode.in/images/home/og-image.jpg';
@@ -47,7 +52,7 @@ export async function generateMetadata({ params }) {
             },
         },
         openGraph: {
-            title: blog.metaTitle || blog.title,
+            title,
             description,
             url,
             siteName: 'Urbancode Edutech',
@@ -66,7 +71,7 @@ export async function generateMetadata({ params }) {
         },
         twitter: {
             card: 'summary_large_image',
-            title: blog.metaTitle || blog.title,
+            title,
             description,
             images: [image],
         },

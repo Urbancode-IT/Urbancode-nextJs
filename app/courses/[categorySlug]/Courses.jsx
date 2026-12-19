@@ -527,7 +527,13 @@ export default function Courses({
 
                               <Card.Body className="p-0 pt-3">
                                 <Card.Title className="card-course-title course-card-title-shine">
-                                  {cardHeadingTitle}
+                                  <Link
+                                    href={courseHref}
+                                    className="course-card-title-link"
+                                    onClick={(event) => event.stopPropagation()}
+                                  >
+                                    {cardHeadingTitle}
+                                  </Link>
                                 </Card.Title>
                                 <Card.Text className="text-muted course-desc">
                                   {course.desc}

@@ -9,9 +9,9 @@ import {
 import { SITE_URL } from "@/lib/siteConfig";
 
 const defaultMetadata = {
-  title: "Contact Urbancode | IT Training in Velachery, Pallikaranai & Tirunelveli",
+  title: "Contact Urbancode | Velachery, Pallikaranai & Tirunelveli",
   description:
-    "Contact Urbancode Edutech for IT courses and counselling. Visit classroom branches in Velachery, Pallikaranai (Chennai) and Tirunelveli, or join live online batches across Tamil Nadu. Ask about courses, internships and Study Abroad guidance in Velachery.",
+    "Contact Urbancode about IT courses, internships and Study Abroad counselling. Visit Velachery, Pallikaranai or Tirunelveli, or join a live online batch.",
   keywords: [
     "Contact Urbancode Chennai",
     "Urbancode Velachery",

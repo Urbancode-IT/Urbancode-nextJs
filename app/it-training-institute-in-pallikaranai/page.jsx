@@ -7,7 +7,7 @@ const URL = `${SITE_URL}/it-training-institute-in-pallikaranai`;
 export const metadata = {
   title: "IT Training Institute in Pallikaranai | Urbancode Edutech",
   description:
-    "Practical IT & software training institute in Pallikaranai, Chennai (Kamakoti Nagar). Weekday & weekend classroom batches for Full Stack, Data Analytics, Python, Software Testing & AWS.",
+    "IT and software training institute in Pallikaranai, Chennai (Kamakoti Nagar). Weekday and weekend batches: Full Stack, Data Analytics, Python, Testing.",
   keywords: [
     "IT training institute in Pallikaranai",
     "Software training in Pallikaranai",

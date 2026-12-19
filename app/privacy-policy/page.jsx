@@ -1,10 +1,12 @@
 import React from 'react';
 import PolicyLayout from '../components/policies/PolicyLayout';
 import PolicySection from '../components/policies/PolicySection';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata = {
   title: 'Privacy Policy | Urbancode Edutech Solutions',
   description: 'Your privacy is important to us. Learn how Urbancode Edutech Solutions collects, uses, and protects your information.',
+  alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: {
     title: 'Privacy Policy | Urbancode Edutech Solutions',
     description: 'Learn about our data collection and protection practices.',

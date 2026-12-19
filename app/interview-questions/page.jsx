@@ -5,9 +5,9 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 const URL = `${SITE_URL}/interview-questions`;
 
 export const metadata = {
-  title: "IT & Career Interview Questions & Practical Prep | Urbancode Chennai",
+  title: "IT Interview Questions & Answers by Course | Urbancode",
   description:
-    "Explore 820+ tricky, scenario-based interview questions across 82 courses at Urbancode Edutech. Practical mock interview training in Velachery, Pallikaranai, Tirunelveli and live online.",
+    "820+ scenario-based interview questions across 82 courses with practical answers. Mock interview training in Velachery, Pallikaranai, Tirunelveli, online.",
   keywords: [
     "IT interview questions and answers",
     "Practical interview preparation Chennai",
