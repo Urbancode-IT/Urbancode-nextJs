@@ -293,7 +293,7 @@ const CourseCategoryPage = () => {
 
       {/* Courses Header */}
       <div className="courses-header text-center">
-        <h2 className="courses-title">Course <span className="text-shine">Categories</span></h2>
+        <h1 className="courses-title">Course <span className="text-shine">Categories</span></h1>
         <p className="courses-subtitle">
           Explore our comprehensive IT training courses. Master the industry-relevant software skills that drive today's digital world and securely launch your tech career with Urbancode.
         </p>

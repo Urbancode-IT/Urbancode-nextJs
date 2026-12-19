@@ -4,7 +4,7 @@ import React from "react";
 import { FaChild, FaUserGraduate, FaChalkboardTeacher, FaGamepad, FaLanguage, FaPuzzlePiece, FaLightbulb, FaCertificate, FaClock, FaBriefcase, FaCheckCircle, FaCalendarAlt, FaSnowflake } from "react-icons/fa";
 import { getToolsForCourse } from "@/app/data/courseToolsByTitle";
 import coursesData from "../coursesData";
-import { findCategoryEntry, findCourseBySlug, getCourseDisplayName, getCourseRouteByOldSlugs } from "@/lib/courseSlugs";
+import { findCategoryEntry, findCourseBySlug, getCourseDisplayName, getCoursePath, getCourseRouteByOldSlugs } from "@/lib/courseSlugs";
 import './styles.css';
 import { newCourseData } from "@/app/data/newCourseData";
 import NewInternalCourse from "@/app/components/CourseLayout/NewInternalCourse";
@@ -198,6 +198,9 @@ export default function SingleCoursepage({
         courseSlug,
         categorySlug,
         courseTitle: displayCourseTitle,
+        coursePath: routeInfo
+          ? `/${routeInfo.seoSlug}`
+          : getCoursePath(categorySlug, course.title),
         duration: course.duration,
         modules: (course.courseContentData || [])
           .map((m) => m.title)

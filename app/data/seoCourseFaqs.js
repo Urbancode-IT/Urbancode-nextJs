@@ -1796,13 +1796,18 @@ export function getCourseFaqList({
   courseSlug,
   categorySlug,
   courseTitle,
+  coursePath,
   duration = "",
   modules = [],
 }) {
+  // `courseTitle` is the display name used in the copy. It is not always the
+  // title the route table is keyed on (e.g. "Angular Development" vs "Angular"),
+  // so callers pass the real course path; fall back to the course slug.
   const courseHref =
-    categorySlug && courseSlug
-      ? getCoursePath(categorySlug, courseTitle || courseSlug)
-      : "/courses-categories";
+    coursePath ||
+    (categorySlug && courseSlug
+      ? getCoursePath(categorySlug, courseSlug)
+      : "/courses-categories");
   const courseLabel = courseTitle || "this course";
   const courseLink = `[${courseLabel}](${courseHref})`;
   const isKids = categorySlug === "kidz-space";

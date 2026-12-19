@@ -124,7 +124,7 @@
   text-align: center;
 }
 
-.contact-us-page .contact-header h2 {
+.contact-us-page .contact-header h1 {
   font-size: var(--section-title-size);
   font-weight: var(--section-title-weight);
   line-height: var(--section-title-lh);
