@@ -72,8 +72,7 @@ export async function generateMetadata({ params }) {
     return getBranchCourseMetadata(
       branchRoute.course,
       courseData,
-      branch,
-      `${SITE_URL}${branchRoute.path}`
+      branch
     );
   }
 
