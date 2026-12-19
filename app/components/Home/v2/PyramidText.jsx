@@ -152,12 +152,69 @@ function scoreLayout(widths, isMobile) {
   return score;
 }
 
+const WEAK_LINE_END = new Set(["and", "with", "in", "our", "are", "the", "a"]);
+
+function splitsStudyAbroad(words, breakIndex) {
+  return words[breakIndex - 1] === "Study" && words[breakIndex] === "Abroad";
+}
+
+function buildThreeLinePyramid(words, width, measure) {
+  if (words.length < 9 || width <= 0) return null;
+
+  const minDrop = width < 640 ? 10 : width < 860 ? 18 : 28;
+  let best = null;
+
+  for (let firstBreak = 4; firstBreak <= words.length - 6; firstBreak += 1) {
+    if (splitsStudyAbroad(words, firstBreak)) continue;
+
+    for (let secondBreak = firstBreak + 3; secondBreak <= words.length - 3; secondBreak += 1) {
+      if (splitsStudyAbroad(words, secondBreak)) continue;
+
+      const line1 = words.slice(0, firstBreak);
+      const line2 = words.slice(firstBreak, secondBreak);
+      const line3 = words.slice(secondBreak);
+      const w1 = measureLine(line1, measure);
+      const w2 = measureLine(line2, measure);
+      const w3 = measureLine(line3, measure);
+
+      if (w1 > width || w2 > width || w3 > width) continue;
+
+      const drop1 = w1 - w2;
+      const drop2 = w2 - w3;
+      if (drop1 < minDrop || drop2 < minDrop) continue;
+      if (w3 < w1 * 0.42 || w3 > w1 * 0.86) continue;
+
+      let score = drop1 + drop2;
+      score -= Math.abs(drop1 - drop2) * 1.6;
+      score -= Math.abs(w1 - width * 0.94) * 0.18;
+      if (line3.length < 4) score -= 40;
+      if (WEAK_LINE_END.has(line1[line1.length - 1])) score -= 25;
+      if (WEAK_LINE_END.has(line2[line2.length - 1])) score -= 18;
+
+      if (!best || score > best.score) {
+        best = {
+          score,
+          lines: [line1.join(" "), line2.join(" "), line3.join(" ")],
+        };
+      }
+    }
+  }
+
+  return best?.lines ?? null;
+}
+
 function buildPyramidLines(text, width, host, viewportWidth) {
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (!words.length || width <= 0) return null;
 
   const measurer = createMeasurer(host);
   const { measure } = measurer;
+
+  const threeLines = buildThreeLinePyramid(words, width, measure);
+  if (threeLines) {
+    measurer.cleanup();
+    return threeLines;
+  }
 
   const isMobile = viewportWidth <= 640 || width < 420;
   const minLines = 3;
