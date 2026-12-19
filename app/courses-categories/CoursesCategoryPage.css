@@ -802,3 +802,16 @@
   animation: shine 4.5s linear infinite;
   font-weight: 700;
 }
+
+/* Respect visitors who ask the OS for less motion: stop the orbiting
+   tool rings, floating planet and twinkling stars. */
+@media (prefers-reduced-motion: reduce) {
+  .planet-surface,
+  .planet-glow,
+  .ring-1,
+  .ring-2,
+  .ring-item img,
+  .star {
+    animation: none;
+  }
+}
