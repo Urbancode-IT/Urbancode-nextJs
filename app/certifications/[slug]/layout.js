@@ -1,5 +1,6 @@
 import { certifications } from "@/app/data/certificationData";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../../../lib/siteConfig";
+import RelatedCertifications from "./RelatedCertifications";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -24,6 +25,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Layout({ children }) {
-  return children;
+export default async function Layout({ children, params }) {
+  const { slug } = await params;
+  return (
+    <>
+      {children}
+      <RelatedCertifications currentSlug={slug} />
+    </>
+  );
 }

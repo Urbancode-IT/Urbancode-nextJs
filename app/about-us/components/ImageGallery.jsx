@@ -17,7 +17,7 @@ import img9 from "@/public/images/about/g9.jpg";
 import img10 from "@/public/images/about/g10.jpg";
 import img11 from "@/public/images/about/g11.jpg";
 
-const GalleryItem = ({ src, index }) => {
+const GalleryItem = ({ src, alt, index }) => {
   const itemRef = useRef(null);
   
   // Create unique parallax factors for each item for a dynamic feel
@@ -61,7 +61,7 @@ const GalleryItem = ({ src, index }) => {
       >
         <Image
           src={src}
-          alt={`Gallery-${index + 1}`}
+          alt={alt}
           placeholder="blur"
           className="img-fluid"
           loading="lazy"
@@ -74,8 +74,17 @@ const GalleryItem = ({ src, index }) => {
 
 const ImageGallery = () => {
   const images = [
-    img1, img2, img3, img4, img5, img6, img7, img8,
-    img9, img10, img11
+    { src: img1, alt: "Urbancode team receiving an award on stage at the SRM Faculty of Management AGAM event" },
+    { src: img2, alt: "Group photo of college students and faculty after an Urbancode training session" },
+    { src: img3, alt: "Urbancode team presenting a memento to college faculty members" },
+    { src: img4, alt: "Urbancode trainer presenting a talk on recent trends in placements in a college auditorium" },
+    { src: img5, alt: "Urbancode team members holding signed partnership documents" },
+    { src: img6, alt: "Urbancode team and college faculty holding signed agreement folders" },
+    { src: img7, alt: "Urbancode team exchanging a signed document with college officials" },
+    { src: img8, alt: "Urbancode trainer speaking to students in a college seminar hall" },
+    { src: img9, alt: "Students working on laptops during a class at Urbancode" },
+    { src: img10, alt: "Students attending a session on emerging trends in AI technology" },
+    { src: img11, alt: "Urbancode trainers and college faculty at a student seminar" },
   ];
 
   return (
@@ -99,8 +108,8 @@ const ImageGallery = () => {
         </motion.div>
 
         <div className="masonry-gallery">
-          {images.map((src, index) => (
-            <GalleryItem key={index} src={src} index={index} />
+          {images.map((image, index) => (
+            <GalleryItem key={index} src={image.src} alt={image.alt} index={index} />
           ))}
         </div>
       </div>

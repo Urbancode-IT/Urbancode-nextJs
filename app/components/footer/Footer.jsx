@@ -87,6 +87,7 @@ function Footer() {
               <li><Link href={branchHref("/data-analytics-training-in-chennai")}> Data Analytics</Link></li>
               <li><Link href={branchHref("/aws-training-in-chennai")}> AWS Cloud</Link></li>
               <li><Link href={branchHref("/software-testing-course-in-chennai")}> Software Testing</Link></li>
+              <li><Link href="/100-percent-job-guaranteed-courses-in-chennai">Job Guarantee Courses</Link></li>
             </ul>
           </div>
 
@@ -111,6 +112,15 @@ function Footer() {
               <li><Link href={branchHref("/college-programs/1-day-bootcamp")}> 1-Day Bootcamp</Link></li>
               <li><Link href={branchHref("/college-programs#college-contact")}> Request a Call</Link></li>
             </ul>
+
+            {/* Institute location landing pages (linked without a branch suffix) */}
+            <h4 className="mt-4">Our Institutes</h4>
+            <ul className="list-unstyled">
+              <li><Link href="/software-training-institute-in-chennai">Chennai</Link></li>
+              <li><Link href="/it-training-institute-in-velachery">Velachery</Link></li>
+              <li><Link href="/it-training-institute-in-pallikaranai">Pallikaranai</Link></li>
+              <li><Link href="/it-training-institute-in-tirunelveli">Tirunelveli</Link></li>
+            </ul>
           </div>
 
           {/* Career + Study Abroad */}
@@ -131,6 +141,7 @@ function Footer() {
                 <li>
                   <Link href={branchHref("/study-abroad#english-proficiency")}> IELTS | PTE</Link>
                 </li>
+                <li><Link href="/study-abroad-consultants-in-chennai">Study Abroad Consultants</Link></li>
               </ul>
             </div>
           </div>
