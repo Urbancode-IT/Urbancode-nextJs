@@ -40,12 +40,10 @@ export async function generateMetadata({ params }) {
       robots: { index: false, follow: false },
     };
   }
-  const url = `${SITE_URL}${details.route.path}`;
   return getBranchCourseMetadata(
     details.route.course,
     details.courseData,
-    details.branch,
-    url
+    details.branch
   );
 }
 

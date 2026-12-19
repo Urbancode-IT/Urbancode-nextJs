@@ -1,17 +1,13 @@
 import { CATEGORY_SEO_ROUTES, COURSE_SEO_ROUTES } from "./lib/seoRoutesData.mjs";
-import {
-  BRANCHES,
-  getBranchCourseRouteRecords,
-} from "./lib/branchSeo.mjs";
+import { BRANCHES } from "./lib/branchSeo.mjs";
 const baseUrl = "https://www.urbancode.in";
 
 function generateDynamicPaths() {
   return [
     ...CATEGORY_SEO_ROUTES.map((category) => `${baseUrl}/${category.seoSlug}`),
     ...COURSE_SEO_ROUTES.map((course) => `${baseUrl}/${course.seoSlug}`),
-    ...getBranchCourseRouteRecords().map(
-      (route) => `${baseUrl}${route.path}`
-    ),
+    // Branch course pages canonicalise to the Chennai course page, so they
+    // are not listed here (see app/sitemap.js).
     ...Object.values(BRANCHES).flatMap((branch) => [
       `${baseUrl}/${branch.slug}`,
       `${baseUrl}/courses/${branch.slug}`,

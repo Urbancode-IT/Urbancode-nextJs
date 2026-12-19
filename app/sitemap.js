@@ -6,10 +6,7 @@ import {
   COURSE_SEO_ROUTES,
 } from "../lib/seoRoutesData.mjs";
 import { ALL_INTERVIEW_ENTRIES } from "./data/interviewQuestions";
-import {
-  BRANCHES,
-  getBranchCourseRouteRecords,
-} from "../lib/branchSeo.mjs";
+import { BRANCHES } from "../lib/branchSeo.mjs";
 
 const STUDY_ABROAD_COUNTRIES = [
   "usa",
@@ -90,10 +87,9 @@ export default function sitemap() {
     entry(`/${course.seoSlug}`, 0.9, "weekly")
   );
 
-  const branchCourseRoutes = getBranchCourseRouteRecords().map((route) =>
-    entry(route.path, 0.8, "weekly")
-  );
-
+  // Branch course pages (/<course>-training-in-<branch>) are left out on
+  // purpose: they canonicalise to the Chennai course page, and a sitemap
+  // should only list canonical URLs. Branch hubs below stay listed.
   const branchHomeRoutes = Object.values(BRANCHES).flatMap((branch) => [
     entry(`/${branch.slug}`, 0.85, "weekly"),
     entry(`/courses/${branch.slug}`, 0.85, "weekly"),
@@ -130,7 +126,6 @@ export default function sitemap() {
     ...seoLandingRoutes,
     ...categoryRoutes,
     ...courseRoutes,
-    ...branchCourseRoutes,
     ...branchHomeRoutes,
     ...interviewRoutes,
     ...blogRoutes,
