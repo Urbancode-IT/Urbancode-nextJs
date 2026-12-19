@@ -209,7 +209,7 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
     const interviewHref = `/interview-questions/${branchRoute.course.seoSlug.replace(
       /-training-in-chennai$/,
       ""
-    )}/${branch.slug}`;
+    )}`;
 
     if (branchRoute.routeType === "training") {
       const localizedData = localizeBranchCourseData(

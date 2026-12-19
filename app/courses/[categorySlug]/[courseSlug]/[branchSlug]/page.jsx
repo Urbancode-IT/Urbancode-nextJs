@@ -70,7 +70,7 @@ export default async function BranchCoursePage({ params }) {
   const interviewHref = `/interview-questions/${route.course.seoSlug.replace(
     /-training-in-chennai$/,
     ""
-  )}/${branch.slug}`;
+  )}`;
 
   return (
     <>
