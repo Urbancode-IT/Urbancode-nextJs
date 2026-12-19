@@ -53,12 +53,15 @@ export default function HomeV2VoiceVideos({ videos = null }) {
     if (!el) return;
     el.pause();
     el.controls = false;
+    // Clips that were never played have nothing to reset. Calling load() on
+    // them makes the browser start downloading the whole file, which the
+    // 4-second carousel tick used to do for every clip.
+    if (el.readyState === 0) return;
     try {
       el.currentTime = 0;
     } catch {
       /* ignore seek errors before metadata */
     }
-    el.load();
   }, []);
 
   const scrollToIndex = useCallback(
@@ -219,6 +222,8 @@ export default function HomeV2VoiceVideos({ videos = null }) {
                         src={video.poster}
                         alt=""
                         aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
                         draggable={false}
                       />
                     )}
@@ -232,7 +237,9 @@ export default function HomeV2VoiceVideos({ videos = null }) {
                       })}
                       poster={video.poster}
                       playsInline
-                      preload="metadata"
+                      // Nothing is fetched until the visitor taps play: the
+                      // clips are several MB each and sit far below the fold.
+                      preload="none"
                       controls={isPlaying}
                       controlsList="nodownload noplaybackrate"
                       aria-label={`${label} testimonial video`}

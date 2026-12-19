@@ -238,6 +238,7 @@ export default function HomeV2GoogleReviews() {
                   src="/images/home/homepage-v2/google-reviews/google_logo.webp"
                   alt="Google"
                   className="home-v2-gr-rating-gicon"
+                  loading="lazy"
                   width={27}
                   height={27}
                 />
@@ -311,6 +312,8 @@ export default function HomeV2GoogleReviews() {
                 src="/images/home/homepage-v2/google-reviews/google_background.webp"
                 alt=""
                 className="home-v2-gr-watermark-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             {loading ? (

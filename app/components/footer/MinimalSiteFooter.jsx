@@ -50,7 +50,7 @@ export default function MinimalSiteFooter({
     <footer className="np-footer">
       <div className="np-footer-top">
         <div className="np-footer-brand">
-          <img src="/images/home/logo.png" alt="Urbancode" className="np-footer-logo" />
+          <img src="/images/home/logo.png" alt="Urbancode" className="np-footer-logo" loading="lazy" decoding="async" />
           <div className="np-footer-socials">
             <a href="https://www.linkedin.com/company/urbanc0de" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="np-footer-soc-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
