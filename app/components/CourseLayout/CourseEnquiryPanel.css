@@ -1,0 +1,123 @@
+/* Inline fees / batch / enquiry block on course pages */
+.cep-section {
+  background: #f2f2f2;
+  overflow-x: hidden;
+  padding: 8px 20px 48px;
+  scroll-margin-top: calc(var(--site-header-height, 72px) + 16px);
+}
+
+.cep-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.cep-title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #2c3e50;
+  margin: 0 0 20px;
+}
+
+.cep-fact-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cep-fact {
+  background: #fff;
+  border: 1px solid rgba(20, 83, 45, 0.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.cep-fact dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #036c2d;
+  margin-bottom: 6px;
+}
+
+.cep-fact dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.cep-note {
+  margin: 18px 0 10px;
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.cep-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #036c2d;
+  text-decoration: none;
+}
+
+.cep-call:hover,
+.cep-call:focus-visible {
+  text-decoration: underline;
+}
+
+.cep-form {
+  min-width: 0;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 83, 45, 0.12);
+  box-shadow: 0 6px 24px rgba(20, 83, 45, 0.08);
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cep-form-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 4px;
+}
+
+.cep-form .form-group-container {
+  margin-bottom: 0;
+}
+
+.cep-submit {
+  margin-top: 6px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 860px) {
+  .cep-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cep-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cep-fact-list {
+    grid-template-columns: 1fr;
+  }
+}

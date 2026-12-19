@@ -8,6 +8,10 @@ import { newCourseData } from "../data/newCourseData";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/siteConfig";
 import { fitDescription, fitTitle } from "@/lib/seoText.mjs";
 import {
+  getCourseDuration,
+  getCourseOfferingSchema,
+} from "@/lib/courseOfferings.mjs";
+import {
   getBranchBySlug,
   getBranchCourseRouteByPathSlug,
   getBranchCourseRouteRecords,
@@ -233,7 +237,7 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
 
     if (branchRoute.routeType === "training") {
       const localizedData = localizeBranchCourseData(
-        { ...courseData, interviewHref },
+        { ...courseData, interviewHref, seoSlug: branchRoute.course.seoSlug },
         branch
       );
       return (
@@ -284,7 +288,43 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
   // 1. Category route
   const catInfo = getCategoryRouteInfo(slug);
   if (catInfo && catInfo.seoSlug === slug) {
-    return <Courses categorySlug={catInfo.oldSlug} />;
+    const categoryCourses = findCategoryEntry(coursesData, catInfo.oldSlug)?.[1];
+    // Course list (carousel) markup: every course URL listed here carries its
+    // own Course markup and is shown on this hub page.
+    const courseListItems = categoryCourses
+      ? COURSE_SEO_ROUTES.filter(
+          (route) =>
+            route.oldCategorySlug === catInfo.oldSlug &&
+            route.oldCourseSlugs?.[0] &&
+            findCourseBySlug(categoryCourses, route.oldCourseSlugs[0])
+        )
+      : [];
+    const courseListSchema =
+      courseListItems.length > 0
+        ? {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: `${catInfo.displayName} courses at Urbancode`,
+            itemListElement: courseListItems.map((route, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: `${SITE_URL}/${route.seoSlug}`,
+            })),
+          }
+        : null;
+    return (
+      <>
+        {courseListSchema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(courseListSchema).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
+        <Courses categorySlug={catInfo.oldSlug} />
+      </>
+    );
   }
 
   // 2. Course route
@@ -301,6 +341,7 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
     const baseData = {
       ...newCourseData[courseInfo.trainingSlug],
       interviewHref,
+      seoSlug: courseInfo.seoSlug,
     };
     const courseSchema = {
       "@context": "https://schema.org",
@@ -310,12 +351,19 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
         TRAINING_DESCRIPTIONS[courseInfo.trainingSlug] || baseData.heroData?.subtitle || "",
       provider: {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "Urbancode Edutech",
         sameAs: SITE_URL,
       },
       url: courseUrl,
       areaServed: ["Chennai", "Tamil Nadu", "IN"],
       inLanguage: ["en", "ta"],
+      ...getCourseOfferingSchema({
+        siteUrl: SITE_URL,
+        seoSlug: courseInfo.seoSlug,
+        url: courseUrl,
+        duration: getCourseDuration(baseData),
+      }),
     };
 
     return (
@@ -345,6 +393,7 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
           `${courseInfo.displayName} training at Urbancode Edutech Chennai, Tamil Nadu.`,
         provider: {
           "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
           name: "Urbancode Edutech",
           sameAs: SITE_URL,
         },
@@ -352,6 +401,12 @@ export default async function RootSeoCourseOrCategoryPage({ params }) {
         image: course.img ? `${SITE_URL}${course.img}` : DEFAULT_OG_IMAGE,
         areaServed: ["Chennai", "Tamil Nadu", "IN"],
         inLanguage: ["en", "ta"],
+        ...getCourseOfferingSchema({
+          siteUrl: SITE_URL,
+          seoSlug: courseInfo.seoSlug,
+          url: courseUrl,
+          duration: getCourseDuration(course),
+        }),
       }
     : null;
 
