@@ -1,3 +1,5 @@
+import { resolveAttribution, attributionRows } from '@/lib/leadAttribution.mjs';
+
 const escapeHtml = (value) =>
   String(value)
     .replace(/&/g, '&amp;')
@@ -63,12 +65,20 @@ export function getLeadSource(formName, buttonLabel, sectionLabel = '') {
   };
 }
 
-export function readLeadSource(body, toText) {
-  const page = toText(body?.source_page, 'Not captured');
-  const form = toText(body?.source_form, 'Not captured');
-  const button = toText(body?.source_button, 'Not captured');
+/**
+ * Where on the site the lead was submitted (page/section/form/button) and how the
+ * visitor reached the site (attribution). Pass the request so the attribution
+ * cookie can be read.
+ */
+export function readLeadSource(body, toText, req) {
+  // Some forms send the source nested as { leadSource: getLeadSource() }.
+  const nested = body?.leadSource && typeof body.leadSource === 'object' ? body.leadSource : {};
+  const pick = (key) => body?.[key] ?? nested[key];
+  const page = toText(pick('source_page'), 'Not captured');
+  const form = toText(pick('source_form') ?? body?.leadPlace, 'Not captured');
+  const button = toText(pick('source_button'), 'Not captured');
   const parsed = splitLeadPlace(form, button);
-  const explicit = toText(body?.source_section, '');
+  const explicit = toText(pick('source_section'), '');
   const fromUrl = pageSectionFromUrl(page);
   const section =
     explicit && explicit !== 'Not captured' && explicit !== 'N/A'
@@ -76,7 +86,11 @@ export function readLeadSource(body, toText) {
       : parsed.section !== 'Not captured'
         ? parsed.section
         : fromUrl || 'Not captured';
-  return { page, form, button, section };
+  const attribution = resolveAttribution({
+    cookieHeader: req?.headers?.get?.('cookie') || '',
+    sourcePage: page,
+  });
+  return { page, form, button, section, attribution };
 }
 
 export function resolveLeadSection(lead) {
@@ -108,7 +122,8 @@ export function splitLeadPlace(form, button) {
 
 export function leadSourceTextLines(source) {
   return [
-    `Page: ${source.page}`,
+    ...attributionRows(source.attribution).map((r) => `${r.label}: ${r.value}`),
+    `Submitted on page: ${source.page}`,
     `Section: ${source.section || 'Not captured'}`,
     `Form: ${source.form}`,
     `Button: ${source.button}`,
@@ -122,7 +137,8 @@ export function leadSourceHtmlRows(source) {
                   <td style="padding:13px 16px;font-size:14px;color:#1a2b3c;border-bottom:1px solid #e2e8f0;">${escapeHtml(value)}</td>
                 </tr>`;
   return [
-    row('Page', source.page),
+    ...attributionRows(source.attribution).map((r) => row(r.label, r.value)),
+    row('Submitted on page', source.page),
     row('Section', source.section || 'Not captured'),
     row('Form', source.form),
     row('Button', source.button),

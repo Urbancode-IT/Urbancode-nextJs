@@ -16,7 +16,7 @@ const toText = (value, fallback = 'N/A') => {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const leadSource = readLeadSource(body, toText);
+    const leadSource = readLeadSource(body, toText, req);
 
     const firstName = toText(body?.firstName, '');
     const lastName = toText(body?.lastName, '');

@@ -15,7 +15,7 @@ const toText = (value, fallback = "N/A") => {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const leadSource = readLeadSource(body, toText);
+    const leadSource = readLeadSource(body, toText, req);
 
     const name         = toText(body?.name, "");
     const email        = toText(body?.email, "");
@@ -29,8 +29,8 @@ export async function POST(req) {
     if (contactError) return NextResponse.json({ success: false, message: contactError }, { status: 400 });
 
     const recipient  = process.env.ENQUIRY_TO_EMAIL
-      ? `${process.env.ENQUIRY_TO_EMAIL}, zen@urbancode.in, admin@urbancode.in`
-      : 'zen@urbancode.in, admin@urbancode.in';
+      ? `${process.env.ENQUIRY_TO_EMAIL}, admin@urbancode.in`
+      : 'admin@urbancode.in';
     const sender     = getGmailSender();
     const transporter = getGmailTransporter();
 
@@ -54,6 +54,7 @@ export async function POST(req) {
     });
 
     const crmPromise = sendExternalEnrollment({
+      leadSource,
       name,
       mobile_number: extractMobileNumber(phone),
       email,
