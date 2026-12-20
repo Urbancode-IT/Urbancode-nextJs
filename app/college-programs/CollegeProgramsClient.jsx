@@ -34,6 +34,7 @@ const collegeContactSchema = z.object({
     .string()
     .min(2, "Department name is required")
     .max(80, "Too long"),
+  program: z.string().min(1, "Please choose a program"),
   phone: phoneSchema,
   email: emailSchema,
   honeypot: z.string().max(0).optional(),
@@ -194,29 +195,26 @@ function CollegeContactForm() {
       institutionName: "",
       organizerName: "",
       departmentName: "",
+      program: "",
       phone: "",
       email: "",
       honeypot: "",
     },
     onSubmitCallback: async (data, reset) => {
-      const message = [
-        "College Program enquiry",
-        `Institution: ${data.institutionName}`,
-        `Organizer: ${data.organizerName}`,
-        `Department: ${data.departmentName}`,
-        data.email ? `Email: ${data.email}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
       const result = await sendContactMessage({
         name: data.organizerName,
         email: data.email,
         phone: data.phone,
         interest: "College Programs",
-        message,
-        leadSource: getLeadSource(),
-        leadPlace: "College Programs — Contact form",
+        program: data.program,
+        institution: data.institutionName,
+        department: data.departmentName,
+        message: `${data.program} for ${data.institutionName} (${data.departmentName})`,
+        ...getLeadSource(
+          "College Programs — Contact form",
+          "College Programs — Submit",
+          "College Programs page"
+        ),
       });
 
       if (!result.success) {
@@ -270,6 +268,29 @@ function CollegeContactForm() {
         <span className="cp-field-error">{errors.departmentName.message}</span>
       )}
 
+      <label className="cp-sr-only" htmlFor="cp-program">
+        Program
+      </label>
+      <select
+        id="cp-program"
+        className="cp-contact-input"
+        defaultValue=""
+        {...register("program")}
+      >
+        <option value="" disabled>
+          Which program are you interested in?
+        </option>
+        {programs.map((p) => (
+          <option key={p.id} value={p.title}>
+            {p.title}
+          </option>
+        ))}
+        <option value="Not sure yet">Not sure yet — please advise</option>
+      </select>
+      {errors.program && (
+        <span className="cp-field-error">{errors.program.message}</span>
+      )}
+
       <label className="cp-sr-only" htmlFor="cp-phone">
         Phone number
       </label>
@@ -300,7 +321,7 @@ function CollegeContactForm() {
 
       <div className="cp-contact-actions">
         <button type="submit" className="cp-contact-submit" disabled={isSubmitting}>
-          Submit
+          {isSubmitting ? "Sending…" : "Submit"}
           <span className="cp-contact-submit-icon" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <path
