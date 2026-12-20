@@ -132,6 +132,8 @@ export async function POST(req) {
         course_id: course_id || undefined,
         requirements,
         card_type,
+        // This route emails the student itself (studentEmailPromise).
+        studentEmailSent: true,
       }),
       CRM_TIMEOUT_MS,
       'CRM request timed out.'
