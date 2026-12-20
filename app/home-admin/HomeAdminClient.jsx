@@ -236,7 +236,7 @@ export default function HomeAdminClient() {
             <h1>Home CMS</h1>
             <p>
               Edit New Home media without a developer. Form leads still email{" "}
-              <strong>admin@urbancode.in</strong> and <strong>zen@urbancode.in</strong>.
+              <strong>admin@urbancode.in</strong>.
             </p>
           </div>
           <div className="home-cms-head-actions">
@@ -284,7 +284,7 @@ export default function HomeAdminClient() {
             <p className="home-cms-hint">
               Choose <strong>Redirect link</strong> to open a URL, or{" "}
               <strong>Open form</strong> to show the enquiry modal (results go to
-              admin@urbancode.in + zen@urbancode.in).
+              admin@urbancode.in).
             </p>
             {banners.map((banner, idx) => (
               <article key={banner.id} className="home-cms-card">

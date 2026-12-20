@@ -37,8 +37,8 @@ export async function POST(req) {
     if (contactError) return NextResponse.json({ success: false, message: contactError }, { status: 400 });
 
     const recipient   = process.env.ENQUIRY_TO_EMAIL
-      ? `${process.env.ENQUIRY_TO_EMAIL}, zen@urbancode.in, admin@urbancode.in`
-      : 'zen@urbancode.in, admin@urbancode.in';
+      ? `${process.env.ENQUIRY_TO_EMAIL}, admin@urbancode.in`
+      : 'admin@urbancode.in';
     const sender      = getGmailSender();
     const transporter = getGmailTransporter();
 

@@ -52,8 +52,8 @@ export async function POST(req) {
 
     const recipient = [...new Set(
       (process.env.ENQUIRY_TO_EMAIL
-        ? `${process.env.ENQUIRY_TO_EMAIL}, zen@urbancode.in, admin@urbancode.in`
-        : 'zen@urbancode.in, admin@urbancode.in'
+        ? `${process.env.ENQUIRY_TO_EMAIL}, admin@urbancode.in`
+        : 'admin@urbancode.in'
       )
         .split(',')
         .map((part) => part.trim())
