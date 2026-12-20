@@ -9,6 +9,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import '@fontsource-variable/inter';
 
 import BootstrapClient from './components/BootstrapClient';
+import LeadAttributionTracker from './components/common/LeadAttributionTracker';
 import ConditionalLayout from './components/common/ConditionalLayout';
 import SmoothScroll from './components/common/SmoothScroll';
 import { getBranchOrganizationSchemas } from '@/lib/branchSeo.mjs';
@@ -138,6 +139,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
 
         <BootstrapClient />
+        <LeadAttributionTracker />
         <SmoothScroll>
           <ConditionalLayout>{children}</ConditionalLayout>
         </SmoothScroll>

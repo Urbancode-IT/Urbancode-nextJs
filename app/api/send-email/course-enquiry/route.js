@@ -44,7 +44,7 @@ export async function POST(req) {
     const pin     = toText(body?.pin, 'N/A');
     const message = toText(body?.message, 'No message provided');
     const card_type = toText(body?.card_type, 'Training Only');
-    const leadSource = readLeadSource(body, toText);
+    const leadSource = readLeadSource(body, toText, req);
     const source_page = leadSource.page;
 
     const contactError = validateLeadContact({ name, email, phone });
@@ -123,6 +123,7 @@ export async function POST(req) {
     // Pass the original website course name — sendExternalEnrollment maps it to a Zen course.
     const crmPromise = withTimeout(
       sendExternalEnrollment({
+        leadSource,
         name,
         mobile_number: extractMobileNumber(phone),
         email,
