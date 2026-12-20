@@ -64,6 +64,7 @@ export async function POST(req) {
     const displayCourse = websiteCourse && websiteCourse !== 'N/A' ? websiteCourse : course;
 
     const adminTpl = buildAdminCourseEnquiryEmail({
+      rawBody: body,
       name,
       email,
       phone,

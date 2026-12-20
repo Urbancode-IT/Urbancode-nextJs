@@ -92,7 +92,7 @@ const EnquiryFormContent = () => {
         mode: "no-cors",
       }).catch(() => {});
 
-      await fetch("/api/send-email/course-enquiry", {
+      const enquiryResponse = await fetch("/api/send-email/course-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -107,6 +107,11 @@ const EnquiryFormContent = () => {
           ...getLeadSource("Ads enquiry page (/form) — enquiry form", "Ads enquiry page (/form) — Submit Enquiry"),
         }),
       });
+
+      if (!enquiryResponse.ok) {
+        const errorBody = await enquiryResponse.json().catch(() => ({}));
+        throw new Error(errorBody.message || "Could not send your enquiry. Please try again.");
+      }
 
       Swal.fire({
         title: 'Enquiry Submitted!',

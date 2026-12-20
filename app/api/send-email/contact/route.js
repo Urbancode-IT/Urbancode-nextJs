@@ -43,10 +43,12 @@ export async function POST(req) {
     const transporter = getGmailTransporter();
 
     const adminTpl = buildAdminContactEmail({
+      rawBody: body,
       name,
       email,
       phone,
       interest,
+      selectedCourse,
       convenientTime,
       message,
       leadSource,
