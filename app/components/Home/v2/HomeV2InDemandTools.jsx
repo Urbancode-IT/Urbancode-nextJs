@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2InDemandTools.css";
 
 const T = "/images/home/tools";
@@ -95,6 +96,7 @@ function MarqueeRow({ tools, direction, label }) {
 }
 
 export default function HomeV2InDemandTools({ branch = null }) {
+  const { t } = useTranslation();
   const validBranchPaths = branch
     ? new Set([
         `/${branch.slug}`,
@@ -126,7 +128,7 @@ export default function HomeV2InDemandTools({ branch = null }) {
       <div className="home-v2-tools-inner">
         <header className="home-v2-tools-head">
           <h2 id="home-v2-tools-title" className="home-v2-tools-title">
-            In-demand tools you’ll master
+            {t("In-demand tools you’ll master")}
           </h2>
         </header>
 

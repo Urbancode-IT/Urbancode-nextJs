@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2AiCourses.css";
 
 const ICONS = "/images/home/homepage-v2/AI-powered-icons";
@@ -137,6 +138,7 @@ function getGap(width) {
 }
 
 export default function HomeV2AiCourses({ branch = null }) {
+  const { t, localHref } = useTranslation();
   const locationName = branch?.fullName || "Chennai";
   const courses = branch
     ? COURSES.map((course) => ({
@@ -246,20 +248,17 @@ export default function HomeV2AiCourses({ branch = null }) {
           <div className="home-v2-ai-head-row">
             <div className="home-v2-ai-head">
               <p className="home-v2-ai-eyebrow">
-                AI-powered courses in {locationName}
+                {t(`AI-powered courses in ${locationName}`)}
               </p>
               <h2 className="home-v2-ai-title">
-                Job-ready AI &amp; software training for modern tech careers
+                {t("Job-ready AI & software training for modern tech careers")}
               </h2>
             </div>
           </div>
 
           <div className="home-v2-ai-subrow">
             <p className="home-v2-ai-desc">
-              Master Generative AI, Azure Data Engineering, AI-Powered Full
-              Stack and Machine Learning through live projects, GitHub
-              portfolios and placement support in Velachery, Pallikaranai,
-              Tirunelveli and live online.
+              {t("Master Generative AI, Azure Data Engineering, AI-Powered Full Stack and Machine Learning through live projects, GitHub portfolios and placement support in Velachery, Pallikaranai, Tirunelveli and live online.")}
             </p>
 
             <div className="home-v2-ai-nav">
@@ -304,7 +303,7 @@ export default function HomeV2AiCourses({ branch = null }) {
               {courses.map((course) => (
                 <Link
                   key={course.id}
-                  href={getBranchAwarePath(course.link, branch?.slug)}
+                  href={localHref(getBranchAwarePath(course.link, branch?.slug))}
                   className={`home-v2-ai-card home-v2-ai-card--${course.theme}`}
                   aria-label={`View ${course.title} course`}
                 >
@@ -322,12 +321,12 @@ export default function HomeV2AiCourses({ branch = null }) {
 
                   <div className="home-v2-ai-card-copy">
                     <h3 className="home-v2-ai-card-title">{course.title}</h3>
-                    <p className="home-v2-ai-card-desc">{course.desc}</p>
+                    <p className="home-v2-ai-card-desc">{t(course.desc)}</p>
                   </div>
 
                   <div className="home-v2-ai-card-foot">
                     <p className="home-v2-ai-meta">
-                      {course.level} · {course.duration}
+                      {t(course.level)} · {t(course.duration)}
                     </p>
                     <ul className="home-v2-ai-tools">
                       {course.tools.map((tool) => (

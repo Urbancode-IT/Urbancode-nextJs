@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { institutionVideosData } from "../../../data/institutionVideosData";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2TrendingInsights.css";
 
 const INSTAGRAM_HANDLE = "urbancode_edutech";
@@ -23,6 +24,7 @@ function getVisibleCount(width) {
 }
 
 export default function HomeV2TrendingInsights() {
+  const { t } = useTranslation();
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(4);
@@ -130,9 +132,9 @@ export default function HomeV2TrendingInsights() {
       <div className="home-v2-trending-inner">
         <div className="home-v2-trending-head-row">
           <div className="home-v2-trending-titles">
-            <p className="home-v2-trending-eyebrow">Trending on Instagram</p>
+            <p className="home-v2-trending-eyebrow">{t("Trending on Instagram")}</p>
             <h2 id="home-v2-trending-title" className="home-v2-trending-title">
-              Trending course insights
+              {t("Trending course insights")}
             </h2>
           </div>
           <div className="home-v2-trending-actions">
@@ -297,7 +299,7 @@ export default function HomeV2TrendingInsights() {
                               <circle cx="12" cy="12" r="4" />
                               <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
                             </svg>
-                            <span>View more on Instagram</span>
+                            <span>{t("View more on Instagram")}</span>
                           </a>
                         </div>
                       </div>

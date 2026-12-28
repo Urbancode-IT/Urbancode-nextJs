@@ -9,6 +9,8 @@ import { FiPhoneCall } from "react-icons/fi";
 import FloatingWidgets from "../../FloatingWidgets";
 import FlightTransition from "../../animations/FlightTransition";
 import EnquiryFormModal from "../../common/EnquiryFormModal";
+import LanguageMenu from "../../common/LanguageMenu";
+import { useTranslation } from "../../common/Translation";
 import { useStudyAbroadFlight } from "@/app/hooks/useStudyAbroadFlight";
 import {
   getBranchBySlug,
@@ -52,7 +54,8 @@ export default function HomeV2Navbar() {
     branch?.slug === "tirunelveli" ? branch.phoneDisplay : "+91 9878798797";
   const phoneHref =
     branch?.slug === "tirunelveli" ? branch.phoneHref : "+919878798797";
-  const branchHref = (href) => getBranchAwarePath(href, branchSlug);
+  const { locale, t, localHref } = useTranslation();
+  const branchHref = (href) => localHref(getBranchAwarePath(href, branchSlug));
   const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
 
   const closeMenu = () => setIsOpen(false);
@@ -112,6 +115,7 @@ export default function HomeV2Navbar() {
   /* Figma CLG PROGRAM uses a solid white nav — not the transparent home hero bar */
   const isHomeHero =
     pathname === "/" ||
+    pathname === `/${locale}` ||
     pathname === "" ||
     Boolean(branchSlug && pathname === `/${branchSlug}`);
 
@@ -126,6 +130,7 @@ export default function HomeV2Navbar() {
       `}</style>
       <nav
         ref={navRef}
+        lang={locale}
         className={`home-v2-nav${isScrolled ? " is-scrolled" : ""}${isOpen ? " is-menu-open" : ""}${isHomeHero ? " is-home-hero" : ""}`}
       >
         <div className="home-v2-nav-inner">
@@ -163,14 +168,14 @@ export default function HomeV2Navbar() {
                 </a>
               )}
               <Link href={branchHref("/courses-categories")} className="home-v2-nav-link" onClick={closeMenu}>
-                Courses
+                {t("Courses")}
               </Link>
               <Link
                 href={branchHref("/study-abroad")}
                 className={`home-v2-nav-study${isFlying ? " is-flying" : ""}`}
                 onClick={handleStudyAbroadClick}
               >
-                Study Abroad
+                {t("Study Abroad")}
                 <span
                   data-flight-origin
                   className={`home-v2-nav-plane-wrap${isFlying ? " is-flying" : ""}`}
@@ -186,16 +191,16 @@ export default function HomeV2Navbar() {
                 </span>
               </Link>
               <Link href={branchHref("/college-programs")} className="home-v2-nav-link" onClick={closeMenu}>
-                College Programs
+                {t("College Programs")}
               </Link>
               <Link href={branchHref("/compiler")} className="home-v2-nav-link" onClick={closeMenu}>
-                Online Compiler
+                {t("Online Compiler")}
               </Link>
               <Link href={branchHref("/software-solutions")} className="home-v2-nav-link" onClick={closeMenu}>
-                Software Solutions
+                {t("Software Solutions")}
               </Link>
               <Link href={branchHref("/contact-us")} className="home-v2-nav-link" onClick={closeMenu}>
-                Contact Us
+                {t("Contact Us")}
               </Link>
             </div>
 
@@ -208,7 +213,7 @@ export default function HomeV2Navbar() {
               }}
             >
               <span className="home-v2-nav-demo-shine" aria-hidden="true" />
-              <span className="home-v2-nav-demo-label">Book a demo</span>
+              <span className="home-v2-nav-demo-label">{t("Book a demo")}</span>
               <span className="home-v2-nav-demo-arrow" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
                   <path d="M5 12h14M13 5l7 7-7 7" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -216,6 +221,8 @@ export default function HomeV2Navbar() {
               </span>
             </button>
           </div>
+
+          <LanguageMenu />
 
           <button
             type="button"

@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ALL_INTERVIEW_ENTRIES } from "@/app/data/interviewQuestions";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2InterviewPrep.css";
 
 const INITIAL_VISIBLE_COUNT = 28;
 
 export default function HomeV2InterviewPrep() {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   const primaryEntries = ALL_INTERVIEW_ENTRIES.slice(0, INITIAL_VISIBLE_COUNT);
@@ -36,13 +38,13 @@ export default function HomeV2InterviewPrep() {
       aria-labelledby="home-v2-ip-title"
     >
       <div className="home-v2-ip-inner">
-        <p className="home-v2-ip-eyebrow">Practical Interview Preparation</p>
+        <p className="home-v2-ip-eyebrow">{t("Practical Interview Preparation")}</p>
         <h2 id="home-v2-ip-title" className="home-v2-ip-title">
-          Interview questions &amp;{" "}
-          <span className="home-v2-ip-accent">Mock prep</span>
+          {t("Interview questions &")}{" "}
+          <span className="home-v2-ip-accent">{t("Mock prep")}</span>
         </h2>
         <p className="home-v2-ip-sub">
-          At Urbancode Edutech, we train learners for real technical and HR interviews practically—live debugging, scenario drills, and 1-on-1 mock panels in Velachery, Pallikaranai, Tirunelveli, and live online.
+          {t("At Urbancode Edutech, we train learners for real technical and HR interviews practically—live debugging, scenario drills, and 1-on-1 mock panels in Velachery, Pallikaranai, Tirunelveli, and live online.")}
         </p>
 
         <nav
@@ -71,11 +73,11 @@ export default function HomeV2InterviewPrep() {
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
             >
-              {expanded ? "Read less" : "Read More"}
+              {t(expanded ? "Read less" : "Read More")}
             </button>
           )}
           <Link href="/interview-questions" className="home-v2-ip-hub-link">
-            Browse All 82 Guides
+            {t("Browse All 82 Guides")}
           </Link>
         </div>
       </div>

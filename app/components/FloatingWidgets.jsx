@@ -2,11 +2,13 @@
 import React, { useState } from "react";
 import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
 import { usePathname } from "next/navigation";
+import { useTranslation } from "./common/Translation";
 import "./FloatingWidget.css";
 
 const FloatingWidgets = () => {
   const [hovered, setHovered] = useState(null);
   const pathname = usePathname();
+  const { t } = useTranslation();
 
   // Hide on feedback and its admin pages
   if (pathname.startsWith('/feedback')) {
@@ -52,7 +54,7 @@ const FloatingWidgets = () => {
       >
         <FaWhatsapp size={24} />
         {hovered === "whatsapp" && (
-          <span className="bubble-message">Chat with us</span>
+          <span className="bubble-message">{t("Chat with us")}</span>
         )}
       </div>
 
@@ -65,7 +67,7 @@ const FloatingWidgets = () => {
       >
         <FaPhoneAlt size={22} />
         {hovered === "call" && (
-          <span className="bubble-message">Call support</span>
+          <span className="bubble-message">{t("Call support")}</span>
         )}
       </div>
     </div>

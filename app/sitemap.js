@@ -7,6 +7,7 @@ import {
 } from "../lib/seoRoutesData.mjs";
 import { ALL_INTERVIEW_ENTRIES } from "./data/interviewQuestions";
 import { BRANCHES } from "../lib/branchSeo.mjs";
+import { getPublishedLocalizedRoutes } from "../lib/i18n/locales.mjs";
 import lastmodManifest from "../lib/data/sitemapLastmod.json";
 import {
   SITEMAP_SOURCES,
@@ -145,6 +146,10 @@ export default function sitemap() {
     entry(path, 0.85, "weekly")
   );
 
+  const localizedRoutes = getPublishedLocalizedRoutes().map(({ path, sources }) =>
+    entry(path, 0.8, "weekly", sources)
+  );
+
   const interviewRoutes = [
     entry("/interview-questions", 0.85, "weekly", SITEMAP_SOURCES.interviewHub),
     ...ALL_INTERVIEW_ENTRIES.map((item) =>
@@ -155,6 +160,7 @@ export default function sitemap() {
   return [
     ...staticRoutes,
     ...seoLandingRoutes,
+    ...localizedRoutes,
     ...categoryRoutes,
     ...courseRoutes,
     ...branchHomeRoutes,

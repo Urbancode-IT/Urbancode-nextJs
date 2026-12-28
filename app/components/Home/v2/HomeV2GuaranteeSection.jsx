@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiCheck } from "react-icons/fi";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2GuaranteeSection.css";
 
 const BADGE_ICON =
@@ -63,13 +64,14 @@ export default function HomeV2GuaranteeSection({
   attentionMode = false,
   branch = null,
 }) {
+  const { t, localHref } = useTranslation();
   const locationName = branch?.fullName || "Chennai";
   const benefits = branch
     ? BENEFITS.map((item) =>
         item.replace(/\bChennai\b/g, locationName)
       )
     : BENEFITS;
-  const branchHref = (path) => getBranchAwarePath(path, branch?.slug);
+  const branchHref = (path) => localHref(getBranchAwarePath(path, branch?.slug));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [animKey, setAnimKey] = useState(0);
@@ -156,7 +158,7 @@ export default function HomeV2GuaranteeSection({
     <section
       id="home-v2-guarantee"
       className={`home-v2-guarantee${attentionMode ? " is-attention" : ""}`}
-      aria-label={`100% Job Guaranteed Courses in ${locationName}`}
+      aria-label={t(`100% Job guaranteed courses in ${locationName}`)}
     >
       <div className="home-v2-guarantee-card">
         <div className="home-v2-guarantee-left">
@@ -169,18 +171,15 @@ export default function HomeV2GuaranteeSection({
               className="home-v2-guarantee-badge-icon"
               aria-hidden="true"
             />
-            100% Job Guarantee*
+            {t("100% Job Guarantee*")}
           </span>
 
           <h2 className="home-v2-guarantee-title">
-            100% Job guaranteed courses in {locationName}
+            {t(`100% Job guaranteed courses in ${locationName}`)}
           </h2>
 
           <p className="home-v2-guarantee-desc">
-            Accelerate into high-demand IT roles with structured hands-on
-            training, real project portfolios, mock interviews and 100% job
-            guarantee career support at Velachery, Pallikaranai, Tirunelveli
-            or live online.
+            {t("Accelerate into high-demand IT roles with structured hands-on training, real project portfolios, mock interviews and 100% job guarantee career support at Velachery, Pallikaranai, Tirunelveli or live online.")}
           </p>
 
           <ul className="home-v2-guarantee-points">
@@ -189,17 +188,17 @@ export default function HomeV2GuaranteeSection({
                 <span className="home-v2-guarantee-check" aria-hidden="true">
                   <FiCheck />
                 </span>
-                {item}
+                {t(item)}
               </li>
             ))}
           </ul>
 
           <Link href={branchHref("/courses-categories")} className="home-v2-guarantee-cta">
-            Explore Job Guaranteed Courses
+            {t("Explore Job Guaranteed Courses")}
           </Link>
 
           <p className="home-v2-guarantee-terms">
-            *100% job guarantee applies to eligible learners completing attendance, project reviews and assessment criteria.
+            {t("*100% job guarantee applies to eligible learners completing attendance, project reviews and assessment criteria.")}
           </p>
         </div>
 
@@ -218,15 +217,15 @@ export default function HomeV2GuaranteeSection({
         >
           <div className="home-v2-guarantee-right-head">
             <div>
-              <p className="home-v2-guarantee-eligible">100% job guarantee tracks</p>
+              <p className="home-v2-guarantee-eligible">{t("100% job guarantee tracks")}</p>
               <p className="home-v2-guarantee-offers">
-                {locationName} classroom &amp; live online
+                {t(`${locationName} classroom & live online`)}
               </p>
               <p className="home-v2-guarantee-eligible-sub">
-                Structured curriculum + project portfolio + interview drives
+                {t("Structured curriculum + project portfolio + interview drives")}
               </p>
             </div>
-            <span className="home-v2-guarantee-count">{total} programs</span>
+            <span className="home-v2-guarantee-count">{t(`${total} programs`)}</span>
           </div>
 
           <Link
@@ -240,17 +239,17 @@ export default function HomeV2GuaranteeSection({
               </span>
               <div className="home-v2-guarantee-spotlight-body">
                 <span className="home-v2-guarantee-spotlight-kicker">
-                  100% job guarantee track
+                  {t("100% job guarantee track")}
                 </span>
                 <span className="home-v2-guarantee-spotlight-title">
                   {featured.title}
                 </span>
                 <span className="home-v2-guarantee-spotlight-blurb">
-                  {featured.blurb}
+                  {t(featured.blurb)}
                 </span>
               </div>
               <span className="home-v2-guarantee-spotlight-cta">
-                Explore
+                {t("Explore")}
                 <FiArrowRight aria-hidden />
               </span>
             </div>

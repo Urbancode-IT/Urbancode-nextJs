@@ -5,6 +5,7 @@ import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { homeFaqs } from "../../../data/homeFaqs";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 import FaqRichText, { faqAnswerPlainText } from "../../common/FaqRichText";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2Faq.css";
 
 const PAGE_SIZE = 3;
@@ -61,12 +62,14 @@ function localizeFaqText(text, branch) {
 }
 
 export default function HomeV2Faq({ branch = null }) {
+  const { t, messages } = useTranslation();
   const pageIndexRef = useRef(0);
   const [pageIndex, setPageIndex] = useState(0);
   const [openIndex, setOpenIndex] = useState(null);
   const [paused, setPaused] = useState(false);
 
   const faqs = useMemo(() => {
+    if (messages.faqs) return messages.faqs;
     if (!branch) return homeFaqs;
     return homeFaqs.map((faq, index) => ({
       ...faq,
@@ -79,7 +82,7 @@ export default function HomeV2Faq({ branch = null }) {
             `[Explore courses at ${branch.fullName}](/courses/${branch.slug}).`
           : localizeFaqText(faq.answer, branch),
     }));
-  }, [branch]);
+  }, [branch, messages.faqs]);
   const pages = useMemo(() => chunkFaqs(faqs, PAGE_SIZE), [faqs]);
   const maxIndex = Math.max(0, pages.length - 1);
   const canPrev = pageIndex > 0;
@@ -134,13 +137,12 @@ export default function HomeV2Faq({ branch = null }) {
 
       <div className="home-v2-faq-inner">
         <div className="home-v2-faq-head">
-          <p className="home-v2-faq-eyebrow">FAQ</p>
+          <p className="home-v2-faq-eyebrow">{t("FAQ")}</p>
           <h2 id="home-v2-faq-title" className="home-v2-faq-title">
-            Frequently asked questions
+            {t("Frequently asked questions")}
           </h2>
           <p className="home-v2-faq-desc">
-            Can&apos;t find what you&apos;re looking for? Our advisors are happy
-            to help.
+            {t("Can't find what you're looking for? Our advisors are happy to help.")}
           </p>
         </div>
 
