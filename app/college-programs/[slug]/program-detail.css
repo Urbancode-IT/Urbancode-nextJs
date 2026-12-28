@@ -108,6 +108,12 @@
   text-decoration: none;
 }
 
+.odb-breadcrumb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .odb-breadcrumb a:hover {
   color: var(--odb-purple-deep);
 }
@@ -280,13 +286,38 @@
   display: grid;
   grid-template-columns: 331px minmax(0, 1fr);
   gap: 37px;
-  align-items: start;
+  align-items: stretch;
+  height: 547px;
 }
 
 .odb-module-list {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9d3 transparent;
+}
+
+.odb-module-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.odb-module-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.odb-module-list::-webkit-scrollbar-thumb {
+  background: #c5c9d3;
+  border-radius: 999px;
+}
+
+.odb-module-list::-webkit-scrollbar-thumb:hover {
+  background: #9aa1ad;
 }
 
 .odb-module-tab {
@@ -367,9 +398,38 @@
   box-shadow:
     0 23px 46px -34px rgba(0, 0, 0, 0.25),
     0 1px 0 rgba(0, 0, 0, 0.04);
-  min-height: 547px;
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.odb-module-detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5c9d3 transparent;
+}
+
+.odb-module-detail-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.odb-module-detail-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.odb-module-detail-body::-webkit-scrollbar-thumb {
+  background: #c5c9d3;
+  border-radius: 999px;
+}
+
+.odb-module-detail-body::-webkit-scrollbar-thumb:hover {
+  background: #9aa1ad;
 }
 
 .odb-module-kicker {
@@ -408,7 +468,6 @@
   flex-direction: column;
   gap: 34px;
   color: #000000;
-  flex: 1;
   font-size: 18.37px;
   font-weight: 400;
 }
@@ -436,9 +495,10 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid #eaecf0;
+  flex-shrink: 0;
 }
 
 .odb-module-nav button {
@@ -678,16 +738,28 @@ body:has(.odb-page) footer.footer {
 
   .odb-modules-layout {
     grid-template-columns: 1fr;
+    height: auto;
   }
 
   .odb-module-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    height: auto;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .odb-module-detail {
+    height: auto;
     min-height: 0;
     padding: 28px 22px 18px;
+    overflow: visible;
+  }
+
+  .odb-module-detail-body {
+    overflow: visible;
+    padding-right: 0;
   }
 
   .odb-footer-top {
@@ -724,6 +796,7 @@ body:has(.odb-page) footer.footer {
 @media (max-width: 640px) {
   .odb-module-list {
     grid-template-columns: 1fr;
+    max-height: 320px;
   }
 
   .odb-stats {
