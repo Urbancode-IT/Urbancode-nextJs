@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "@/app/components/common/Translation";
 import Image from "next/image";
 
 const COMPANIES = [
@@ -20,12 +21,13 @@ const COMPANIES = [
 ];
 
 export default function HomeV2MncSection() {
+  const { t } = useTranslation();
   const loop = [...COMPANIES, ...COMPANIES];
 
   return (
     <section className="home-v2-mnc" aria-label="Hiring partners">
       <div className="home-v2-mnc-head">
-        <h2 className="home-v2-mnc-title">Our students thrive in top MNCs</h2>
+        <h2 className="home-v2-mnc-title">{t("Our students thrive in top MNCs")}</h2>
       </div>
 
       <div className="home-v2-mnc-viewport">

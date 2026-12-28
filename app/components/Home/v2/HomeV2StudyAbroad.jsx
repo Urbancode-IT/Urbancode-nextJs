@@ -9,6 +9,7 @@ import {
   HiOutlineTrophy,
 } from "react-icons/hi2";
 import EnquiryFormModal from "../../common/EnquiryFormModal";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2StudyAbroad.css";
 
 const HERO_IMAGE =
@@ -33,6 +34,7 @@ const FEATURES = [
 ];
 
 export default function HomeV2StudyAbroad({ branch = null }) {
+  const { t, localHref } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const description = !branch
     ? "Separate from our IT training programmes, Study Abroad consultancy and counselling operate exclusively at our Velachery, Chennai branch. Scholarship availability depends on university eligibility, and admissions or visa approvals are never guaranteed."
@@ -61,18 +63,18 @@ export default function HomeV2StudyAbroad({ branch = null }) {
               <p className="home-v2-sa-glass-title">
                 UK · Canada · Australia · USA
               </p>
-              <p className="home-v2-sa-glass-sub">Popular study destinations</p>
+              <p className="home-v2-sa-glass-sub">{t("Popular study destinations")}</p>
             </div>
           </div>
         </div>
 
         <div className="home-v2-sa-content">
-          <p className="home-v2-sa-eyebrow">Study abroad consultancy</p>
+          <p className="home-v2-sa-eyebrow">{t("Study abroad consultancy")}</p>
           <h2 className="home-v2-sa-title">
-            Study abroad consultancy &amp; IELTS | PTE coaching
+            {t("Study abroad consultancy & IELTS | PTE coaching")}
           </h2>
           <p className="home-v2-sa-desc">
-            {description}
+            {t(description)}
           </p>
 
           <ul className="home-v2-sa-features">
@@ -82,8 +84,8 @@ export default function HomeV2StudyAbroad({ branch = null }) {
                   <Icon />
                 </span>
                 <div className="home-v2-sa-feature-body">
-                  <h3 className="home-v2-sa-feature-title">{title}</h3>
-                  <p className="home-v2-sa-feature-desc">{desc}</p>
+                  <h3 className="home-v2-sa-feature-title">{t(title)}</h3>
+                  <p className="home-v2-sa-feature-desc">{t(desc)}</p>
                 </div>
               </li>
             ))}
@@ -95,13 +97,13 @@ export default function HomeV2StudyAbroad({ branch = null }) {
               className="home-v2-sa-btn home-v2-sa-btn-primary"
               onClick={() => setIsOpen(true)}
             >
-              Book Free Counselling
+              {t("Book Free Counselling")}
             </button>
             <Link
-              href="/study-abroad#english-proficiency"
+              href={localHref("/study-abroad#english-proficiency")}
               className="home-v2-sa-btn home-v2-sa-btn-secondary"
             >
-              Explore IELTS &amp; PTE
+              {t("Explore IELTS & PTE")}
             </Link>
           </div>
         </div>
@@ -112,7 +114,7 @@ export default function HomeV2StudyAbroad({ branch = null }) {
         onClose={() => setIsOpen(false)}
         isDemoMode={true}
         isSelectMode={true}
-        customTitle="Book a One on One Session"
+        customTitle={t("Book a One on One Session")}
         leadPlace="Home V2  -  Study Abroad Book Free Counselling"
         useExternalCourses={false}
         extraOptions={[

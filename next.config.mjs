@@ -1,4 +1,5 @@
 import { getAllSeoRedirects } from "./lib/seoRoutesData.mjs";
+import { shouldShowDrafts } from "./lib/i18n/locales.mjs";
 
 /*
  * Content Security Policy — shipped as REPORT-ONLY first.
@@ -84,6 +85,8 @@ const SECURITY_HEADERS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Unreviewed translations open on previews and locally, never on the live site.
+  env: { SHOW_DRAFT_TRANSLATIONS: shouldShowDrafts(process.env) ? "1" : "" },
 
   outputFileTracingExcludes: {
     '/api/send-email/send-curriculum': ['./public/**/*'],

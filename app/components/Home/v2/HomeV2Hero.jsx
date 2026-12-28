@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useStudyAbroadFlight } from "@/app/hooks/useStudyAbroadFlight";
 import FlightTransition from "../../animations/FlightTransition";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
+import { useTranslation } from "@/app/components/common/Translation";
 import PyramidText from "./PyramidText";
 
 const BANNER_BASE = "/images/home/homepage-v2/small-banners";
@@ -46,8 +47,9 @@ const HERO_BANNERS = [
 
 export default function HomeV2Hero({ branch = null }) {
  const { isFlying, flightOrigin, navigateToStudyAbroad } = useStudyAbroadFlight();
- const branchHref = (href) => getBranchAwarePath(href, branch?.slug);
- const studyAbroadHref = (href) => getBranchAwarePath(href, branch?.slug);
+ const { t, messages, localHref } = useTranslation();
+ const branchHref = (href) => localHref(getBranchAwarePath(href, branch?.slug));
+ const studyAbroadHref = branchHref;
 
  const handleStudyAbroadCta = (e) => {
  e.preventDefault();
@@ -92,15 +94,31 @@ export default function HomeV2Hero({ branch = null }) {
 
  <div className="home-v2-hero-inner">
         <h1 className="home-v2-hero-title">
-          <span className="home-v2-hero-line">
-            IT Training Institute and Study{" "}
-          </span>
-          <span className="home-v2-hero-line">
-            Abroad Consultancy in{" "}
-            <span className="home-v2-hero-title-accent">
-              {branch?.fullName || "Chennai"}
-            </span>
-          </span>
+          {messages.heroTitle ? (
+            <>
+              <span className="home-v2-hero-line">
+                <span className="home-v2-hero-title-accent">
+                  {messages.heroTitle.place}
+                </span>{" "}
+                {messages.heroTitle.training}{" "}
+              </span>
+              <span className="home-v2-hero-line">
+                {messages.heroTitle.studyAbroad}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="home-v2-hero-line">
+                IT Training Institute and Study{" "}
+              </span>
+              <span className="home-v2-hero-line">
+                Abroad Consultancy in{" "}
+                <span className="home-v2-hero-title-accent">
+                  {branch?.fullName || "Chennai"}
+                </span>
+              </span>
+            </>
+          )}
         </h1>
 
         <PyramidText
@@ -108,13 +126,13 @@ export default function HomeV2Hero({ branch = null }) {
           text={
             branch
               ? `Urbancode offers online and offline IT courses in ${branch.fullName} with practical projects, Tamil and English mentoring, and placement support. Study Abroad counselling and English proficiency support are available through our Velachery team.`
-              : "Urbancode offers online and offline IT courses in Chennai and Tirunelveli with practical projects, Tamil and English mentoring, and placement support. Study Abroad counselling and English proficiency support are available through our Velachery team."
+              : t("Urbancode offers online and offline IT courses in Chennai and Tirunelveli with practical projects, Tamil and English mentoring, and placement support. Study Abroad counselling and English proficiency support are available through our Velachery team.")
           }
         />
 
  <div className="home-v2-hero-actions">
  <Link href={branchHref("/courses-categories")} className="home-v2-hero-btn-primary">
- Explore IT Courses
+ {t("Explore IT Courses")}
  <svg
  width="18"
  height="18"
@@ -134,7 +152,7 @@ export default function HomeV2Hero({ branch = null }) {
  className="home-v2-hero-btn-secondary"
  onClick={handleStudyAbroadCta}
  >
- Plan Study Abroad
+ {t("Plan Study Abroad")}
  </Link>
  </div>
 
@@ -160,7 +178,7 @@ export default function HomeV2Hero({ branch = null }) {
             <span className="home-v2-hero-rating-stars" aria-hidden="true">
               ★★★★★
             </span>
-            <span className="home-v2-hero-rating-label">Google Rating</span>
+            <span className="home-v2-hero-rating-label">{t("Google Rating")}</span>
           </span>
         </a>
  </div>

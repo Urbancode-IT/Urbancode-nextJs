@@ -1,6 +1,7 @@
 import NewHomePage from './components/Home/v2/NewHomePage';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/siteConfig';
 import { getBranchBySlug } from '@/lib/branchSeo.mjs';
+import { getHreflang } from '@/lib/i18n/locales.mjs';
 
 const defaultMetadata = {
   title: "IT Training Institute in Chennai & Study Abroad | Urbancode",
@@ -49,6 +50,7 @@ const defaultMetadata = {
   },
   alternates: {
     canonical: `${SITE_URL}/`,
+    languages: getHreflang("/"),
   },
 };
 

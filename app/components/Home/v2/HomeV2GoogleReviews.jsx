@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { googleReviewsFallback } from "../../../data/googleReviewsFallback";
 import ScrollHintText from "./ScrollHintText";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2GoogleReviews.css";
 
 const WRITE_REVIEW_LINKS = {
@@ -100,6 +101,7 @@ function Stars({ rating = 5 }) {
 }
 
 export default function HomeV2GoogleReviews() {
+  const { t } = useTranslation();
   const trackRef = useRef(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -219,9 +221,9 @@ export default function HomeV2GoogleReviews() {
         <div className="home-v2-gr-header">
           {/* Left Titles */}
           <div className="home-v2-gr-titles">
-            <span className="home-v2-gr-eyebrow">GOOGLE REVIEWS</span>
+            <span className="home-v2-gr-eyebrow">{t("GOOGLE REVIEWS")}</span>
             <h2 id="home-v2-gr-title" className="home-v2-gr-title">
-              What learners say on Google.
+              {t("What learners say on Google.")}
             </h2>
           </div>
 
@@ -257,7 +259,7 @@ export default function HomeV2GoogleReviews() {
                   ))}
                 </div>
                 <p className="home-v2-gr-rating-subtitle">
-                  Velachery · Pallikaranai · Tirunelveli
+                  {["Velachery", "Pallikaranai", "Tirunelveli"].map(t).join(" · ")}
                 </p>
               </div>
 
@@ -266,7 +268,7 @@ export default function HomeV2GoogleReviews() {
                 className="home-v2-gr-write-btn"
                 onClick={() => setModalOpen(true)}
               >
-                Write a review
+                {t("Write a review")}
               </button>
             </div>
 
@@ -291,7 +293,7 @@ export default function HomeV2GoogleReviews() {
                     className={`home-v2-gr-tab-btn${isActive ? " is-active" : ""}`}
                     onClick={() => handleBranchChange(tab.id)}
                   >
-                    {tab.label}
+                    {t(tab.label)}
                   </button>
                 );
               })}
@@ -344,7 +346,7 @@ export default function HomeV2GoogleReviews() {
                           <div className="home-v2-gr-user-info">
                             <h3 className="home-v2-gr-author-name">{author}</h3>
                             <span className="home-v2-gr-source-label">
-                              Posted on Google
+                              {t("Posted on Google")}
                             </span>
                           </div>
                         </div>
@@ -379,7 +381,7 @@ export default function HomeV2GoogleReviews() {
                             height={12}
                             aria-hidden="true"
                           />
-                          {branch}
+                          {t(branch)}
                         </span>
                         <span className="home-v2-gr-course-pill">{course}</span>
                       </div>
@@ -439,8 +441,8 @@ export default function HomeV2GoogleReviews() {
               <FiX strokeWidth={2.25} />
             </button>
             <div className="home-v2-gr-modal-head">
-              <h3 id="home-v2-gr-modal-title">Select a Branch</h3>
-              <p>Where would you like to leave a review?</p>
+              <h3 id="home-v2-gr-modal-title">{t("Select a Branch")}</h3>
+              <p>{t("Where would you like to leave a review?")}</p>
             </div>
             <div className="home-v2-gr-modal-options">
               {Object.entries(WRITE_REVIEW_LINKS).map(([branch, link]) => (
@@ -452,7 +454,7 @@ export default function HomeV2GoogleReviews() {
                   className="home-v2-gr-modal-branch"
                   onClick={() => setModalOpen(false)}
                 >
-                  {branch}
+                  {t(branch)}
                 </a>
               ))}
             </div>

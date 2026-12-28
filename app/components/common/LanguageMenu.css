@@ -1,0 +1,164 @@
+.lang-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lang-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #cfe3d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lang-menu-button:hover {
+  border-color: #00824f;
+}
+
+.lang-menu-button:focus-visible,
+.lang-menu-list a:focus-visible {
+  outline: 2px solid #00824f;
+  outline-offset: 2px;
+}
+
+.lang-menu-chevron {
+  transition: transform 0.2s ease;
+}
+
+.lang-menu-button[aria-expanded="true"] .lang-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #d6ebe0;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(15, 26, 22, 0.14);
+}
+
+.lang-menu-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.lang-menu-list a:hover {
+  background: #f1faf5;
+}
+
+.lang-menu-list a[aria-current] {
+  color: #00824f;
+  font-weight: 700;
+}
+
+@media (max-width: 1260px) {
+  .lang-menu {
+    margin-left: auto;
+  }
+
+  .lang-menu-button {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .lang-menu + .home-v2-nav-burger {
+    margin-left: 0;
+  }
+}
+
+/* Some devices' own Tamil fonts draw னை, ணை, லை and ளை in the old joined style.
+   This font always draws the modern one. `:not(#_)` outranks the page styles
+   that set Satoshi with !important. */
+:lang(ta):not(#_) {
+  font-family: "Satoshi", "Noto Sans Tamil Variable", sans-serif !important;
+}
+
+/* Tamil and Hindi letters are taller and wider than Latin ones. Negative letter
+   spacing breaks up joined letters, and tight line height clips vowel signs. */
+main:is(:lang(ta), :lang(hi)) :is(h1, h2, h3, h4, p, a, span, button, li) {
+  letter-spacing: normal !important;
+}
+
+main:is(:lang(ta), :lang(hi)) :is(h1, h2, h3, h4) {
+  line-height: 1.45 !important;
+}
+
+.home-v2-root:is(:lang(ta), :lang(hi)) h1.home-v2-hero-title {
+  font-size: clamp(25px, 3.6vw, 46px) !important;
+}
+
+/* The English headings are kept on one line; the longer translations wrap. */
+.home-v2-root:is(:lang(ta), :lang(hi)) :is(.home-v2-hero-line, .home-v2-mnc-title) {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  .home-v2-root:is(:lang(ta), :lang(hi)) h1.home-v2-hero-title {
+    font-size: clamp(21px, 6.4vw, 30px) !important;
+  }
+}
+
+/* Room for the language menu: tighter gaps, and a smaller Tamil label size. */
+@media (min-width: 1541px) {
+  .home-v2-nav:has(.lang-menu) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 26px;
+  }
+
+  .home-v2-nav:lang(ta):has(.lang-menu) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 20px;
+  }
+
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-link, .home-v2-nav-study, .home-v2-nav-demo) {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1261px) and (max-width: 1540px) {
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 9px;
+  }
+
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-link, .home-v2-nav-study) {
+    font-size: 12.5px;
+  }
+}
+
+.home-v2-root:is(:lang(ta), :lang(hi)) h1.home-v2-hero-title:not(#_) {
+  line-height: 1.4 !important;
+}
+
+/* These boxes have fixed widths made for the English words. */
+.home-v2-root:lang(ta) :is(.home-v2-gr-rating-card, .home-v2-gr-write-btn, .home-v2-gr-tabs-pill) {
+  width: auto;
+  max-width: 100%;
+}
+
+.home-v2-root:lang(ta) .home-v2-gr-write-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

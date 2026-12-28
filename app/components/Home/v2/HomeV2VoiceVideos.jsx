@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { videoData } from "../../../data/videoTestimonialsData";
 import { getOptimizedVideoUrl } from "@/lib/cloudinary";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2VoiceVideos.css";
 
 const GAP = 24;
@@ -19,6 +20,7 @@ function getVisibleCount(width) {
 const AUTO_MS = 4000;
 
 export default function HomeV2VoiceVideos({ videos = null }) {
+  const { t } = useTranslation();
   const trackRef = useRef(null);
   const videoRefs = useRef([]);
   const indexRef = useRef(0);
@@ -141,12 +143,12 @@ export default function HomeV2VoiceVideos({ videos = null }) {
       <div className="home-v2-voice-inner">
         <div className="home-v2-voice-head-row">
           <div className="home-v2-voice-titles">
-            <p className="home-v2-voice-eyebrow">Video testimonials</p>
+            <p className="home-v2-voice-eyebrow">{t("Video testimonials")}</p>
             <h2 id="home-v2-voice-title" className="home-v2-voice-title">
-              Voices that matter
+              {t("Voices that matter")}
             </h2>
             <p className="home-v2-voice-desc">
-              Hear directly from learners about their experience with Urbancode.
+              {t("Hear directly from learners about their experience with Urbancode.")}
             </p>
           </div>
           {showNav && (

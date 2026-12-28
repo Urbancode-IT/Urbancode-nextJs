@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2GetCertified.css";
 
 /** Same certs / badge images as legacy CertificationSection. */
@@ -55,6 +56,7 @@ const CCNA_CERTS = [
 ];
 
 function CertCard({ cert }) {
+  const { t } = useTranslation();
   return (
     <Link href={`/certifications/${cert.id}`} className="home-v2-cert-card">
       <div className="home-v2-cert-badge">
@@ -68,13 +70,14 @@ function CertCard({ cert }) {
       </div>
       <div className="home-v2-cert-info">
         <h3 className="home-v2-cert-item-title">{cert.title}</h3>
-        <p className="home-v2-cert-item-desc">{cert.subtitle}</p>
+        <p className="home-v2-cert-item-desc">{t(cert.subtitle)}</p>
       </div>
     </Link>
   );
 }
 
 export default function HomeV2GetCertified() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("aws");
   const certs = activeTab === "aws" ? AWS_CERTS : CCNA_CERTS;
 
@@ -87,11 +90,10 @@ export default function HomeV2GetCertified() {
       <div className="home-v2-cert-inner">
         <div className="home-v2-cert-left">
           <h2 id="home-v2-cert-title" className="home-v2-cert-title">
-            Get certified and get ahead in your career
+            {t("Get certified and get ahead in your career")}
           </h2>
           <p className="home-v2-cert-desc">
-            Prepare for AWS and Cisco networking certifications with structured
-            training, hands-on lab practice, and guided mock tests.
+            {t("Prepare for AWS and Cisco networking certifications with structured training, hands-on lab practice, and guided mock tests.")}
           </p>
           <div className="home-v2-cert-tabs" role="tablist" aria-label="Certification category">
             <button

@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { goToThankYou } from "@/lib/navigation/goToThankYou";
 import { FormPhoneInput } from "@/app/components/common/FormPhoneInput";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,6 +13,8 @@ import { resolveCrmCourseName } from "@/lib/api/resolveCrmCourse";
 import { getKidsCourseLabel, getKidsCrmCourse } from "@/lib/data/kidsCourses";
 import { getEmailError, getNameError, getPhoneError, isGibberish } from "@/app/utils/validationUtils";
 import { getLeadSource } from "@/app/utils/leadSource";
+import { splitLocale } from "@/lib/i18n/locales.mjs";
+import { FORM_LABELS } from "@/lib/i18n/content/shell.mjs";
 import "./EnquiryForm.css";
 
 const BROCHURE_REQUEST_TIMEOUT = 120000;
@@ -38,6 +41,10 @@ const EnquiryFormModal = ({
   leadPlace = "",
   thankYouUrl = "/thankyou",
 }) => {
+  // Text in the page's language. Submitted values stay in English.
+  const labels = FORM_LABELS[splitLocale(usePathname()).locale];
+  const t = (key, english) => labels?.[key] || english;
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -217,37 +224,37 @@ const EnquiryFormModal = ({
     const emailError = getEmailError(formData.email);
     const phoneError = getPhoneError(formData.phone);
 
-    if (nameError) newErrors.name = nameError;
-    if (emailError) newErrors.email = emailError;
-    if (phoneError) newErrors.phone = phoneError;
+    if (nameError) newErrors.name = t("nameError", nameError);
+    if (emailError) newErrors.email = t("emailError", emailError);
+    if (phoneError) newErrors.phone = t("phoneError", phoneError);
     
     // PIN validation
     if (formData.pin && !/^\d{6}$/.test(formData.pin.trim())) {
-      newErrors.pin = "PIN must be 6 digits.";
+      newErrors.pin = t("pinError", "PIN must be 6 digits.");
     }
     
     // Course validation
     if (!isJoinMode && !formData.course) {
-      newErrors.course = "Please select a course.";
+      newErrors.course = t("courseError", "Please select a course.");
     }
     
     // Mode validation
     if (!isJoinMode && !hideMode && !formData.mode) {
-      newErrors.mode = "Please select a mode.";
+      newErrors.mode = t("modeError", "Please select a mode.");
     }
     
     // Demo mode specific validations
     if (isDemoMode) {
       if (!formData.preferredDate) {
-        newErrors.preferredDate = "Date is required.";
+        newErrors.preferredDate = t("dateError", "Date is required.");
       }
       if (!formData.preferredTime) {
-        newErrors.preferredTime = "Time is required.";
+        newErrors.preferredTime = t("timeError", "Time is required.");
       }
     }
 
     if (formData.message && isGibberish(formData.message)) {
-      newErrors.message = "Please enter a valid message.";
+      newErrors.message = t("messageError", "Please enter a valid message.");
     }
 
     setErrors(newErrors);
@@ -409,12 +416,12 @@ const EnquiryFormModal = ({
     }
 
     Swal.fire({
-      title: 'Success!',
-      text: 'Your enquiry has been submitted successfully.',
+      title: t('successTitle', 'Success!'),
+      text: t('successText', 'Your enquiry has been submitted successfully.'),
       icon: 'success',
       confirmButtonColor: '#036c2d',
     });
-    setStatus({ type: "success", message: "Success! Redirecting..." });
+    setStatus({ type: "success", message: t("successText", "Success! Redirecting...") });
   };
 
   const submitViaLegacyFlow = async () => {
@@ -533,12 +540,12 @@ const EnquiryFormModal = ({
     }
 
     Swal.fire({
-      title: 'Success!',
-      text: 'Your enquiry has been submitted successfully.',
+      title: t('successTitle', 'Success!'),
+      text: t('successText', 'Your enquiry has been submitted successfully.'),
       icon: 'success',
       confirmButtonColor: '#036c2d',
     });
-    setStatus({ type: "success", message: "Success! Redirecting..." });
+    setStatus({ type: "success", message: t("successText", "Success! Redirecting...") });
   };
 
   const handleSubmit = async (e) => {
@@ -552,7 +559,7 @@ const EnquiryFormModal = ({
         ? "Sending your request..."
         : isBrochureMode
           ? "Sending curriculum to your email. Large PDFs can take up to a minute..."
-          : "Sending your enquiry...",
+          : t("submitting", "Sending your enquiry..."),
     });
 
     try {
@@ -579,7 +586,7 @@ const EnquiryFormModal = ({
         type: "error",
         message: isAbort
           ? "Request timed out while sending the brochure. Please try again."
-          : (error.message || "Something went wrong. Please try again."),
+          : t("failure", error.message || "Something went wrong. Please try again."),
       });
     } finally {
       setLoading(false);
@@ -614,7 +621,7 @@ const EnquiryFormModal = ({
                     ? customTitle
                     : (isJoinMode
                       ? "Join Class"
-                      : (isBrochureMode ? "Get Course Brochure" : (isDemoMode ? "Book a Demo Session" : "Enquire Today"))
+                      : (isBrochureMode ? "Get Course Brochure" : (isDemoMode ? t("demoTitle", "Book a Demo Session") : t("title", "Enquire Today")))
                     )
                   }
                 </h3>
@@ -639,7 +646,7 @@ const EnquiryFormModal = ({
                         type="text"
                         className="form-control"
                         name="name"
-                        placeholder="Enter your name"
+                        placeholder={t("namePlaceholder", "Enter your name")}
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -655,7 +662,7 @@ const EnquiryFormModal = ({
                         type="email"
                         className="form-control"
                         name="email"
-                        placeholder="Enter your email"
+                        placeholder={t("emailPlaceholder", "Enter your email")}
                         value={formData.email}
                         onChange={handleChange}
                         required
@@ -681,7 +688,7 @@ const EnquiryFormModal = ({
                           type="text"
                           className="form-control"
                           name="pin"
-                          placeholder="Enter your pin code (6 digits)"
+                          placeholder={t("pinPlaceholder", "Enter your pin code (6 digits)")}
                           value={formData.pin}
                           onChange={handleChange}
                           inputMode="numeric"
@@ -716,8 +723,8 @@ const EnquiryFormModal = ({
                             >
                               <option value="">
                                 {useExternalCourses && !coursesReady
-                                  ? "Loading courses..."
-                                  : (isKidsMode ? "Select Kids Course" : "Choose Course")}
+                                  ? t("loadingCourses", "Loading courses...")
+                                  : (isKidsMode ? "Select Kids Course" : t("chooseCourse", "Choose Course"))}
                               </option>
                               {visibleSelectOptions.map((opt, i) => (
                                 <option
@@ -759,10 +766,10 @@ const EnquiryFormModal = ({
                               value={formData.mode}
                               onChange={handleChange}
                             >
-                              <option value="">Mode</option>
-                              <option value="Online">Online</option>
-                              <option value="Offline">Offline</option>
-                              <option value="lets decide later">Let's decide later</option>
+                              <option value="">{t("mode", "Mode")}</option>
+                              <option value="Online">{t("modeOnline", "Online")}</option>
+                              <option value="Offline">{t("modeOffline", "Offline")}</option>
+                              <option value="lets decide later">{t("modeLater", "Let's decide later")}</option>
                             </select>
                             {errors.mode && <small className="text-danger">{errors.mode}</small>}
                           </div>
@@ -773,7 +780,7 @@ const EnquiryFormModal = ({
                     {isDemoMode && (
                       <>
                         <div className="col-md-6">
-                          <label className="form-label small text-muted mb-1">Preferred Date</label>
+                          <label className="form-label small text-muted mb-1">{t("dateLabel", "Preferred Date")}</label>
                           <input
                             type="date"
                             className="form-control"
@@ -785,17 +792,17 @@ const EnquiryFormModal = ({
                           {errors.preferredDate && <small className="text-danger">{errors.preferredDate}</small>}
                         </div>
                         <div className="col-md-6">
-                        <label className="form-label small text-muted mb-1">Preferred Time</label>
+                        <label className="form-label small text-muted mb-1">{t("timeLabel", "Preferred Time")}</label>
                           <select
                             className="form-select"
                             name="preferredTime"
                             value={formData.preferredTime}
                             onChange={handleChange}
                           >
-                            <option value="">Choose Time Slot</option>
-                            <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
-                            <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
-                            <option value="Evening (6 PM - 9 PM)">Evening (6 PM - 9 PM)</option>
+                            <option value="">{t("chooseTime", "Choose Time Slot")}</option>
+                            <option value="Morning (10 AM - 1 PM)">{t("timeMorning", "Morning (10 AM - 1 PM)")}</option>
+                            <option value="Afternoon (2 PM - 5 PM)">{t("timeAfternoon", "Afternoon (2 PM - 5 PM)")}</option>
+                            <option value="Evening (6 PM - 9 PM)">{t("timeEvening", "Evening (6 PM - 9 PM)")}</option>
                           </select>
                           {errors.preferredTime && <small className="text-danger">{errors.preferredTime}</small>}
                         </div>
@@ -808,7 +815,7 @@ const EnquiryFormModal = ({
                           className={`form-control ${errors.message ? "is-invalid" : ""}`}
                           name="message"
                           rows="4"
-                          placeholder="Any specific requirements?"
+                          placeholder={t("messagePlaceholder", "Any specific requirements?")}
                           value={formData.message}
                           onChange={handleChange}
                         ></textarea>
@@ -832,7 +839,7 @@ const EnquiryFormModal = ({
                         {loading ? (
                           <span className="spinner-border spinner-border-sm me-2"></span>
                         ) : null}
-                        {loading ? "Sending..." : (isJoinMode ? "Join Class" : "Submit")}
+                        {loading ? t("submitting", "Sending...") : (isJoinMode ? "Join Class" : t("submit", "Submit"))}
                       </button>
                     </div>
                   </div>

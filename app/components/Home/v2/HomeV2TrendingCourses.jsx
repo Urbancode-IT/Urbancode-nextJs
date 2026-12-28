@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { COURSE_SEO_ROUTES } from "@/lib/seoRoutesData.mjs";
 import { getCourseBranchPath } from "@/lib/branchSeo.mjs";
+import { useTranslation } from "@/app/components/common/Translation";
 import "./HomeV2TrendingCourses.css";
 
 const TOP_COURSE_SLUGS = [
@@ -105,6 +106,7 @@ function formatCourseLabel(course, locationName) {
 const INITIAL_VISIBLE_COUNT = 28;
 
 export default function HomeV2TrendingCourses({ branch = null }) {
+  const { t, messages, localHref } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const locationName = branch?.fullName || "Chennai";
 
@@ -158,6 +160,15 @@ export default function HomeV2TrendingCourses({ branch = null }) {
     return result;
   }, [branch, locationName]);
 
+  // "MERN Stack Training in Chennai" → "MERN Stack பயிற்சி"
+  const courseLabel = (label) =>
+    messages.courseLabel
+      ? messages.courseLabel.replace(
+          "{course}",
+          label.replace(/ (?:Training|Course|Classes|Coaching)? ?in [^]*$/, "")
+        )
+      : label;
+
   const primaryCourses = orderedCourses.slice(0, INITIAL_VISIBLE_COUNT);
   const extraCourses = orderedCourses.slice(INITIAL_VISIBLE_COUNT);
 
@@ -169,11 +180,11 @@ export default function HomeV2TrendingCourses({ branch = null }) {
         </span>
       )}
       <Link
-        href={item.href}
+        href={localHref(item.href)}
         className="home-v2-tc-link"
         tabIndex={isHidden ? -1 : undefined}
       >
-        {item.label}
+        {courseLabel(item.label)}
       </Link>
     </span>
   );
@@ -185,12 +196,12 @@ export default function HomeV2TrendingCourses({ branch = null }) {
     >
       <div className="home-v2-tc-inner">
         <h2 id="home-v2-tc-title" className="home-v2-tc-title">
-          Popular courses in {locationName}
+          {t(`Popular courses in ${locationName}`)}
         </h2>
 
         <nav
           className="home-v2-tc-list"
-          aria-label={`Popular courses in ${locationName}`}
+          aria-label={t(`Popular courses in ${locationName}`)}
         >
           {primaryCourses.map((item, idx) => renderLinkItem(item, idx, false))}
 
@@ -214,7 +225,7 @@ export default function HomeV2TrendingCourses({ branch = null }) {
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
             >
-              {expanded ? "Read less" : "Read More"}
+              {t(expanded ? "Read less" : "Read More")}
             </button>
           </div>
         )}
