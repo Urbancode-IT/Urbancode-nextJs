@@ -76,7 +76,7 @@
   font-weight: 700;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1260px) {
   .lang-menu {
     margin-left: auto;
   }
@@ -89,6 +89,13 @@
   .lang-menu + .home-v2-nav-burger {
     margin-left: 0;
   }
+}
+
+/* Some devices' own Tamil fonts draw னை, ணை, லை and ளை in the old joined style.
+   This font always draws the modern one. `:not(#_)` outranks the page styles
+   that set Satoshi with !important. */
+:lang(ta):not(#_) {
+  font-family: "Satoshi", "Noto Sans Tamil Variable", sans-serif !important;
 }
 
 /* Tamil and Hindi letters are taller and wider than Latin ones. Negative letter
@@ -114,4 +121,44 @@ main:is(:lang(ta), :lang(hi)) :is(h1, h2, h3, h4) {
   .home-v2-root:is(:lang(ta), :lang(hi)) h1.home-v2-hero-title {
     font-size: clamp(21px, 6.4vw, 30px) !important;
   }
+}
+
+/* Room for the language menu: tighter gaps, and a smaller Tamil label size. */
+@media (min-width: 1541px) {
+  .home-v2-nav:has(.lang-menu) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 26px;
+  }
+
+  .home-v2-nav:lang(ta):has(.lang-menu) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 20px;
+  }
+
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-link, .home-v2-nav-study, .home-v2-nav-demo) {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1261px) and (max-width: 1540px) {
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-inner, .home-v2-nav-right, .home-v2-nav-links) {
+    gap: 9px;
+  }
+
+  .home-v2-nav:lang(ta) :is(.home-v2-nav-link, .home-v2-nav-study) {
+    font-size: 12.5px;
+  }
+}
+
+.home-v2-root:is(:lang(ta), :lang(hi)) h1.home-v2-hero-title:not(#_) {
+  line-height: 1.4 !important;
+}
+
+/* These boxes have fixed widths made for the English words. */
+.home-v2-root:lang(ta) :is(.home-v2-gr-rating-card, .home-v2-gr-write-btn, .home-v2-gr-tabs-pill) {
+  width: auto;
+  max-width: 100%;
+}
+
+.home-v2-root:lang(ta) .home-v2-gr-write-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }

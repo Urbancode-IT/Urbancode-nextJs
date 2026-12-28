@@ -7,6 +7,8 @@ import "bootstrap-icons/font/bootstrap-icons.css";
    it downloads the font from Google at build time and fails the Vercel
    build whenever that fetch is blocked/times out. */
 import '@fontsource-variable/inter';
+/* Tamil letters. Browsers download it only on pages that contain Tamil. */
+import '@fontsource-variable/noto-sans-tamil';
 
 import BootstrapClient from './components/BootstrapClient';
 import LeadAttributionTracker from './components/common/LeadAttributionTracker';
