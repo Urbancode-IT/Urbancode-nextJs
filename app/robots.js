@@ -12,40 +12,18 @@ const DISALLOW_PRIVATE = [
   "/form",
 ];
 
-/** Search + AI crawlers — allow public pages; keep admin/API private. */
-const AI_USER_AGENTS = [
-  "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
-  "Google-Extended",
-  "Googlebot",
-  "Googlebot-Image",
-  "Bingbot",
-  "ClaudeBot",
-  "Anthropic-AI",
-  "PerplexityBot",
-  "Applebot",
-  "Applebot-Extended",
-  "CCBot",
-  "meta-externalagent",
-  "FacebookBot",
-  "Bytespider",
-];
-
+/**
+ * One shared group for every crawler, including search and AI bots (Googlebot,
+ * Bingbot, GPTBot, ClaudeBot, PerplexityBot...). A bot that gets its own group
+ * ignores this one, so any new group must repeat DISALLOW_PRIVATE.
+ */
 export default function robots() {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: ["/", "/llms.txt", "/llms-full.txt", "/sitemap.xml"],
-        disallow: DISALLOW_PRIVATE,
-      },
-      ...AI_USER_AGENTS.map((userAgent) => ({
-        userAgent,
-        allow: ["/", "/llms.txt", "/llms-full.txt", "/sitemap.xml", "/courses/", "/blogs/", "/study-abroad/"],
-        disallow: DISALLOW_PRIVATE,
-      })),
-    ],
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: DISALLOW_PRIVATE,
+    },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };
