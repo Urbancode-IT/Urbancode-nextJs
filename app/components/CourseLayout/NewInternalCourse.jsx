@@ -41,8 +41,6 @@ const NewInternalCourse = ({
 
     // --- Curriculum State ---
     const [curriculumActiveIndex, setCurriculumActiveIndex] = useState(null);
-    const [curriculumPage, setCurriculumPage] = useState(0);
-    const itemsPerPage = 5;
 
     // --- FAQ State ---
     const [faqActiveIndex, setFaqActiveIndex] = useState(null);
@@ -67,32 +65,9 @@ const NewInternalCourse = ({
     // --- Curriculum Handling ---
     const hasCurriculum = Array.isArray(curriculumData) && curriculumData.length > 0;
     const hasBrochure = Boolean(heroData?.brochure);
-    const totalCurriculumPages = hasCurriculum
-        ? Math.ceil(curriculumData.length / itemsPerPage)
-        : 0;
-    const currentCurriculumItems = hasCurriculum
-        ? curriculumData.slice(
-            curriculumPage * itemsPerPage,
-            (curriculumPage + 1) * itemsPerPage
-        )
-        : [];
 
     const toggleCurriculumItem = (index) => {
         setCurriculumActiveIndex(curriculumActiveIndex === index ? null : index);
-    };
-
-    const handleCurriculumNext = () => {
-        if (curriculumPage < totalCurriculumPages - 1) {
-            setCurriculumPage(curriculumPage + 1);
-            setCurriculumActiveIndex(null);
-        }
-    };
-
-    const handleCurriculumPrev = () => {
-        if (curriculumPage > 0) {
-            setCurriculumPage(curriculumPage - 1);
-            setCurriculumActiveIndex(null);
-        }
     };
 
     // --- FAQ Handling ---
@@ -409,7 +384,7 @@ const NewInternalCourse = ({
                     </div>
 
                     <div className="nict-curriculum-list">
-                        {currentCurriculumItems.map((item, index) => {
+                        {curriculumData.map((item, index) => {
                             // Safely map items, if item.items isn't in mappedCurriculum format, we just print the item.content
                             return (
                             <div
@@ -441,37 +416,6 @@ const NewInternalCourse = ({
                                 </div>
                             </div>
                         )})}
-                    </div>
-
-                    <div className="nict-curriculum-navigation">
-                        <button
-                            className={`nict-nav-arrow ${curriculumPage === 0 ? "nict-disabled" : ""}`}
-                            onClick={handleCurriculumPrev}
-                            disabled={curriculumPage === 0}
-                        >
-                            <MdChevronLeft />
-                        </button>
-
-                        <div className="nict-nav-dots">
-                            {[...Array(totalCurriculumPages)].map((_, i) => (
-                                <span
-                                    key={i}
-                                    className={`nict-dot ${curriculumPage === i ? "active" : ""}`}
-                                    onClick={() => {
-                                        setCurriculumPage(i);
-                                        setCurriculumActiveIndex(null);
-                                    }}
-                                ></span>
-                            ))}
-                        </div>
-
-                        <button
-                            className={`nict-nav-arrow ${curriculumPage === totalCurriculumPages - 1 ? "nict-disabled" : ""}`}
-                            onClick={handleCurriculumNext}
-                            disabled={curriculumPage === totalCurriculumPages - 1}
-                        >
-                            <MdChevronRight />
-                        </button>
                     </div>
 
                     {hasBrochure && (
