@@ -386,8 +386,8 @@ const EnquiryFormModal = ({
       }
 
       Swal.fire({
-        title: 'Curriculum Sent!',
-        text: `The curriculum for ${getCourseDisplayName()} was sent to ${formData.email}. Please check your inbox and download the attached PDF.`,
+        title: t('brochureSuccessTitle', 'Curriculum Sent!'),
+        text: t('brochureSuccessText', `The curriculum for ${getCourseDisplayName()} was sent to ${formData.email}. Please check your inbox and download the attached PDF.`),
         icon: 'success',
         confirmButtonColor: '#036c2d',
         background: '#ffffff',
@@ -407,8 +407,8 @@ const EnquiryFormModal = ({
 
     if (isJoinMode) {
       Swal.fire({
-        title: 'Request Sent!',
-        text: 'Your request has been sent to the trainer. You will be able to join the class once the trainer approves it.',
+        title: t('joinSuccessTitle', 'Request Sent!'),
+        text: t('joinSuccessText', 'Your request has been sent to the trainer. You will be able to join the class once the trainer approves it.'),
         icon: 'success',
         confirmButtonColor: '#28a745',
       });
@@ -469,8 +469,8 @@ const EnquiryFormModal = ({
       }
 
       Swal.fire({
-        title: 'Curriculum Sent!',
-        text: `The curriculum for ${getCourseDisplayName()} was sent to ${formData.email}. Please check your inbox and download the attached PDF.`,
+        title: t('brochureSuccessTitle', 'Curriculum Sent!'),
+        text: t('brochureSuccessText', `The curriculum for ${getCourseDisplayName()} was sent to ${formData.email}. Please check your inbox and download the attached PDF.`),
         icon: 'success',
         confirmButtonColor: '#036c2d',
         background: '#ffffff',
@@ -509,8 +509,8 @@ const EnquiryFormModal = ({
       }).catch((err) => console.warn("Admin join notification failed:", err));
 
       Swal.fire({
-        title: 'Request Sent!',
-        text: 'Your request has been sent to the trainer. You will be able to join the class once the trainer approves it.',
+        title: t('joinSuccessTitle', 'Request Sent!'),
+        text: t('joinSuccessText', 'Your request has been sent to the trainer. You will be able to join the class once the trainer approves it.'),
         icon: 'success',
         confirmButtonColor: '#28a745',
       });
@@ -556,9 +556,9 @@ const EnquiryFormModal = ({
     setStatus({
       type: "loading",
       message: isJoinMode
-        ? "Sending your request..."
+        ? t("submitting", "Sending your request...")
         : isBrochureMode
-          ? "Sending curriculum to your email. Large PDFs can take up to a minute..."
+          ? t("brochureSending", "Sending curriculum to your email. Large PDFs can take up to a minute...")
           : t("submitting", "Sending your enquiry..."),
     });
 
@@ -585,7 +585,7 @@ const EnquiryFormModal = ({
       setStatus({
         type: "error",
         message: isAbort
-          ? "Request timed out while sending the brochure. Please try again."
+          ? t("failure", "Request timed out while sending the brochure. Please try again.")
           : t("failure", error.message || "Something went wrong. Please try again."),
       });
     } finally {
@@ -620,8 +620,8 @@ const EnquiryFormModal = ({
                   {customTitle
                     ? customTitle
                     : (isJoinMode
-                      ? "Join Class"
-                      : (isBrochureMode ? "Get Course Brochure" : (isDemoMode ? t("demoTitle", "Book a Demo Session") : t("title", "Enquire Today")))
+                      ? t("joinTitle", "Join Class")
+                      : (isBrochureMode ? t("brochureTitle", "Get Course Brochure") : (isDemoMode ? t("demoTitle", "Book a Demo Session") : t("title", "Enquire Today")))
                     )
                   }
                 </h3>
@@ -839,7 +839,7 @@ const EnquiryFormModal = ({
                         {loading ? (
                           <span className="spinner-border spinner-border-sm me-2"></span>
                         ) : null}
-                        {loading ? t("submitting", "Sending...") : (isJoinMode ? "Join Class" : t("submit", "Submit"))}
+                        {loading ? t("submitting", "Sending...") : (isJoinMode ? t("joinTitle", "Join Class") : t("submit", "Submit"))}
                       </button>
                     </div>
                   </div>

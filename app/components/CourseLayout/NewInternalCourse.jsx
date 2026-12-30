@@ -16,6 +16,7 @@ import EnquiryFormModal from "@/app/components/common/EnquiryFormModal.jsx";
 import CourseAssistant from "@/app/components/CourseAssistant/CourseAssistant";
 import FaqRichText from "@/app/components/common/FaqRichText";
 import KidsMascot    from "./KidsMascot";
+import { useTranslation } from "@/app/components/common/Translation";
 import { getBranchAwarePath } from "@/lib/branchSeo.mjs";
 
 const NewInternalCourse = ({
@@ -23,10 +24,17 @@ const NewInternalCourse = ({
     branch = null,
     parentCourseHref = null,
 }) => {
+    const { t, localHref, messages } = useTranslation();
+
     // Check if data exists
     if (!data) return <div style={{ padding: '100px', textAlign: 'center' }}>Course data not found.</div>;
 
-    const { heroData, highlightsData, curriculumData, toolsData, faqData, interviewHref } = data;
+    const { heroData, highlightsData, toolsData, interviewHref } = data;
+    // Text of this course in the page's language. The course name sent with
+    // enquiries (heroDisplayTitle) stays in English.
+    const translated = messages.course;
+    const curriculumData = translated?.curriculum || data.curriculumData;
+    const faqData = translated?.faqs || data.faqData;
     const heroDisplayTitle =
         branch &&
         heroData.highlightText &&
@@ -152,7 +160,7 @@ const NewInternalCourse = ({
                         )}
                         <h1 className="nict-hero-title">
                             {(() => {
-                                const lines = heroData.titleLines;
+                                const lines = translated?.heroTitle || heroData.titleLines;
                                 if (Array.isArray(lines) && lines.length > 0) {
                                     return lines.map((line, index) => {
                                         const isLast = index === lines.length - 1;
@@ -184,7 +192,7 @@ const NewInternalCourse = ({
                         </h1>
 
                         <p className="nict-hero-subtitle">
-                            {heroData.subtitle}
+                            {translated?.subtitle || heroData.subtitle}
                             {branch && (
                                 <>
                                     {" "}Classroom training is available at Urbancode {branch.fullName}.
@@ -212,13 +220,13 @@ const NewInternalCourse = ({
                                 ))}
                             </div>
                             <span className="nict-rating-text">
-                                {heroData.reviewCount} students ({heroData.rating}/5)
+                                {heroData.reviewCount} {t("students")} ({heroData.rating}/5)
                             </span>
                         </div>
 
                         <div className="nict-hero-btns-group">
                             <button className="nict-hero-btn" onClick={handleEnrollClick}>
-                                Enroll now <FaArrowRight className="nict-btn-icon" />
+                                {t("Enroll now")} <FaArrowRight className="nict-btn-icon" />
                             </button>
                             {heroData.highlightText && heroData.highlightText.toLowerCase().includes('english') && (
                                 <Link href={getBranchAwarePath("/english-intake", branch?.slug)} className="nict-hero-btn secondary" style={{ marginLeft: '10px', backgroundColor: '#036c2d', borderColor: '#036c2d' }}>
@@ -233,12 +241,12 @@ const NewInternalCourse = ({
                                         if (el) el.scrollIntoView({ behavior: 'smooth' });
                                     }}
                                 >
-                                    Join Now
+                                    {t("Join Now")}
                                 </button>
                             )}
                             {hasBrochure && (
                                 <button className="nict-hero-btn secondary" onClick={() => setIsBrochureOpen(true)}>
-                                    <FiDownload className="nict-btn-icon" /> Download Brochure
+                                    <FiDownload className="nict-btn-icon" /> {t("Download Brochure")}
                                 </button>
                             )}
                         </div>
@@ -266,13 +274,13 @@ const NewInternalCourse = ({
 
             {/* 2. COURSE HIGHLIGHTS */}
             <section className="nict-course-highlights">
-                <h2 className="nict-course-highlights-title">Course Highlights</h2>
+                <h2 className="nict-course-highlights-title">{t("Course Highlights")}</h2>
                 <div className="nict-course-highlights-grid">
                     {highlightsData.map((item, index) => (
                         <div className="nict-highlight-card" key={index}>
                             <div className="nict-highlight-icon">{item.icon}</div>
-                            <p className="nict-highlight-label">{item.label}</p>
-                            <p className="nict-highlight-value">{item.value}</p>
+                            <p className="nict-highlight-label">{t(item.label)}</p>
+                            <p className="nict-highlight-value">{t(item.value)}</p>
                         </div>
                     ))}
                 </div>
@@ -295,7 +303,7 @@ const NewInternalCourse = ({
             {!data.isKidsSpace && toolsData && toolsData.length > 0 && (
                 <div className="nict-tools-section">
                     <section className="nict-tools-covered">
-                        <h2 className="nict-tools-main-title">Tools Covered</h2>
+                        <h2 className="nict-tools-main-title">{t("Tools Covered")}</h2>
 
                         <div className="nict-tools-grid">
                             {toolsData.map((tool, index) => (
@@ -405,7 +413,7 @@ const NewInternalCourse = ({
             <div className="nict-curriculum-section">
                 <section className="nict-course-curriculum">
                     <div className="nict-curriculum-header">
-                        <h2>Course Curriculum</h2>
+                        <h2>{t("Course Curriculum")}</h2>
                     </div>
 
                     <div className="nict-curriculum-list">
@@ -413,7 +421,7 @@ const NewInternalCourse = ({
                             // Safely map items, if item.items isn't in mappedCurriculum format, we just print the item.content
                             return (
                             <div
-                                key={item.id}
+                                key={item.id || index}
                                 className={`nict-curriculum-item ${curriculumActiveIndex === index ? "active" : ""}`}
                             >
                                 <div
@@ -421,7 +429,7 @@ const NewInternalCourse = ({
                                     onClick={() => toggleCurriculumItem(index)}
                                 >
                                     <div className="nict-title-left">
-                                        <span className="nict-index">{item.id}</span>
+                                        <span className="nict-index">{item.id || curriculumPage * itemsPerPage + index + 1}</span>
                                         <span className="nict-text">{item.title}</span>
                                     </div>
 
@@ -478,7 +486,7 @@ const NewInternalCourse = ({
                     <div className="nict-brochure-action">
                         <button className="nict-brochure-btn" onClick={() => setIsBrochureOpen(true)}>
                             <FiDownload />
-                            Download Brochure
+                            {t("Download Brochure")}
                         </button>
                     </div>
                     )}
@@ -504,19 +512,19 @@ const NewInternalCourse = ({
                     {/* LEFT COLUMN */}
                     <div className="nict-faq-column left">
                         <div className="nict-faq-left">
-                            <h4 className="nict-faq-title-main">Frequently <br /> Asked Questions</h4>
+                            <h4 className="nict-faq-title-main">{translated ? t("Frequently Asked Questions") : <>Frequently <br /> Asked Questions</>}</h4>
                             <div className="nict-faq-contact-box">
-                                <h5>Still have any Question?</h5>
+                                <h5>{t("Still have any Question?")}</h5>
                                 <p>
-                                    Send us an email and we’ll get back to you as soon as possible!
+                                    {t("Send us an email and we’ll get back to you as soon as possible!")}
                                 </p>
                                 <button className="nict-faq-mail-btn" onClick={() => (window.location.href = "mailto:admin@urbancode.in")}>
-                                    Send mail
+                                    {t("Send mail")}
                                 </button>
                                 {interviewHref && (
                                     <div className="mt-3 pt-3 border-top border-secondary-subtle">
                                         <Link
-                                            href={interviewHref}
+                                            href={localHref(interviewHref)}
                                             style={{
                                                 color: "#009c5f",
                                                 fontWeight: 600,
@@ -527,7 +535,7 @@ const NewInternalCourse = ({
                                                 gap: "6px",
                                             }}
                                         >
-                                            Practise 10+ Real Interview Questions <FaArrowRight />
+                                            {t("Practise 10+ Real Interview Questions")} <FaArrowRight />
                                         </Link>
                                     </div>
                                 )}

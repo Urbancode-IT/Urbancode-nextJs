@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslation } from "./Translation";
 import { SITE_URL } from "../../../lib/siteConfig";
 
 /** Convert [Label](/path) markers to plain text for JSON-LD (keeps absolute URL for SEO). */
@@ -17,6 +18,7 @@ export function faqAnswerPlainText(text = "") {
  * Renders FAQ answers with [Label](/path) as clickable course/page names (no raw URL shown).
  */
 export default function FaqRichText({ text, className }) {
+  const { localHref } = useTranslation();
   const raw = String(text || "");
   const nodes = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -37,7 +39,7 @@ export default function FaqRichText({ text, className }) {
       nodes.push(
         <Link
           key={`l-${key++}`}
-          href={href}
+          href={localHref(href)}
           className="faq-inline-link"
           onClick={(e) => e.stopPropagation()}
         >
