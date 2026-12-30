@@ -35,6 +35,7 @@ const NewInternalCourse = ({
     const translated = messages.course;
     const curriculumData = translated?.curriculum || data.curriculumData;
     const faqData = translated?.faqs || data.faqData;
+    const subCourses = translated?.subCourses || data.subCourses;
     const heroDisplayTitle =
         branch &&
         heroData.highlightText &&
@@ -230,7 +231,7 @@ const NewInternalCourse = ({
                             </button>
                             {heroData.highlightText && heroData.highlightText.toLowerCase().includes('english') && (
                                 <Link href={getBranchAwarePath("/english-intake", branch?.slug)} className="nict-hero-btn secondary" style={{ marginLeft: '10px', backgroundColor: '#036c2d', borderColor: '#036c2d' }}>
-                                    Fill Intake Form
+                                    {t("Fill Intake Form")}
                                 </Link>
                             )}
                             {!data.isKidsSpace && (
@@ -320,10 +321,10 @@ const NewInternalCourse = ({
             )}
 
             {/* 3.5. PROGRAMS */}
-            {data.subCourses && (
+            {subCourses && (
                 <div className="nict-programs-section" style={{ marginBottom: '60px' }}>
                     <div className="nict-curriculum-header text-center mb-4">
-                        <h2 style={{ fontSize: '2rem', fontWeight: 'bold' }}>Programs</h2>
+                        <h2 style={{ fontSize: '2rem', fontWeight: 'bold' }}>{t("Programs")}</h2>
                     </div>
                     
                     <div className="nict-programs-container mx-auto" style={{
@@ -342,7 +343,7 @@ const NewInternalCourse = ({
                                 border: '1px solid rgba(0, 0, 0, 0.05)',
                                 boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)'
                             }}>
-                                {data.subCourses.map((sub, index) => (
+                                {subCourses.map((sub, index) => (
                                     <button
                                         key={index}
                                         onClick={() => setActiveSubCourseIndex(index)}
@@ -376,7 +377,7 @@ const NewInternalCourse = ({
                                     border: '1px solid rgba(25, 135, 84, 0.2)'
                                 }}>
                                     <i className="bi bi-clock-history me-2"></i>
-                                    {data.subCourses[activeSubCourseIndex].duration}
+                                    {subCourses[activeSubCourseIndex].duration}
                                 </span>
                             </div>
                             <p className="mx-auto text-center" style={{ 
@@ -390,12 +391,12 @@ const NewInternalCourse = ({
                                 borderRadius: '10px',
                                 boxShadow: '0 2px 10px rgba(0,0,0,0.02)'
                             }}>
-                                "{data.subCourses[activeSubCourseIndex].desc}"
+                                "{subCourses[activeSubCourseIndex].desc}"
                             </p>
                             
                             <div className="d-flex justify-content-center mt-4">
                                 <ul className="text-start text-muted" style={{ lineHeight: '1.8', listStyle: 'none', paddingLeft: 0, display: 'inline-block' }}>
-                                    {data.subCourses[activeSubCourseIndex].features?.map((feature, idx) => (
+                                    {subCourses[activeSubCourseIndex].features?.map((feature, idx) => (
                                         <li key={idx} className="mb-2 d-flex align-items-start">
                                             <i className="bi bi-check-circle-fill text-success me-2 mt-1"></i>
                                             <span>{feature}</span>

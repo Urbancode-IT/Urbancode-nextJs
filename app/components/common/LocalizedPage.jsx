@@ -66,11 +66,11 @@ export function getLocalizedCourseMetadata(locale, slug) {
 
 export function LocalizedCoursePage({ locale, slug }) {
   if (!hasTranslation(locale, `/${slug}`)) notFound();
-  const { title, description, ...course } = COURSES[slug][locale];
+  const { title, description, sharedFaqs, ...course } = COURSES[slug][locale];
   const { text, faqs } = COURSE_LAYOUT[locale];
   return (
     <TranslationProvider
-      messages={{ text, course: { ...course, faqs: [...course.faqs, ...faqs] } }}
+      messages={{ text, course: { ...course, faqs: [...course.faqs, ...faqs.slice(0, sharedFaqs)] } }}
     >
       <CoursePage
         courseInfo={getCourseRouteBySeoSlug(slug)}
