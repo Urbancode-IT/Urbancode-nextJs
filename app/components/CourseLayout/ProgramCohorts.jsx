@@ -2,8 +2,10 @@
 import React from "react";
 import "./ProgramCohorts.css";
 import { Clock, LayoutGrid } from "lucide-react";
+import { useTranslation } from "@/app/components/common/Translation";
 
 const ProgramCohorts = ({ onApply, batches }) => {
+  const { t } = useTranslation();
   const cohortBatches = batches && batches.length > 0 ? batches : [
     {
       id: 1,
@@ -28,7 +30,7 @@ const ProgramCohorts = ({ onApply, batches }) => {
   return (
     <div id="batches-section" className="program-cohorts-section container">
       <div className="cohorts-header-text">
-        <h2 className="cohorts-title">Batches</h2>
+        <h2 className="cohorts-title">{t("Batches")}</h2>
       </div>
 
       <div className="cohorts-list">
@@ -37,13 +39,13 @@ const ProgramCohorts = ({ onApply, batches }) => {
             {/* Batch Name */}
             <div className="cohort-name-col">
               <span className="batch-dot"></span>
-              <span className="batch-name-text">{batch.name}</span>
+              <span className="batch-name-text">{t(batch.name)}</span>
             </div>
 
             {/* TIME */}
             <div className="cohort-info-col">
               <span className="info-label">
-                <Clock size={13} className="info-icon" /> TIME
+                <Clock size={13} className="info-icon" /> {t("TIME")}
               </span>
               <span className="info-value">{batch.time}</span>
             </div>
@@ -51,9 +53,9 @@ const ProgramCohorts = ({ onApply, batches }) => {
             {/* BATCH TYPE */}
             <div className="cohort-info-col">
               <span className="info-label">
-                <LayoutGrid size={13} className="info-icon" /> BATCH TYPE
+                <LayoutGrid size={13} className="info-icon" /> {t("BATCH TYPE")}
               </span>
-              <span className="info-value">{batch.batchType}</span>
+              <span className="info-value">{t(batch.batchType)}</span>
             </div>
 
             {/* Join Now */}
@@ -62,7 +64,7 @@ const ProgramCohorts = ({ onApply, batches }) => {
                 className="apply-now-btn"
                 onClick={() => onApply && onApply(batch)}
               >
-                Join Now
+                {t("Join Now")}
               </button>
             </div>
           </div>

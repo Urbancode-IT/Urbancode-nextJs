@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from '@/app/components/common/Translation';
 import './KidsMascot.css';
 
 // ─── Speech messages keyed by interaction state ────────────────────────────────
+const GREETING = "Hi! I'm Pandy 🐼 Ready to explore {course}?";
+
 const WAVE_MESSAGES = [
   "Hey there, future coder! 👋",
   "Great to see you here! 🌟",
@@ -153,6 +156,7 @@ function PandaSVG() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 export default function KidsMascot({ courseName = 'this course' }) {
+  const { t } = useTranslation();
   const [mascotState, setMascotState] = useState('idle');
   const [bubble,      setBubble]      = useState({ text: '', visible: false });
   const [particles,   setParticles]   = useState([]);
@@ -208,14 +212,14 @@ export default function KidsMascot({ courseName = 'this course' }) {
   // Idle greeting after mount
   useEffect(() => {
     const id = setTimeout(() => {
-      showBubble(`Hi! I'm Pandy 🐼 Ready to explore ${courseName}?`, 4000);
+      showBubble(GREETING, 4000);
     }, 1200);
     return () => {
       clearTimeout(id);
       clearTimeout(timerRef.current);
       clearTimeout(dblRef.current);
     };
-  }, [courseName, showBubble]);
+  }, [showBubble]);
 
   // Eye tracking mouse movement
   useEffect(() => {
@@ -318,10 +322,10 @@ export default function KidsMascot({ courseName = 'this course' }) {
       >
         <div className="km-bubble-header">
           <span className="km-bubble-avatar">🐼</span>
-          <span className="km-bubble-title">Pandy the Panda</span>
-          <span className="km-bubble-badge">UC Guide</span>
+          <span className="km-bubble-title">{t("Pandy the Panda")}</span>
+          <span className="km-bubble-badge">{t("UC Guide")}</span>
         </div>
-        <div className="km-bubble-body">{bubble.text}</div>
+        <div className="km-bubble-body">{t(bubble.text).replace('{course}', courseName)}</div>
         <div className="km-bubble-footer">
           <span className="km-bubble-dot" />
           <span className="km-bubble-dot" />
@@ -334,7 +338,7 @@ export default function KidsMascot({ courseName = 'this course' }) {
         ref={mascotRef}
         className="km-scene"
         onClick={handleClick}
-        aria-label="Click Pandy the Panda for a message"
+        aria-label={t("Click Pandy the Panda for a message")}
         type="button"
       >
         {/* Particle burst */}
@@ -359,7 +363,7 @@ export default function KidsMascot({ courseName = 'this course' }) {
       </button>
 
       {/* Hint text */}
-      <p className="km-hint">Click Pandy for a surprise! 🐼</p>
+      <p className="km-hint">{t("Click Pandy for a surprise! 🐼")}</p>
     </div>
   );
 }
