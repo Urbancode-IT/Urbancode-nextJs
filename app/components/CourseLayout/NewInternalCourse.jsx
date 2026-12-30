@@ -337,6 +337,8 @@ const NewInternalCourse = ({
                         <div className="d-flex justify-content-center mb-4">
                             <div style={{
                                 display: 'inline-flex',
+                                flexWrap: 'wrap',
+                                justifyContent: 'center',
                                 background: '#ffffff',
                                 borderRadius: '50px',
                                 padding: '5px',
