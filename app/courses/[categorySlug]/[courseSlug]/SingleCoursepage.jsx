@@ -193,6 +193,7 @@ export default function SingleCoursepage({
               h.label === "Duration" ? { ...h, value: course.duration || h.value } : h
             ),
     curriculumData: mappedCurriculum,
+    showAllModules: Boolean(course.showAllModules),
     toolsData: course.hideTools ? [] : (course.toolsData !== undefined ? course.toolsData : getToolsForCourse(course.title)),
     faqData: localizeBranchCourseData(
       getCourseFaqList({
