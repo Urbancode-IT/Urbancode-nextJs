@@ -51,7 +51,7 @@ const NewInternalCourse = ({
     // --- Curriculum State ---
     const [curriculumActiveIndex, setCurriculumActiveIndex] = useState(null);
     const [curriculumPage, setCurriculumPage] = useState(0);
-    const itemsPerPage = 5;
+    const itemsPerPage = data.showAllModules ? Math.max(curriculumData?.length || 0, 1) : 5;
 
     // --- FAQ State ---
     const [faqActiveIndex, setFaqActiveIndex] = useState(null);
@@ -454,6 +454,7 @@ const NewInternalCourse = ({
                         )})}
                     </div>
 
+                    {!data.showAllModules && (
                     <div className="nict-curriculum-navigation">
                         <button
                             className={`nict-nav-arrow ${curriculumPage === 0 ? "nict-disabled" : ""}`}
@@ -484,6 +485,7 @@ const NewInternalCourse = ({
                             <MdChevronRight />
                         </button>
                     </div>
+                    )}
 
                     {hasBrochure && (
                     <div className="nict-brochure-action">

@@ -6732,6 +6732,7 @@ const coursesData = {
  students: "12",
  img: "/images/courses/new/snowflake-thumb.jpg",
  curriculumUrls: ["/curriculum/UC_Snowflake_Data_Engineering_V1.0.pdf"],
+ showAllModules: true,
  tags: ["Snowflake", "SQL", "dbt", "AWS S3", "Snowpipe", "Cortex AI"],
  locked: false,
  aboutData: {
