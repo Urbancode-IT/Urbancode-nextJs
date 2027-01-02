@@ -106,6 +106,9 @@ const T = {
   jwt: `${HOME}/jwt.svg`,
   json: `${HOME}/json.svg`,
   snowflake: `${COURSE}/snowflake.svg`,
+  dbt: `${COURSE}/dbt.svg`,
+  streamlit: `${COURSE}/streamlit.svg`,
+  airflow: `${COURSE}/airflow.svg`,
   maven: `${COURSE}/maven.svg`,
   oracle: `${COURSE}/oracle.svg`,
   powerAutomate: `${HOME}/power-automate.svg`,
@@ -394,12 +397,13 @@ export function getToolsForCourse(title) {
     return tools([
       { name: "Snowflake", icon: T.snowflake },
       { name: "SQL", icon: T.mysql },
-      { name: "Snowpipe", icon: T.snowflake },
-      { name: "Python", icon: T.python },
-      { name: "Snowpark", icon: T.python },
+      { name: "AWS S3 and IAM", icon: T.aws },
+      { name: "dbt", icon: T.dbt },
+      { name: "Git and GitHub", icon: T.github },
       { name: "Power BI", icon: T.powerBi },
-      { name: "Tableau", icon: T.tableau },
-      { name: "JSON", icon: T.json },
+      { name: "Streamlit", icon: T.streamlit },
+      { name: "Cortex AI", icon: T.snowflake },
+      { name: "Apache Airflow (theory)", icon: T.airflow },
     ]);
   }
 

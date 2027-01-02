@@ -145,7 +145,7 @@ export const categoryFaqs = {
   "data-engineering": [
     {
       question: `Where can I learn Data Engineering with Microsoft Azure in ${chennai}, ${tn}?`,
-      answer: `[Urbancode Edutech](/) offers a practical [Data Engineering with Microsoft Azure](/data-engineering-with-microsoft-azure-training-in-chennai) programme covering SQL, Python, data modelling, Star/Snowflake schema, Azure Data Factory, Azure Synapse Analytics, Apache Spark, PySpark and Databricks, plus a focused [Snowflake](/snowflake-training-in-chennai) course for cloud warehousing, Snowpipe and Snowpark - with live projects and placement assistance for learners across ${tn}.`,
+      answer: `[Urbancode Edutech](/) offers a practical [Data Engineering with Microsoft Azure](/data-engineering-with-microsoft-azure-training-in-chennai) programme covering SQL, Python, data modelling, Star/Snowflake schema, Azure Data Factory, Azure Synapse Analytics, Apache Spark, PySpark and Databricks, plus a focused [Snowflake](/snowflake-training-in-chennai) course for cloud warehousing, dbt and AWS S3 - with live projects and placement assistance for learners across ${tn}.`,
       highlight: true,
     },
     {
@@ -1110,18 +1110,23 @@ const COURSE_SPECIFIC_FAQS = {
     {
       question: "What does the Snowflake course in Chennai cover?",
       answer:
-        "[Snowflake](/snowflake-training-in-chennai) covers Snowflake architecture, SQL, database objects, COPY INTO and Snowpipe loading, semi-structured data, warehouse performance, security, Time Travel, Streams and Tasks, BI and ETL integrations, and Snowpark.",
+        "[Snowflake](/snowflake-training-in-chennai) covers Snowflake architecture, beginner to advanced SQL, COPY INTO, Snowpipe, streams and tasks, AWS S3 and IAM, dbt, Power BI, Streamlit and Cortex AI, with a theory overview of Apache Airflow. It ends with one end-to-end project.",
       highlight: true,
     },
     {
       question: "How long is Snowflake training, and is it hands-on?",
       answer:
-        "The Snowflake program runs for 3–4 weeks with hands-on practical training, individual mentor support, and real-world data warehouse projects.",
+        "The Snowflake program runs for 3–4 weeks with individual mentor support. It has 10 modules and 9 hands-on labs, and every lab builds part of the same retail data project.",
     },
     {
       question: "Who should take the Snowflake course?",
       answer:
-        "Analysts, SQL developers, and aspiring data engineers who want practical skills in cloud data warehousing, continuous ingestion, BI integration, and modern analytics workloads.",
+        "Aspiring data engineers, SQL developers moving to the cloud, Snowflake developers who want dbt and AWS experience, and IT professionals changing to a data role. Basic SQL helps, and you should be comfortable using a laptop, files and a web browser.",
+    },
+    {
+      question: "What project will I build in the Snowflake course?",
+      answer:
+        "You build the RetailMart data platform. Files land in AWS S3, Snowpipe loads them into Snowflake, dbt cleans and tests the data, and Power BI and Streamlit show the results. Cortex AI adds sentiment and topics to customer reviews, and the code is stored on GitHub.",
     },
   ],
   "data-engineering-with-microsoft-azure": [
