@@ -162,13 +162,3 @@ export const portfolioProjectFormSchema = baseEnquirySchema.extend({
     .min(5, "Message must be at least 5 characters")
     .max(1000, "Message must be maximum 1000 characters")
 });
-
-
-
-
-
-// Inline "fees & batch dates" form on course pages
-export const courseCallbackSchema = baseEnquirySchema.extend({
-  message: z.string().optional(),
-  mode: z.string().min(1, "Please choose a mode"),
-});
