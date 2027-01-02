@@ -10,11 +10,14 @@ import "./program-detail.css";
 
 export default function ProgramDetailClient({ detail, program }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeDay, setActiveDay] = useState(0);
   const [bookOpen, setBookOpen] = useState(false);
   const listRef = useRef(null);
   const tabRefs = useRef([]);
+  const detailBodyRef = useRef(null);
   const modules = detail.modules;
   const active = modules[activeIndex];
+  const days = active.days || [];
 
   useEffect(() => {
     const list = listRef.current;
@@ -37,12 +40,22 @@ export default function ProgramDetailClient({ detail, program }) {
     }
   }, [activeIndex]);
 
+  useEffect(() => {
+    setActiveDay(0);
+    detailBodyRef.current?.scrollTo({ top: 0 });
+  }, [activeIndex]);
+
   const goPrev = () => {
     setActiveIndex((i) => Math.max(0, i - 1));
   };
 
   const goNext = () => {
     setActiveIndex((i) => Math.min(modules.length - 1, i + 1));
+  };
+
+  const showDay = (index) => {
+    setActiveDay(index);
+    detailBodyRef.current?.scrollTo({ top: 0 });
   };
 
   const enquiryOptions = programs.map((p) => p.title).concat("College Programs — Help me choose");
@@ -116,7 +129,7 @@ export default function ProgramDetailClient({ detail, program }) {
             <p>{detail.modulesIntro.subtitle}</p>
           </div>
 
-          <div className="odb-modules-layout">
+          <div className={`odb-modules-layout${active.days?.length ? " has-outer-nav" : ""}`}>
             <div
               ref={listRef}
               className="odb-module-list"
@@ -144,35 +157,143 @@ export default function ProgramDetailClient({ detail, program }) {
               ))}
             </div>
 
+            {days.length ? (
+              <button
+                type="button"
+                className="odb-outer-arrow odb-outer-arrow--prev"
+                onClick={goPrev}
+                disabled={activeIndex === 0}
+                aria-label="Previous module"
+              >
+                ←
+              </button>
+            ) : null}
+
             <div className="odb-module-detail" role="tabpanel">
-              <div className="odb-module-detail-body">
-                <p className="odb-module-kicker">
-                  {active.kicker || `Module ${active.id}`}
-                </p>
+              <div className="odb-module-detail-body" ref={detailBodyRef}>
+                {days.length ? (
+                  <div className="odb-detail-meta">
+                    <span className="odb-module-badge">
+                      {active.kicker || `Module ${active.id}`}
+                    </span>
+                    <div className="odb-day-tabs" role="tablist" aria-label="Bootcamp days">
+                      {days.map((day, index) => (
+                        <button
+                          key={day.label}
+                          type="button"
+                          role="tab"
+                          aria-selected={index === activeDay}
+                          className={`odb-day-tab${index === activeDay ? " is-active" : ""}`}
+                          onClick={() => showDay(index)}
+                        >
+                          {day.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="odb-module-kicker">
+                    {active.kicker || `Module ${active.id}`}
+                  </p>
+                )}
                 <h3>{active.title}</h3>
                 {active.subtitle ? <p className="odb-module-sub">{active.subtitle}</p> : null}
-                <ol>
-                  {active.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ol>
+                {days.length ? (
+                  days.map((day, index) => (
+                    <section
+                      key={day.label}
+                      id={`odb-day-panel-${active.id}-${index}`}
+                      role="tabpanel"
+                      hidden={index !== activeDay}
+                      aria-label={`${active.title} ${day.label}`}
+                      className="odb-day-panel"
+                    >
+                      <h4>{day.title}</h4>
+                      {day.summary ? <p className="odb-day-summary">{day.summary}</p> : null}
+                      <ol>
+                        {day.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ol>
+                    </section>
+                  ))
+                ) : (
+                  <ol>
+                    {(active.points || []).map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ol>
+                )}
               </div>
-              <div className="odb-module-nav">
-                <button type="button" onClick={goPrev} disabled={activeIndex === 0}>
-                  {detail.prevLabel || "← Previous"}
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  disabled={activeIndex === modules.length - 1}
-                >
-                  {detail.nextLabel || "Next module →"}
-                </button>
-              </div>
+              {days.length ? (
+                <div className="odb-module-nav odb-bootcamp-nav">
+                  <div className="odb-day-pager" role="group" aria-label="Bootcamp days">
+                    <button
+                      type="button"
+                      className="odb-arrow-btn"
+                      onClick={() => showDay(Math.max(0, activeDay - 1))}
+                      disabled={activeDay === 0}
+                      aria-label="Previous day"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      className="odb-arrow-btn"
+                      onClick={() => showDay(Math.min(days.length - 1, activeDay + 1))}
+                      disabled={activeDay === days.length - 1}
+                      aria-label="Next day"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="odb-module-nav">
+                  <button type="button" onClick={goPrev} disabled={activeIndex === 0}>
+                    {detail.prevLabel || "← Previous"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    disabled={activeIndex === modules.length - 1}
+                  >
+                    {detail.nextLabel || "Next module →"}
+                  </button>
+                </div>
+              )}
             </div>
+
+            {days.length ? (
+              <button
+                type="button"
+                className="odb-outer-arrow odb-outer-arrow--next"
+                onClick={goNext}
+                disabled={activeIndex === modules.length - 1}
+                aria-label="Next module"
+              >
+                →
+              </button>
+            ) : null}
           </div>
         </div>
       </section>
+
+      {detail.faqs?.length ? (
+        <section className="odb-faq" aria-labelledby="odb-faq-title">
+          <div className="odb-container">
+            <h2 id="odb-faq-title">Questions students ask</h2>
+            <div className="odb-faq-list">
+              {detail.faqs.map((item) => (
+                <details key={item.question} className="odb-faq-item">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="odb-promo">
         <div className="odb-container odb-promo-inner">
